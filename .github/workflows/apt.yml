@@ -1,0 +1,41 @@
+name: 단지명 DB 갱신
+
+on:
+  schedule:
+    - cron: "37 18 * * 6"    # 매주 일요일 03:37 KST
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "2016년부터 전부 다시 조회 (1시간 이상 걸림)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  apt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 아파트 실거래가에서 단지명 DB 만들기
+        run: python3 collector/build_apt.py ${{ inputs.full && '--full' || '' }}
+
+      - name: 허가 자료 수집(단지DB 정보 반영)
+        run: python3 collector/collect.py
+
+      - name: 바뀐 자료 저장(커밋)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -q -m "단지명 DB 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

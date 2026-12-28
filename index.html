@@ -836,9 +836,9 @@ const isApproved = (r) => r.status === STATUS_APPROVED;
 const JIMOK_SET = new Set(["대", "전", "답", "과수원", "목장용지", "임야", "광천지", "염전", "공장용지", "학교용지", "주차장", "주유소용지",
   "창고용지", "도로", "철도용지", "제방", "하천", "구거", "유지", "양어장", "수도용지", "공원", "체육용지", "유원지", "종교용지", "사적지", "묘지", "잡종지"]);
 
-const MATCH_LABEL = { text: "원문 명시", file: "파일 제공", ref: "기준DB 일치", builtin: "내장DB 참고(미검증)", candidate: "후보·확인필요" };
+const MATCH_LABEL = { text: "원문 명시", file: "파일 제공", ref: "기준DB 일치", rtms: "실거래 단지DB 일치", builtin: "내장DB 참고(미검증)", candidate: "후보·확인필요" };
 /* 확정: 원문·파일·사용자 기준DB만. 내장DB(builtin)는 미검증이라 '참고'로 따로 셈 */
-const CONFIRMED_SRC = new Set(["text", "file", "ref"]);
+const CONFIRMED_SRC = new Set(["text", "file", "ref", "rtms"]);
 
 /* ---------- 제도 배경 (보고서) — 정책이 바뀌면 이 상수만 고치면 됩니다 ---------- */
 const POLICY = {
@@ -976,7 +976,7 @@ function inferGuFromDong(dong) {
 }
 
 /* ---------- 단지명 매칭 엔진 ----------
- * 확정: ①원문 명시 ②기준DB 동+지번 정확 일치 ③내장DB 동+지번 정확 일치
+ * 확정: ①원문 명시 ②사용자 기준DB ③서울시 실거래 단지DB(rtms) 동+지번 정확 일치 / 참고: 내장DB 일치
  * 후보: 지번의 부번을 떼고 본번만 일치(같은 단지의 다른 필지일 수 있으나 확정 불가)
  * 그 외는 단지명을 비워 둡니다(해시·임의 배정 없음).
  */
@@ -1020,11 +1020,13 @@ function matchApartment({ gu, dong, jibun, purpose, rawText }) {
   if (!d || !j) return { name: "", source: "" };
   let hit = pickByGu(REF_IDX.get(`${d}|${j}`), gu);
   if (hit) return { name: hit.name, source: "ref" };
+  hit = pickByGu(RTMS_IDX.get(`${d}|${j}`), gu);
+  if (hit) return { name: hit.name, source: "rtms" };
   hit = pickByGu(BUILTIN_IDX.get(`${d}|${j}`), gu);
   if (hit) return { name: hit.name, source: "builtin" };
   if (j.includes("-")) {
     const b = bonbun(j);
-    hit = pickByGu(REF_IDX.get(`${d}|${b}`), gu) || pickByGu(BUILTIN_IDX.get(`${d}|${b}`), gu);
+    hit = pickByGu(REF_IDX.get(`${d}|${b}`), gu) || pickByGu(RTMS_IDX.get(`${d}|${b}`), gu) || pickByGu(BUILTIN_IDX.get(`${d}|${b}`), gu);
     if (hit) return { name: hit.name, source: "candidate" };
   }
   return { name: "", source: "" };
@@ -1374,7 +1376,16 @@ function deleteNoAddressRecords() {
  * 웹 주소(GitHub Pages 등)로 열었고 같은 위치에 data/index.json 이 있으면, 수집기(collector/collect.py)가
  * 1시간마다 쌓는 서울시 자료를 읽어 표시하고 5분마다 새 자료를 확인합니다. 이 모드에서는 브라우저에 따로 저장하지 않습니다.
  * 파일을 내려받아 직접 열면(file://) 예전처럼 붙여넣기 방식으로 동작합니다. */
-const AUTO = { on: false, meta: null, rows: {}, busy: false, error: "" };
+const AUTO = { on: false, meta: null, rows: {}, busy: false, error: "", aptSha: "" };
+/* 서울시 아파트 실거래가에서 만든 단지DB (collector/build_apt.py → data/apt.json): "동|지번" → [{gu,name}] */
+let RTMS_IDX = new Map();
+function setRtmsDB(rows) {
+  RTMS_IDX = new Map();
+  rows.forEach(([gu, dong, jibun, name]) => {
+    const key = `${normDong(dong)}|${normJibun(jibun)}`;
+    (RTMS_IDX.get(key) || RTMS_IDX.set(key, []).get(key)).push({ gu, name });
+  });
+}
 const AUTO_REFRESH_MS = 5 * 60 * 1000;
 const AUTO_STALE_MS = 3 * 60 * 60 * 1000;
 async function fetchJson(url) {
@@ -1412,9 +1423,16 @@ async function loadAutoData(first) {
   try {
     const meta = await fetchJson(`data/index.json?t=${Date.now()}`);
     if (!meta || typeof meta.months !== "object") throw new Error("index.json 형식 오류");
-    const changed = !AUTO.meta || JSON.stringify(meta.months) !== JSON.stringify(AUTO.meta.months);
+    const aptChanged = !!(meta.apt && meta.apt.sha && meta.apt.sha !== AUTO.aptSha);
+    const changed = !AUTO.meta || aptChanged || JSON.stringify(meta.months) !== JSON.stringify(AUTO.meta.months);
     AUTO.meta = meta; AUTO.error = "";
     if (!changed) return true;
+    if (aptChanged) {
+      try {
+        const apt = await fetchJson(`data/apt.json?v=${meta.apt.sha}`);
+        setRtmsDB(apt.rows || []); AUTO.aptSha = meta.apt.sha;
+      } catch (e) { /* 단지DB를 못 읽어도 허가 자료는 계속 표시 */ }
+    }
     for (const [m, info] of Object.entries(meta.months)) {
       if (AUTO.rows[m] && AUTO.rows[m].sha === info.sha) continue;
       const d = await fetchJson(`data/permits-${m}.json?v=${info.sha}`);
@@ -1455,6 +1473,7 @@ function renderAutoPanel() {
     ${autoStale() ? `<p class="mt-1 font-bold text-amber-700">⚠ 마지막 수집이 3시간 넘게 지났습니다. GitHub 저장소의 Actions 탭에서 수집 작업 상태를 확인하세요.</p>` : ""}
     ${bad.length ? `<p class="mt-1 font-bold text-rose-700">직전 실행에서 수집하지 못한 구: ${esc(bad.join(", "))} (다음 실행 때 다시 시도)</p>` : ""}
     ${AUTO.error ? `<p class="mt-1 font-bold text-rose-700">자료 확인 실패: ${esc(AUTO.error)} — 잠시 후 다시 시도합니다.</p>` : ""}
+    <p class="mt-1">단지명 DB: ${m.apt ? `서울시 아파트 실거래가 기준 필지 ${Number(m.apt.count || 0).toLocaleString()}곳 (갱신 ${esc(kstText(m.apt.updatedAt))}, 매주 갱신)` : "아직 없음"}</p>
     <p class="mt-1 text-sky-700">이 모드에서는 붙여넣기가 필요 없습니다. 아래 ③ 단지 기준DB 등록과 백업은 그대로 쓸 수 있습니다.</p>`;
 }
 function applyAutoModeUI() {
@@ -1570,7 +1589,7 @@ function renderSummary() {
   $("stat-apt-count").textContent = conf.toLocaleString();
   const extra = [ref ? `내장DB 참고 ${ref}건` : "", cand ? `후보 ${cand}건` : ""].filter(Boolean).join(" · ");
   $("stat-apt-sub").textContent = `주거용 ${res.toLocaleString()}건 중` + (extra ? ` · 별도: ${extra}` : "") +
-    (refDB.length ? "" : ` · 기준DB 미등록(${AUTO.on ? "수집 현황" : "데이터 업데이트"} → ③에서 등록)`);
+    (refDB.length || RTMS_IDX.size ? "" : ` · 기준DB 미등록(${AUTO.on ? "수집 현황" : "데이터 업데이트"} → ③에서 등록)`);
   $("stat-period-days").textContent = `${s} ~ ${e}`;
   $("stat-period-sub").textContent = `${days}일간${sim ? " · 가상 데이터" : ""}`;
 }
@@ -1657,6 +1676,7 @@ function openDetailModal(id) {
   if (r.seenAt) notes.push(`수집기가 처음 확인한 시각: ${r.seenAt}`);
   if (!isApproved(r)) notes.push(`처리구분이 '${r.status}'인 건으로, 허가 건수 집계에서는 빠집니다.`);
   if (r.aptSource === "candidate") notes.push("지번의 본번만 일치한 후보입니다. 같은 단지의 다른 필지인지 건축물대장으로 확인하세요.");
+  if (r.aptSource === "rtms") notes.push("서울부동산정보광장 아파트 실거래가 자료에서 같은 법정동·지번으로 거래된 단지명입니다.");
   if (r.aptSource === "builtin") notes.push("내장 참고DB(미검증)와 일치한 단지명입니다. [데이터 업데이트 → ③ 단지 기준DB]에 국토교통부 실거래 CSV를 올리면 확정 여부를 판별합니다.");
   if (r.guInferred) notes.push(`원문에 자치구가 없어 법정동(${r.dong}) 이름으로 ${r.sigungu}를 추정했습니다.`);
   if (!hasAddress(r)) notes.push("주소가 없는 레코드입니다(예전 버전에서 머리글째 붙여넣은 자료). [데이터 업데이트] 하단에서 삭제한 뒤 다시 붙여넣으세요.");
@@ -2166,7 +2186,7 @@ function generateReport() {
   syn += top1m.length ? `<li>허가 건수 상위 자치구: ${top1m.map(([g, c]) => `${esc(g)} ${c.toLocaleString()}건`).join(", ")} (상위 1개 구 비중 ${Math.round((top1m[0][1] / r1m.length) * 100)}%).</li>` : "<li>집계할 허가 내역이 없습니다.</li>";
   if (purp.length) syn += `<li>이용목적: ${purp.map(([p, c]) => `${esc(p)} ${c.toLocaleString()}건`).join(", ")}.</li>`;
   if (non1m.length) syn += `<li>같은 기간 비승인 ${non1m.length.toLocaleString()}건(${Object.entries(countBy(non1m, (r) => r.status)).map(([s, c]) => `${esc(s)} ${c}`).join(", ")})은 허가 건수에서 뺐습니다.</li>`;
-  syn += `<li>단지명이 확정된 건 ${conf.toLocaleString()}건(${r1m.length ? Math.round((conf / r1m.length) * 100) : 0}%)${refN ? `, 내장DB 참고(미검증) ${refN}건` : ""}${cand ? `, 후보 ${cand}건` : ""} 별도. 확정은 원문 명시, 파일 제공 또는 사용자가 올린 기준DB와 법정동·지번이 정확히 일치한 경우에 한합니다.</li>`;
+  syn += `<li>단지명이 확정된 건 ${conf.toLocaleString()}건(${r1m.length ? Math.round((conf / r1m.length) * 100) : 0}%)${refN ? `, 내장DB 참고(미검증) ${refN}건` : ""}${cand ? `, 후보 ${cand}건` : ""} 별도. 확정은 원문 명시, 파일 제공, 서울시 아파트 실거래 단지DB 또는 사용자가 올린 기준DB와 법정동·지번이 정확히 일치한 경우에 한합니다.</li>`;
   if (inf) syn += `<li>원문에 자치구가 없던 ${inf}건은 법정동 이름으로 자치구를 추정해 집계했습니다.</li>`;
   if (unc) syn += `<li>자치구를 식별하지 못한 ${unc}건은 자치구별 집계에서 제외했습니다.</li>`;
   syn += "</ul>";

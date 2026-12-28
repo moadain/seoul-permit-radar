@@ -157,6 +157,13 @@ def main():
         if name.startswith("permits-") and name[8:15] not in months:
             os.remove(os.path.join(ROOT, name)); changed = True
 
+    apt = None   # 단지명 DB(build_apt.py가 만든 data/apt.json) 정보 — 앱이 바뀐 경우에만 다시 받도록 sha 기록
+    apt_path = os.path.join(ROOT, "apt.json")
+    if os.path.exists(apt_path):
+        raw = open(apt_path, "rb").read()
+        head = json.loads(raw.decode("utf-8"))
+        apt = {"updatedAt": head.get("updatedAt", ""), "count": head.get("count", 0), "sha": hashlib.sha1(raw).hexdigest()[:12]}
+
     index = {
         "v": 1,
         "source": "서울부동산정보광장 토지거래허가 내역 조회 (land.seoul.go.kr)",
@@ -168,6 +175,7 @@ def main():
         "lastRun": {"added": added, "updated": updated, "errors": len(errors)},
         "months": months,
         "gu": gu_state,
+        "apt": apt,
     }
     with open(idx_path, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
