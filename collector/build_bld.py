@@ -13,7 +13,8 @@
   DATA_GO_KR_KEY=... python3 collector/build_bld.py           # 아직 조회하지 않은 필지만 (하루 호출 한도 안에서)
   BLD_BUDGET=4000 으로 한 번에 쓸 호출 수를 정합니다. 남은 필지는 다음 실행 때 이어서 조회합니다.
 """
-import glob, json, os, re, sys, time, urllib.parse, urllib.request
+import glob, json, os, re, sys, threading, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
@@ -25,6 +26,10 @@ DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 OUT = os.path.join(DATA, "bld.json")
 API = "https://apis.data.go.kr/1613000/BldRgstHubService/"
 BUDGET = int(os.environ.get("BLD_BUDGET", "4000"))
+MINUTES = float(os.environ.get("BLD_MINUTES", "40"))     # 이 시간이 지나면 저장하고 멈춤 (남은 필지는 다음 실행)
+WORKERS = 4
+T0 = time.time()
+LOCK = threading.Lock()
 RECHECK_DAYS = 30          # 이름을 못 찾은 필지는 30일 뒤 다시 조회 (신축 사용승인 등)
 NAME2SGG = {v: k for k, v in B.GU.items()}
 JIBUN_RE = re.compile(r"^(산)?(\d+)(?:-(\d+))?$")
@@ -37,16 +42,17 @@ class Budget(Exception):
 
 def api(op, sg, bj, gb, bun, ji):
     global calls
-    if calls >= BUDGET:
+    if calls >= BUDGET or time.time() - T0 > MINUTES * 60:
         raise Budget()
     key = os.environ["DATA_GO_KR_KEY"].strip()
     url = (f"{API}{op}?serviceKey={urllib.parse.quote(key, safe='')}&sigunguCd={sg}&bjdongCd={bj}&platGbCd={gb}"
            f"&bun={bun:04d}&ji={ji:04d}&numOfRows=300&pageNo=1&_type=json")
     last = None
     for i in range(5):
-        calls += 1
+        with LOCK:
+            calls += 1
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "seoul-permit-radar"}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "seoul-permit-radar"}), timeout=30) as r:
                 d = json.loads(r.read().decode("utf-8"))
             hdr = d.get("response", {}).get("header", {})
             if hdr.get("resultCode") not in ("00", None):
@@ -59,7 +65,7 @@ def api(op, sg, bj, gb, bun, ji):
             last = e
         except Exception as e:  # 서버가 연결을 끊는 일이 잦음 → 잠시 쉬고 재시도
             last = e
-        time.sleep(1.5 * (i + 1))
+        time.sleep(1.0 * (i + 1))
     raise RuntimeError(f"{op} {sg}{bj} {bun}-{ji}: {last}")
 
 
@@ -107,6 +113,20 @@ def lookup(sg, bj, gb, bun, ji):
     return None
 
 
+def save(old, miss, now):
+    rows = sorted(old.values())
+    data = {"v": 1, "source": "국토교통부 건축HUB 건축물대장 (공공데이터포털)", "updatedAt": now.isoformat(timespec="minutes"),
+            "fields": ["gu", "dong", "jibun", "name", "kind", "households", "useYear", "via"], "count": len(rows),
+            "rows": rows, "miss": {"|".join(k): v for k, v in sorted(miss.items())}}
+    tmp = OUT + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write('{"v":1,"source":' + json.dumps(data["source"], ensure_ascii=False) + ',"updatedAt":"' + data["updatedAt"] + '","fields":' +
+                json.dumps(data["fields"]) + ',"count":' + str(len(rows)) + ',\n"rows":[\n' +
+                ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n],\n"miss":' + json.dumps(data["miss"], ensure_ascii=False) + "}\n")
+    os.replace(tmp, OUT)
+    return rows
+
+
 def main():
     now = datetime.now(KST)
     old = {}
@@ -139,28 +159,49 @@ def main():
           f"이미 조회 {len(old):,} · 이번 대상 {len(todo):,} (호출 한도 {BUDGET:,})", flush=True)
 
     dongs = {}
+    for sg in {NAME2SGG[k[0]] for k in todo}:
+        dongs[sg] = {v: k[5:] for k, v in B.dong_names(sg).items()}
     found, nomatch, errors = 0, [], 0
+    stop = threading.Event()
+
+    def one(k):
+        gu, dong, jb = k
+        if stop.is_set():
+            return k, "skip", None
+        sg = NAME2SGG[gu]; bj = dongs[sg].get(dong)
+        if not bj:
+            return k, "nodong", None
+        gb = "1" if jb.startswith("산") else "0"
+        bun, ji = (list(map(int, jb.lstrip("산").split("-"))) + [0])[:2]
+        try:
+            return k, "ok", (lookup(sg, bj, gb, bun, ji), (sg, bj, gb, bun, ji))
+        except Budget:
+            stop.set(); return k, "skip", None
+        except Exception as e:
+            return k, "err", str(e)
+
     try:
-        for gu, dong, jb in todo:
-            sg = NAME2SGG[gu]
-            if sg not in dongs:
-                dongs[sg] = {v: k[5:] for k, v in B.dong_names(sg).items()}
-            bj = dongs[sg].get(dong)
-            if not bj:
-                miss[(gu, dong, jb)] = now.strftime("%Y-%m-%d"); continue
-            gb = "1" if jb.startswith("산") else "0"
-            bun, ji = (list(map(int, jb.lstrip("산").split("-"))) + [0])[:2]
-            try:
-                hit = lookup(sg, bj, gb, bun, ji)
-            except Budget:
-                raise
-            except Exception as e:
-                errors += 1; print("  ! " + str(e)[:150], flush=True); continue
-            if hit:
-                old[(gu, dong, jb)] = [gu, dong, jb, *hit]; found += 1; miss.pop((gu, dong, jb), None)
-            else:
-                nomatch.append((gu, dong, jb, sg, bj, gb, bun, ji))
-            time.sleep(0.05)
+        done = 0
+        with ThreadPoolExecutor(WORKERS) as ex:
+            for k, st, val in ex.map(one, todo):
+                if st == "nodong":
+                    miss[k] = now.strftime("%Y-%m-%d")
+                elif st == "err":
+                    errors += 1
+                    if errors <= 30:
+                        print("  ! " + val[:150], flush=True)
+                elif st == "ok":
+                    hit, args = val
+                    if hit:
+                        old[k] = [*k, *hit]; found += 1; miss.pop(k, None)
+                    else:
+                        nomatch.append((*k, *args))
+                done += 1
+                if done % 500 == 0:
+                    save(old, miss, now)
+                    print(f"  … {done:,}/{len(todo):,} · 찾음 {found:,} · 호출 {calls:,} · {(time.time() - T0) / 60:.0f}분", flush=True)
+        if stop.is_set():
+            raise Budget()
         # 건물 없는 필지: 같은 동·같은 본번의 다른 필지(단지 대표필지 후보)의 부속지번 목록에 있는지 확인
         groups = defaultdict(list)
         for k in list(old) + list(apt):
@@ -192,18 +233,9 @@ def main():
             else:
                 miss[(gu, dong, jb)] = now.strftime("%Y-%m-%d")
     except Budget:
-        print(f"[한도] 호출 {calls:,}회에 도달해 멈춤 — 남은 필지는 다음 실행 때 이어서 조회", flush=True)
+        print(f"[한도] 호출 {calls:,}회·{(time.time() - T0) / 60:.0f}분에서 멈춤 — 남은 필지는 다음 실행 때 이어서 조회", flush=True)
 
-    rows = sorted(old.values())
-    data = {"v": 1, "source": "국토교통부 건축HUB 건축물대장 (공공데이터포털)", "updatedAt": now.isoformat(timespec="minutes"),
-            "fields": ["gu", "dong", "jibun", "name", "kind", "households", "useYear", "via"], "count": len(rows),
-            "rows": rows, "miss": {"|".join(k): v for k, v in sorted(miss.items())}}
-    tmp = OUT + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write('{"v":1,"source":' + json.dumps(data["source"], ensure_ascii=False) + ',"updatedAt":"' + data["updatedAt"] + '","fields":' +
-                json.dumps(data["fields"]) + ',"count":' + str(len(rows)) + ',\n"rows":[\n' +
-                ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n],\n"miss":' + json.dumps(data["miss"], ensure_ascii=False) + "}\n")
-    os.replace(tmp, OUT)
+    rows = save(old, miss, now)
     print(f"[완료] 이번에 이름 찾음 {found:,} · 못 찾음(건물 없음 등) {len(miss):,} · 오류 {errors} · 호출 {calls:,} · 전체 {len(rows):,}곳", flush=True)
 
 
