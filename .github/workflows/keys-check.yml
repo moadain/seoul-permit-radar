@@ -2,6 +2,11 @@ name: API 키 점검
 
 on:
   workflow_dispatch:
+    inputs:
+      probe:
+        description: "건축물대장 시험 주소 (예: 서초구 반포동 1, 쉼표로 구분). 비우면 키 점검"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -17,4 +22,10 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           DATA_GO_KR_RH_KEY: ${{ secrets.DATA_GO_KR_RH_KEY }}
           REB_API_KEY: ${{ secrets.REB_API_KEY }}
-        run: python3 collector/check_keys.py
+          PROBE: ${{ github.event.inputs.probe }}
+        run: |
+          if [ -n "$PROBE" ]; then
+            IFS=',' read -ra A <<< "$PROBE"; python3 collector/bld_probe.py "${A[@]}"
+          else
+            python3 collector/check_keys.py
+          fi
