@@ -31,9 +31,7 @@ def kb(extra):
         print(f"[KB {extra}] 실패 {e}")
 
 
-for ex in ({}, {"지역코드": "11"}, {"지역코드": "1100000000"}, {"기간": "전체"}, {"기간": "10"}, {"조회시작일자": "198601", "조회종료일자": "202612"},
-           {"지역코드": "11", "기간": "전체"}, {"지역코드": "11", "조회시작일자": "200301", "조회종료일자": "202612"},
-           {"시작일자": "200301", "종료일자": "202612"}, {"월간주간구분코드": "02", "지역코드": "11"}):
+for ex in ({"기간": "30"}, {"기간": "45"}, {"지역코드": "11", "기간": "30"}, {"지역코드": "11", "기간": "45"}, {"월간주간구분코드": "02", "지역코드": "11", "기간": "30"}):
     kb(ex)
 
 if KEY:
@@ -45,9 +43,14 @@ if KEY:
         rows += next((b["row"] for b in d.get("SttsApiTbl", []) if "row" in b), [])
     for r in rows:
         nm = str(r.get("STATBL_NM"))
-        if re.search("아파트", nm) and re.search("가격지수", nm) and not re.search("규모|연령|전세|월세|전월세", nm):
-            print("  표", r.get("STATBL_ID"), nm, r.get("DTACYCLE_CD"), r.get("LOAD_PERIOD") or "", (r.get("STATBL_CMMT") or "")[:60])
-    for sid, cyc in (("A_2024_00045", "MM"),):
+        if r.get("DTACYCLE_CD") in ("WK", "W") or "주간" in nm or "(주)" in nm:
+            if "아파트" in nm and "가격지수" in nm:
+                print("  주간표", r.get("STATBL_ID"), nm, r.get("DTACYCLE_CD"))
+    cyc_set = sorted({str(r.get("DTACYCLE_CD")) for r in rows}); print("  주기 코드", cyc_set)
+    d = json.loads(get(f"{base}SttsApiTblData.do?KEY={k}&Type=json&STATBL_ID=A_2024_00045&DTACYCLE_CD=MM&WRTTIME_IDTFR_ID=202611&pIndex=1&pSize=300"))
+    rr = next((x["row"] for x in d.get("SttsApiTblData", []) if "row" in x), [])
+    print("  서울 분류", [(x["CLS_ID"], x["CLS_FULLNM"]) for x in rr if str(x.get("CLS_FULLNM", "")).startswith("서울") or x.get("CLS_NM") in ("서울", "전국", "수도권")])
+    for sid, cyc in ():
         u = f"{base}SttsApiTblData.do?KEY={k}&Type=json&STATBL_ID={sid}&DTACYCLE_CD={cyc}&pIndex=1&pSize=5"
         b = get(u); d = json.loads(b)
         blk = d.get("SttsApiTblData") or []
