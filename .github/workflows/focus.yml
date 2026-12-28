@@ -1,0 +1,41 @@
+name: 집중 지역 장기 실거래
+
+on:
+  schedule:
+    - cron: "23 19 * * 0"    # 매주 월요일 04:23 KST (주간 전망 작성 전)
+  workflow_dispatch:
+    inputs:
+      gu:
+        description: "추가할 자치구 (예: 노원구, 쉼표로 여러 개). 비우면 이미 받은 구만 갱신"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: focus
+  cancel-in-progress: false
+
+jobs:
+  focus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 서울부동산정보광장 아파트 실거래 (2006년~, 받은 분기는 건너뜀)
+        env:
+          FOCUS_GU: ${{ inputs.gu }}
+        run: python3 collector/focus.py
+
+      - name: 저장(커밋)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/focus
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -q -m "집중 지역 실거래 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          exit 1
