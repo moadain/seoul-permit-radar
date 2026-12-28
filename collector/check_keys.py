@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""API 키·외부 자료 연결 점검 (GitHub Actions 에서 실행, 키 값은 출력하지 않음)"""
+import json, os, re, sys, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+
+UA = {"User-Agent": "Mozilla/5.0 (seoul-permit-radar check)"}
+
+
+def get(url, timeout=60):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.status, r.read().decode("utf-8", "replace")
+
+
+def hide(s):
+    for k in ("REB_API_KEY", "DATA_GO_KR_KEY", "DATA_GO_KR_RH_KEY"):
+        v = os.environ.get(k)
+        if v:
+            s = s.replace(v, "***").replace(urllib.parse.quote(v, safe=""), "***")
+    return s
+
+
+def molit(name, svc, key):
+    url = (f"https://apis.data.go.kr/1613000/{svc}/get{svc}?serviceKey={urllib.parse.quote(key, safe='')}"
+           f"&LAWD_CD=11680&DEAL_YMD=202611&pageNo=1&numOfRows=3")
+    try:
+        st, body = get(url)
+    except Exception as e:
+        print(f"[{name}] 요청 실패: {hide(str(e))}"); return False
+    try:
+        root = ET.fromstring(body)
+    except Exception:
+        print(f"[{name}] XML 아님 (HTTP {st}): {hide(body[:300])}"); return False
+    code = root.findtext(".//resultCode") or root.findtext(".//returnReasonCode")
+    msg = root.findtext(".//resultMsg") or root.findtext(".//returnAuthMsg")
+    items = root.findall(".//item")
+    print(f"[{name}] HTTP {st} · 결과코드 {code} {msg} · 전체 {root.findtext('.//totalCount')}건 (강남구 2026-11)")
+    if items:
+        print(f"   필드: {[c.tag for c in items[0]]}")
+        for it in items[:3]:
+            d = {c.tag: (c.text or '').strip() for c in it}
+            print("   예시:", {k: d.get(k) for k in ("aptNm", "mhouseNm", "umdNm", "jibun", "dealAmount", "excluUseAr", "floor", "dealYear", "dealMonth", "dealDay", "cdealType", "dealingGbn")})
+    return code in ("00", "000") and bool(items)
+
+
+def reb(key):
+    ok = False
+    try:
+        st, body = get(f"https://www.reb.or.kr/r-one/openapi/SttsApiTbl.do?KEY={urllib.parse.quote(key, safe='')}&Type=json&pIndex=1&pSize=1000")
+        d = json.loads(body)
+        blocks = d.get("SttsApiTbl") or []
+        head = next((b["head"] for b in blocks if "head" in b), [])
+        rows = next((b["row"] for b in blocks if "row" in b), [])
+        print(f"[R-ONE 통계표 목록] HTTP {st} · {hide(json.dumps(head, ensure_ascii=False))[:300]} · {len(rows)}개")
+        hit = [r for r in rows if "아파트" in str(r.get("STATBL_NM")) and re.search("매매가격지수|실거래가격지수", str(r.get("STATBL_NM")))]
+        for r in hit[:40]:
+            print("   ", {k: r.get(k) for k in ("STATBL_ID", "STATBL_NM", "DTACYCLE_CD", "DTACYCLE_NM", "LOAD_PERIOD", "STATBL_CMMT")})
+        if not rows:
+            print("   응답 앞부분:", hide(body[:400]))
+        ok = bool(rows)
+    except Exception as e:
+        print(f"[R-ONE] 실패: {hide(str(e))}")
+    return ok
+
+
+def kb():
+    ok = True
+    for nm, q in (("KB 월간 아파트 매매가격지수", {"월간주간구분코드": "01", "매물종별구분": "01", "매매전세코드": "01"}),
+                  ("KB 주간 아파트 매매가격지수", {"월간주간구분코드": "02", "매물종별구분": "01", "매매전세코드": "01"})):
+        try:
+            st, body = get("https://data-api.kbland.kr/bfmstat/weekMnthlyHuseTrnd/priceIndex?" + urllib.parse.urlencode(q))
+            d = json.loads(body)["dataBody"]
+            data = d["data"]
+            dates = data.get("날짜리스트", [])
+            regs = data.get("데이터리스트", [])
+            seoul = [r["지역명"] for r in regs if str(r.get("지역코드", "")).startswith("11")]
+            print(f"[{nm}] HTTP {st} · 결과코드 {d.get('resultCode')} · 기간 {dates[:1]}~{dates[-1:]} ({len(dates)}개) · 지역 {len(regs)}곳 · 서울 {len(seoul)}곳 {seoul[:6]}")
+            if regs:
+                print("   예시:", regs[0].get("지역명"), regs[0].get("dataList", [])[-3:])
+        except Exception as e:
+            ok = False
+            print(f"[{nm}] 실패: {e}")
+    return ok
+
+
+res = {}
+dk = os.environ.get("DATA_GO_KR_KEY", "").strip()
+rk = os.environ.get("DATA_GO_KR_RH_KEY", "").strip() or dk
+print("== 공공데이터포털 ==" if dk else "== 공공데이터포털: DATA_GO_KR_KEY 비어 있음 ==")
+if dk:
+    res["아파트 매매 실거래 상세"] = molit("아파트 매매 실거래 상세", "RTMSDataSvcAptTradeDev", dk)
+    res["연립다세대 매매 실거래"] = molit("연립다세대 매매 실거래", "RTMSDataSvcRHTrade", rk)
+k = os.environ.get("REB_API_KEY", "").strip()
+print("== 한국부동산원 R-ONE ==" if k else "== R-ONE: REB_API_KEY 비어 있음 ==")
+if k:
+    res["한국부동산원 R-ONE"] = reb(k)
+print("== KB (키 없음) ==")
+res["KB 가격지수"] = kb()
+print("\n결과:", json.dumps(res, ensure_ascii=False))
