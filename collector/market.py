@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 KST = timezone(timedelta(hours=9))
 BASE = "https://land.seoul.go.kr/land"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "market.json")
+IDX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "indices.json")   # indices.py 결과 (KB·부동산원)
 FROM = "200601"
 
 AREAS = {
@@ -166,12 +167,13 @@ def r1(x, d=1):
     return None if x is None else round(x, d)
 
 
-def stats_for(ms, vol, price, last_full):
-    """ms: 월 목록, vol/price: 같은 길이 리스트. last_full: 통계에 쓰는 마지막 완결 월 인덱스"""
+def stats_for(ms, vol, price, last_full, smooth=3):
+    """ms: 월 목록, vol/price: 같은 길이 리스트. last_full: 통계에 쓰는 마지막 완결 월 인덱스.
+    smooth: 가격 이동평균 개월 수 (평균 거래가는 3, 조사 지수(KB)는 1)"""
     vol = vol[:last_full + 1]
     price = price[:last_full + 1]
     ms = ms[:last_full + 1]
-    v3, p3 = ma(vol, 3), ma(price, 3)
+    v3, p3 = ma(vol, 3), ma(price, smooth)
     v_yoy = chg(v3, 12)            # 거래량(3개월 평균) 전년비
     p_yoy = chg(p3, 12)            # 가격(3개월 평균) 전년비
     out = {"lastMonth": ms[-1]}
@@ -251,6 +253,25 @@ def stats_for(ms, vol, price, last_full):
     return out
 
 
+def align(src, ms):
+    """indices.json 의 {dates, areas} → 월 목록 ms 에 맞춘 {지역코드: [값]}"""
+    if not src or not src.get("dates"):
+        return {}
+    pos = {d: i for i, d in enumerate(src["dates"])}
+    return {cd: [vals[pos[m]] if m in pos and pos[m] < len(vals) else None for m in ms] for cd, vals in src["areas"].items()}
+
+
+def long_base(dates, vals):
+    """조사 지수 전체 기간(1986~)의 12개월 뒤 변화 분포"""
+    pts = [(d, v) for d, v in zip(dates, vals) if v]
+    if len(pts) < 60:
+        return None
+    f = [100 * (pts[i + 12][1] / pts[i][1] - 1) for i in range(len(pts) - 12)]
+    worst = min(range(len(f)), key=lambda i: f[i])
+    return {"from": pts[0][0], "n": len(f), "upShare": r1(100 * sum(1 for x in f if x > 0) / len(f)), "median": r1(pct(f, .5)),
+            "p10": r1(pct(f, .1)), "p90": r1(pct(f, .9)), "worst": {"ym": pts[worst][0], "chg": r1(f[worst])}}
+
+
 def main():
     now = datetime.now(KST)
     cur = now.strftime("%Y%m")
@@ -297,11 +318,23 @@ def main():
         idx[i] = idx[i - 1] * math.exp(num / den) if den > wsum * 0.6 else idx[i - 1]
     areas["11000"]["index"] = [r1(x, 2) for x in idx]
 
+    # KB·한국부동산원 지수 (indices.py). 통계의 가격은 KB 월간 지수(장기 기준) → 없으면 참고지수/평균가
+    ind = json.load(open(IDX, encoding="utf-8")) if os.path.exists(IDX) else {}
+    kbm = (ind.get("kb") or {}).get("saleMonthly") or {}
+    kb, reb = align(kbm, ms), align((ind.get("reb") or {}).get("saleMonthly"), ms)
     for cd, a in areas.items():
-        # 결측(거래 0건 월의 평균가)은 None 그대로. 서울 전체는 구성 효과를 없앤 지수로 통계를 낸다
-        series = a["index"] if cd == "11000" else a["salePrice"]
-        a["stats"] = stats_for(ms, [x or 0 for x in a["sale"]], series, last_full)
+        a["kb"], a["reb"] = kb.get(cd), reb.get(cd)
+        if a["kb"] and sum(1 for x in a["kb"][:last_full + 1] if x) >= 120:
+            series, smooth, src = a["kb"], 1, "kb"
+        else:
+            # 결측(거래 0건 월의 평균가)은 None 그대로. 서울 전체는 구성 효과를 없앤 지수로 통계를 낸다
+            series, smooth, src = (a["index"], 3, "ref") if cd == "11000" else (a["salePrice"], 3, "avg")
+        a["stats"] = stats_for(ms, [x or 0 for x in a["sale"]], series, last_full, smooth)
+        a["stats"]["priceSource"] = src
+        if kbm.get("areas", {}).get(cd):
+            a["stats"]["longBase"] = long_base(kbm["dates"], kbm["areas"][cd])
     a = areas["11000"]
+    a["stats"]["refPriceYoY"] = stats_for(ms, [x or 0 for x in a["sale"]], a["index"], last_full)["now"]["priceYoY"]
     a["stats"]["rawPriceYoY"] = stats_for(ms, [x or 0 for x in a["sale"]], a["salePrice"], last_full)["now"]["priceYoY"]
 
     # 한국부동산원 서울 아파트 매매가격 월간 변동률 (공식 지수, 최근값만 제공됨)
@@ -314,14 +347,15 @@ def main():
     data = {"v": 1, "source": "서울부동산정보광장 아파트 동향(실거래 신고 기준, 계약월)", "updatedAt": now.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
             "months": ms, "partial": [ms[-1]], "provisional": [ms[-2]], "official": official, "events": [{"ym": a, "name": b} for a, b in EVENTS],
             "areas": areas, "errors": errors,
-            "note": "평균 거래금액은 그달 거래된 단지·면적 구성에 따라 흔들립니다(지수 아님). 통계는 3개월 평균을 쓰고, 서울 전체는 구 고정가중 지수로 구성 효과를 줄였습니다."}
+            "indices": {"kb": (ind.get("kb") or {}).get("source"), "reb": (ind.get("reb") or {}).get("source"), "updatedAt": ind.get("updatedAt")},
+            "note": "통계의 가격은 KB 월간 아파트 매매가격지수(없으면 평균 거래가 기반 참고지수)입니다. 평균 거래금액은 그달 거래된 단지·면적 구성에 따라 흔들립니다(지수 아님)."}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, OUT)
     s = areas["11000"]["stats"]
-    print(f"[시장] 저장 {os.path.getsize(OUT):,}B · 서울 거래량 전년비 {s['now']['volYoY']}% · 지수 전년비 {s['now']['priceYoY']}% (평균가 {s['rawPriceYoY']}%) · 12개월 통계전망 {s['forecast'].get('12')} · 공식 {official}")
+    print(f"[시장] 저장 {os.path.getsize(OUT):,}B · 서울 거래량 전년비 {s['now']['volYoY']}% · 지수 전년비 {s['now']['priceYoY']}% (가격 기준 {s['priceSource']} · 참고지수 {s['refPriceYoY']}% · 평균가 {s['rawPriceYoY']}%) · 장기 {s.get('longBase')} · 12개월 통계전망 {s['forecast'].get('12')} · 공식 {official}")
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: collect
+  group: market
   cancel-in-progress: false
 
 jobs:
@@ -19,14 +19,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: KB·한국부동산원 아파트 가격지수
+        env:
+          REB_API_KEY: ${{ secrets.REB_API_KEY }}
+        run: python3 collector/indices.py
+
       - name: 서울 아파트 거래량·평균가 (2006년~) 받고 통계 계산
+        if: always()
         run: python3 collector/market.py
 
       - name: 바뀐 자료 저장(커밋)
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market.json
+          git add data/market.json; if [ -f data/indices.json ]; then git add data/indices.json; fi
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -q -m "시장 지표 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
           for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
