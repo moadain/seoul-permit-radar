@@ -2790,7 +2790,14 @@ async function syncNow(manual) {
     SYNC.msg = "";
     if (manual) showToast(pushed ? "GitHub에 저장했습니다." : "GitHub 기록과 같습니다(최신 상태).");
   } catch (e) {
-    const m = syncMeta(); m.err = String(e && e.message || e).slice(0, 120); saveSyncMeta(m);
+    let msg = String(e && e.message || e);
+    if (e instanceof TypeError) {
+      /* 응답 자체를 못 받음: 네트워크 차단인지, 이 요청만 막혔는지 구분 */
+      const reach = await fetch("https://api.github.com/zen", { cache: "no-store" }).then((r) => r.ok || r.status === 403).catch(() => false);
+      msg = reach ? "브라우저가 GitHub 요청을 막았습니다(광고 차단·개인정보 보호 확장 프로그램 확인)"
+        : "이 기기에서 api.github.com 에 접속할 수 없습니다(인터넷·회사망·보안 프로그램·VPN 확인)";
+    }
+    const m = syncMeta(); m.err = msg.slice(0, 120); saveSyncMeta(m);
     SYNC.msg = "";
     if (manual) showToast(`동기화 실패: ${m.err}`);
   } finally {
@@ -2823,10 +2830,10 @@ function renderSyncStatus() {
 function openSyncModal() { $("sync-token").value = ""; renderSyncStatus(); openModal("sync-modal"); }
 const closeSyncModal = () => closeModal("sync-modal");
 async function saveSyncToken() {
-  const t = $("sync-token").value.trim();
+  const t = $("sync-token").value.replace(/[\s\u200b-\u200d\ufeff\u00a0]/g, "");
   if (!t && !syncToken()) { showToast("토큰을 붙여넣으세요."); return; }
   if (t) {
-    if (/\s/.test(t) || t.length < 20) { showToast("토큰 형식이 아닙니다. 공백 없이 전체를 붙여넣으세요."); return; }
+    if (!/^[\x21-\x7e]{20,}$/.test(t)) { showToast("토큰 형식이 아닙니다. github_pat_ 로 시작하는 전체를 다시 복사해 붙여넣으세요."); return; }
     try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify({ token: t })); } catch (e) { showToast("브라우저에 저장하지 못했습니다."); return; }
     const m = syncMeta(); m.err = ""; m.dirty = true; saveSyncMeta(m);
   }
