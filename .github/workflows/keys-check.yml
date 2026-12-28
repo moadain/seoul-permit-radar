@@ -24,7 +24,9 @@ jobs:
           REB_API_KEY: ${{ secrets.REB_API_KEY }}
           PROBE: ${{ github.event.inputs.probe }}
         run: |
-          if [ -n "$PROBE" ]; then
+          if [ "$PROBE" = "index" ]; then
+            python3 collector/index_probe.py
+          elif [ -n "$PROBE" ]; then
             IFS=',' read -ra A <<< "$PROBE"; python3 collector/bld_probe.py "${A[@]}"
           else
             python3 collector/check_keys.py
