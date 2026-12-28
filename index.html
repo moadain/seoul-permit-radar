@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서울 토허제 레이더 (Seoul Land Permit Radar)</title>
+    <!-- 외부 CDN 없음: Tailwind CSS는 빌드해서 아래에 내장, 아이콘은 SVG로 내장 -->
+    <style>/* Tailwind CSS v3 (MIT) — 이 파일에서 쓰는 클래스만 빌드 */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Pretendard,Apple SD Gothic Neo,Malgun Gothic,Noto Sans KR,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-3{left:.75rem}.right-5{right:1.25rem}.top-0{top:0}.top-2\.5{top:.625rem}.top-20{top:5rem}.z-30{z-index:30}.z-50{z-index:50}.col-span-full{grid-column:1/-1}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:.25rem}.mr-1{margin-right:.25rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-2{height:.5rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-auto{height:auto}.h-full{height:100%}.max-h-40{max-height:10rem}.max-h-48{max-height:12rem}.max-h-\[370px\]{max-height:370px}.max-h-\[480px\]{max-height:480px}.max-h-\[82vh\]{max-height:82vh}.min-h-\[60px\]{min-height:60px}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-2{width:.5rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.translate-y-20{--tw-translate-y:5rem}.transform,.translate-y-20{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-3>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.75rem*var(--tw-space-x-reverse));margin-left:calc(.75rem*(1 - var(--tw-space-x-reverse)))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-brand-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-sky-600{--tw-border-opacity:1;border-color:rgb(2 132 199/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-900{--tw-border-opacity:1;border-color:rgb(15 23 42/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-blue-400{--tw-bg-opacity:1;background-color:rgb(96 165 250/var(--tw-bg-opacity,1))}.bg-brand-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-brand-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-brand-50\/70{background-color:rgba(239,246,255,.7)}.bg-brand-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-brand-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-900{--tw-bg-opacity:1;background-color:rgb(6 78 59/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-50\/80{background-color:rgba(238,242,255,.8)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-200{--tw-bg-opacity:1;background-color:rgb(186 230 253/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-sky-900{--tw-bg-opacity:1;background-color:rgb(12 74 110/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2{padding-bottom:.5rem}.pb-4{padding-bottom:1rem}.pl-4{padding-left:1rem}.pl-9{padding-left:2.25rem}.pr-1{padding-right:.25rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-brand-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-brand-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-brand-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.hover\:bg-brand-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-100\/70:hover{background-color:rgba(241,245,249,.7)}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(245 158 11/var(--tw-ring-opacity,1))}.focus\:ring-brand-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246/var(--tw-ring-opacity,1))}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129/var(--tw-ring-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:w-auto{width:auto}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:gap-2{gap:.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-right{text-align:right}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:inline{display:inline}.md\:h-16{height:4rem}.md\:w-auto{width:auto}.md\:flex-nowrap{flex-wrap:nowrap}.md\:py-0{padding-top:0;padding-bottom:0}}@media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:block{display:block}.lg\:inline{display:inline}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width:1280px){.xl\:flex-row{flex-direction:row}.xl\:items-center{align-items:center}}</style>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .gu-node {
+            transition: transform 0.15s ease, filter 0.15s ease;
+            cursor: pointer;
+        }
+        .gu-node:hover {
+            filter: brightness(0.95);
+        }
+        /* 인쇄: [인쇄 / PDF 저장] 버튼은 body에 print-report 클래스를 붙여 보고서만 인쇄.
+           (예전 visibility 방식은 숨긴 요소가 자리를 차지해 같은 페이지가 수십 장 반복됐음) */
+        @media print {
+            body.print-report > * { display: none !important; }
+            body.print-report > #report-modal {
+                display: block !important; position: static !important; inset: auto !important;
+                background: #fff !important; backdrop-filter: none !important; padding: 0 !important; overflow: visible !important;
+            }
+            body.print-report #report-modal > div { max-width: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; margin: 0 !important; overflow: visible !important; }
+            body.print-report #report-printable-area { max-height: none !important; overflow: visible !important; padding: 0 !important; }
+            body.print-report .no-print { display: none !important; }
+            body.print-report #report-modal * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body.print-report #report-printable-area .rep-block { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 상단 헤더 -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3 min-w-0 flex-1">
+                <div class="bg-brand-600 text-white p-2 rounded-xl shadow-sm shrink-0">
+                    <i data-lucide="radar" class="w-5 h-5"></i>
+                </div>
+                <div class="truncate">
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">
+                        서울 토허제 레이더 <span class="text-xs font-semibold text-brand-600 hidden sm:inline">Seoul Land Permit Radar</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-500 hidden lg:block truncate">
+                        서울특별시 토지거래허가 승인 내역 일별·기간별 트래킹 및 시장 분석 시스템
+                    </p>
+                </div>
+            </div>
+
+            <!-- 상단 기능 버튼 그룹 -->
+            <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 w-full md:w-auto">
+                <span id="live-status" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-500 mr-1.5"></span>
+                    <span id="status-text">시뮬레이션 모드</span>
+                </span>
+
+                <!-- 1. 서울 토허제 지도 (도식화 히트맵) -->
+                <button onclick="openMapModal()" class="text-xs sm:text-sm bg-sky-600 hover:bg-sky-700 text-white font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-sm" title="자치구별 토지거래허가 집중도 지도">
+                    <i data-lucide="map" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">서울 토허제 지도</span>
+                </button>
+
+                <!-- 2. 관심지역 알림 -->
+                <button onclick="openWatchlistModal()" class="text-xs sm:text-sm bg-amber-500 hover:bg-amber-600 text-white font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-sm" title="관심 소재지·아파트 알림 설정">
+                    <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                    <span class="hidden lg:inline">관심지역</span>
+                    <span id="watchlist-badge" class="bg-white text-amber-700 text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+                </button>
+
+                <!-- 3. 보고서 조회 -->
+                <button onclick="openReportModal()" class="text-xs sm:text-sm bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-sm">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">보고서 조회</span>
+                </button>
+
+                <!-- 4. 데이터 업데이트 (표 붙여넣기 + JSON 업로드 통합 그룹) -->
+                <button onclick="openUpdateModal()" class="text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-sm">
+                    <i data-lucide="database-zap" class="w-4 h-4"></i>
+                    <span id="update-btn-label">데이터 업데이트</span>
+                </button>
+
+                <!-- 저장 데이터 초기화 -->
+                <button id="clear-storage-btn" onclick="clearSavedData()" class="hidden text-xs text-slate-600 hover:bg-slate-100 border border-slate-300 font-semibold px-2 py-1.5 rounded-lg transition items-center gap-1" title="저장된 실데이터 초기화">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div id="sim-banner" class="hidden bg-amber-50 border-b border-amber-300 text-amber-900 text-xs sm:text-sm px-4 py-2 text-center font-semibold">
+        ⚠ 현재 <u>가상(시뮬레이션) 데이터</u>입니다. 표시되는 허가 건수·소재지·단지명은 실제 허가 내역이 아닙니다. 실제 분석은 상단 [데이터 업데이트]로 실데이터를 등록하세요.
+    </div>
+
+    <!-- 관심지역 매칭 긴급 알림 팝업 -->
+    <div id="watchlist-alert-popup" class="fixed top-20 right-5 z-50 max-w-md w-full bg-white border-2 border-amber-400 rounded-2xl shadow-2xl p-4 hidden">
+        <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">관심지역 토지거래허가 포착!</span>
+                    <h4 class="text-sm font-bold text-slate-900" id="alert-popup-title">관심지역 신규 허가 0건 발생</h4>
+                </div>
+            </div>
+            <button onclick="closeWatchlistAlert()" class="text-slate-400 hover:text-slate-600 p-1">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <div id="alert-popup-list" class="mt-3 max-h-40 overflow-y-auto space-y-1.5 text-xs bg-amber-50/70 p-2.5 rounded-xl border border-amber-100"></div>
+        <div class="mt-3 flex justify-end">
+            <button onclick="closeWatchlistAlert()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-xs font-bold transition">확인 완료</button>
+        </div>
+    </div>
+
+    <!-- 메인 컨테이너 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- 날짜 및 기간 조회 바 -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button onclick="shiftPeriod(-1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition" title="이전 기간">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex items-center gap-1 sm:gap-2 bg-slate-50 px-1.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 min-w-0 flex-1 sm:flex-none">
+                        <i data-lucide="calendar" class="hidden sm:block w-4 h-4 text-brand-600 shrink-0"></i>
+                        <input type="date" id="start-date-input" onchange="onCustomDateChange()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none min-w-0 w-full sm:w-auto">
+                        <span class="text-slate-400 font-bold">~</span>
+                        <input type="date" id="end-date-input" onchange="onCustomDateChange()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none min-w-0 w-full sm:w-auto">
+                    </div>
+                    <button onclick="shiftPeriod(1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition" title="다음 기간">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                    </div>
+                    <span id="period-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700">
+                        기준일 조회
+                    </span>
+                </div>
+
+                <!-- 기간 프리셋 버튼 -->
+                <div class="flex flex-wrap items-center gap-1.5" id="range-preset-buttons">
+                    <span class="text-xs text-slate-400 mr-1 font-medium">조회 기간:</span>
+                    <button data-preset="today" onclick="setRangePreset('today')" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-brand-600 text-white" title="보유 데이터의 가장 최근 날짜 하루">
+                        최신일
+                    </button>
+                    <button data-preset="1w" onclick="setRangePreset('1w')" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        1주일
+                    </button>
+                    <button data-preset="1m" onclick="setRangePreset('1m')" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        한달
+                    </button>
+                    <button data-preset="3m" onclick="setRangePreset('3m')" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        3개월
+                    </button>
+                </div>
+            </div>
+
+            <!-- 상세 필터 조건 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">처리구분</label>
+                    <select id="status-filter" onchange="applyFilters()" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="APPROVED" selected>허가만 (기본)</option>
+                        <option value="NONAPPROVED">비승인만 (취소·취하·불허가·반려 등)</option>
+                        <option value="ALL">전체</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">시/군/구 (서울 자치구)</label>
+                    <select id="sigungu-filter" onchange="applyFilters()" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="ALL">서울특별시 전체 (25개 자치구)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">허가 이용목적</label>
+                    <select id="purpose-filter" onchange="applyFilters()" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="ALL">전체 이용목적</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">법정동 / 지번 / 아파트 검색</label>
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                        <input type="text" id="keyword-filter" oninput="applyFilters()" placeholder="예: 대치동, 둔촌, 은마" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 핵심 요약 카드 -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span id="stat-total-title" class="text-xs font-semibold text-slate-500">조회 기간 허가 건수</span>
+                    <span class="p-2 rounded-lg bg-brand-50 text-brand-600">
+                        <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span id="stat-total-count" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
+                    <span class="text-sm font-semibold text-slate-500">건</span>
+                </div>
+                <p id="stat-count-sub" class="text-xs text-slate-400 mt-1">서울특별시 승인 기준</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-500">최다 허가 자치구</span>
+                    <span class="p-2 rounded-lg bg-amber-50 text-amber-600">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span id="stat-top-region" class="text-xl sm:text-2xl font-extrabold text-slate-900">-</span>
+                </div>
+                <p id="stat-top-region-sub" class="text-xs text-slate-400 mt-1">조회 기간 내 최다 승인 구</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-500">단지명 확정 허가</span>
+                    <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+                        <i data-lucide="building-2" class="w-4 h-4"></i>
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span id="stat-apt-count" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
+                    <span class="text-sm font-semibold text-slate-500">건</span>
+                </div>
+                <p id="stat-apt-sub" class="text-xs text-slate-400 mt-1">단지명 식별 기준 집계</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-500">조회 대상 기간</span>
+                    <span class="p-2 rounded-lg bg-emerald-50 text-emerald-600">
+                        <i data-lucide="calendar-range" class="w-4 h-4"></i>
+                    </span>
+                </div>
+                <div class="mt-3">
+                    <span id="stat-period-days" class="text-base lg:text-lg font-extrabold text-slate-900 whitespace-nowrap">-</span>
+                </div>
+                <p id="stat-period-sub" class="text-xs text-slate-400 mt-1">일자별 전체 내역 조회</p>
+            </div>
+        </section>
+
+        <!-- 상세 허가 내역 테이블 -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span>상세 허가 내역 (전체 조회)</span>
+                        <span id="table-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0건</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">행을 클릭하면 상세 정보 및 해당 소재지의 최근 1개월·3개월 누적 허가 건수를 확인할 수 있습니다.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openMapModal()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 flex items-center gap-1.5 transition">
+                        <i data-lucide="map" class="w-4 h-4"></i>
+                        <span>자치구별 지도 보기</span>
+                    </button>
+                    <button onclick="exportToCSV()" class="text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 flex items-center gap-1.5 transition">
+                        <i data-lucide="download" class="w-4 h-4 text-emerald-600"></i>
+                        <span>CSV 다운로드</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                            <th class="py-3 px-4">허가일자</th>
+                            <th class="py-3 px-4">시/군/구</th>
+                            <th class="py-3 px-4">소재지 (법정동·지번)</th>
+                            <th class="py-3 px-4">아파트 / 단지명</th>
+                            <th class="py-3 px-4">허가 이용목적</th>
+                            <th class="py-3 px-4">처리구분</th>
+                            <th class="py-3 px-4 text-center">상세</th>
+                        </tr>
+                    </thead>
+                    <tbody id="permits-table-body" class="divide-y divide-slate-100 text-sm text-slate-700"></tbody>
+                </table>
+            </div>
+
+            <div id="empty-state" class="hidden py-16 px-4 text-center">
+                <div class="mx-auto w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                    <i data-lucide="folder-search" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-sm font-bold text-slate-800">조회된 토지거래허가 내역이 없습니다</h3>
+                <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                    선택한 기간이나 자치구/이용목적 조건에 해당하는 승인 내역이 없습니다. 기간을 넓히거나 상단 [데이터 업데이트]에서 표를 등록해 보세요.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- [기능 1] 서울 토허제 지도 (자치구 경계 단순화 도식화 히트맵) 모달 -->
+    <div id="map-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-5xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="px-6 py-4 bg-sky-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="map" class="w-5 h-5 text-sky-300"></i>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base">서울 토허제 지도 (자치구별 승인 집중도 히트맵)</h3>
+                        <p class="text-[11px] text-sky-200">구 경계를 클릭하면 해당 자치구의 상세 허가 내역으로 즉시 필터링됩니다.</p>
+                    </div>
+                </div>
+                <button onclick="closeMapModal()" class="text-sky-200 hover:text-white p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- 지도 모달 내 기간 설정 컨트롤 -->
+            <div class="px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-slate-600">지도 기준 기간:</span>
+                    <input type="date" id="map-start-date" onchange="renderSeoulHeatmap()" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800">
+                    <span class="text-slate-400 font-bold">~</span>
+                    <input type="date" id="map-end-date" onchange="renderSeoulHeatmap()" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800">
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button data-map-preset="today" onclick="setMapPreset('today')" class="map-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-sky-50 text-slate-700">최신일</button>
+                    <button data-map-preset="1w" onclick="setMapPreset('1w')" class="map-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-sky-50 text-slate-700">1주일</button>
+                    <button data-map-preset="1m" onclick="setMapPreset('1m')" class="map-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-sky-50 text-slate-700">한달</button>
+                    <button data-map-preset="3m" onclick="setMapPreset('3m')" class="map-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-sky-50 text-slate-700">3개월</button>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                <!-- 좌측 2/3: 서울시 25개 자치구 경계 SVG 지도 -->
+                <div class="lg:col-span-2 bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col items-center">
+                    <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span id="map-summary-label" class="text-xs font-bold text-slate-700">선택 기간 총 0건</span>
+                        <!-- 건수 구간 범례 -->
+                        <div id="map-legend" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold"></div>
+                    </div>
+
+                    <!-- 단순화한 서울시 25개 자치구 경계 도식 SVG -->
+                    <svg id="seoul-gu-svg" viewBox="0 0 740 616" class="w-full h-auto max-h-[480px] select-none" role="img" aria-label="서울 자치구 행정구역 지도"><g id="seoul-gu-polygons"></g></svg>
+<div id="map-sim-note" class="hidden mt-2 text-center text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg py-1.5">⚠ 가상(시뮬레이션) 데이터 기반 지도입니다 — 실제 허가 분포가 아닙니다</div>
+<p id="map-filter-note" class="mt-2 text-[11px] text-slate-500 text-center"></p>
+<p class="mt-1 text-[10px] text-slate-400 text-center">색 구간은 선택 기간의 구별 건수 분포(사분위)에 맞춰 자동으로 정해집니다. 행정구역 경계: 통계청 2013 서울 시군구 경계(southkorea/seoul-maps 단순화본), 자치구 구성은 현재와 동일</p>
+                </div>
+
+                <!-- 우측 1/3: 자치구별 승인 건수 순위 리스트 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                    <h4 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2">
+                        자치구별 승인 건수 순위 (TOP 25)
+                    </h4>
+                    <div id="map-ranking-list" class="max-h-[370px] overflow-y-auto space-y-1.5 pr-1 text-xs"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- [기능 3] 데이터 업데이트 통합 모달 (서울시 표 붙여넣기 + JSON 파일 업로드 그룹화) -->
+    <div id="update-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="database-zap" class="w-5 h-5 text-emerald-300"></i>
+                    <h3 class="font-bold text-base">데이터 업데이트 방식 선택</h3>
+                </div>
+                <button onclick="closeUpdateModal()" class="text-emerald-200 hover:text-white p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- 자동 수집 모드 안내 (웹 주소로 열었을 때) -->
+            <div id="auto-panel" class="hidden px-6 py-4 bg-sky-50 border-b border-sky-100 text-xs text-sky-900 leading-relaxed"></div>
+
+            <!-- 방식 선택 탭 -->
+            <div id="update-tabs" class="grid grid-cols-3 border-b border-slate-200 bg-slate-50">
+                <button id="tab-btn-paste" onclick="switchUpdateTab('paste')" class="py-3 px-4 text-xs sm:text-sm font-bold border-b-2 border-emerald-600 text-emerald-700 bg-white flex items-center justify-center gap-1.5">
+                    <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+                    <span>① 표 붙여넣기</span>
+                </button>
+                <button id="tab-btn-json" onclick="switchUpdateTab('json')" class="py-3 px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5">
+                    <i data-lucide="file-json" class="w-4 h-4"></i>
+                    <span>② JSON 불러오기</span>
+                </button>
+            <button id="tab-btn-ref" onclick="switchUpdateTab('ref')" class="py-3 px-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5">
+                    <i data-lucide="building-2" class="w-4 h-4"></i>
+                    <span>③ 단지 기준DB</span>
+                </button>
+            </div>
+
+            <!-- 탭 1: 표 복사/붙여넣기 -->
+            <div id="update-panel-paste" class="p-6 space-y-3 text-sm">
+                <div class="text-xs text-slate-600 leading-relaxed space-y-1">
+                    <p>서울부동산정보광장(<strong>land.seoul.go.kr</strong>) → 기타정보 → 토지거래허가 → <strong>토지거래허가 내역 조회</strong>에서 자치구와 기간을 골라 조회한 뒤, 결과 표를 드래그해 복사(<kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-[11px]">Ctrl+C</kbd>)하고 아래에 붙여넣으세요(<kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-[11px]">Ctrl+V</kbd>). 머리글이나 페이지 전체를 함께 복사해도 됩니다.</p>
+                    <p class="text-amber-700 font-semibold">사이트는 <u>자치구별로, 최대 62일치</u>만 조회되고 자료를 보관하지 않습니다. 25개 구를 각각 붙여넣고, 자료가 끊기지 않게 60일 안에 한 번씩 갱신하세요. 아래 [수집 현황]에서 구별로 어디까지 모았는지 확인할 수 있습니다.</p>
+                </div>
+                <textarea id="paste-textarea" rows="8" placeholder="여기에 복사한 서울시 토지거래허가 표 내용을 붙여넣으세요..." class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                <div class="pt-2 flex flex-wrap justify-between items-center gap-2">
+                    <span class="text-xs text-emerald-700 font-medium leading-relaxed">* 같은 표를 다시 붙여넣거나 기간이 겹쳐도 중복은 제외됩니다.<br>* 같은 날·같은 지번의 허가가 여러 행이면 각각 1건으로 집계합니다.<br>* 취소·취하·불허가·반려 행도 저장하며, 집계는 기본적으로 '허가'만 셉니다.</span>
+                    <div class="flex gap-2">
+                        <button onclick="parsePastedTable(false)" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition">전체 덮어쓰기</button>
+                        <button onclick="parsePastedTable(true)" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-sm">신규 내역 누적 추가</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 2: JSON 파일 업로드 -->
+            <div id="update-panel-json" class="hidden p-6 space-y-4 text-sm">
+                <div class="border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center bg-slate-50 hover:bg-slate-100/70 transition">
+                    <div class="mx-auto w-12 h-12 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mb-3">
+                        <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-slate-900">파이썬 수집기 결과 파일(seoul_land_permits.json) 선택</h4>
+                    <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">서울시 조회 응답 원본(<code>ADDRESS · HNDL_YMD · USE_PURP · JOB_GBN_NM · ACC_NO</code>), 그 응답들을 모은 배열, 이 앱의 백업 파일을 모두 읽습니다.<br>원본의 접수번호(ACC_NO)가 있으면 그것으로 중복을 판별하고, 나중에 취소된 건은 상태를 갱신합니다.</p>
+                    <label for="json-upload" class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
+                        <i data-lucide="folder-open" class="w-4 h-4"></i>
+                        <span>JSON 파일 찾아보기</span>
+                    </label>
+                    <input type="file" id="json-upload" accept=".json" onchange="handleJsonUpload(event)" class="hidden">
+                </div>
+            </div>
+        <!-- 탭 3: 단지 기준DB -->
+        <div id="update-panel-ref" class="hidden p-6 space-y-3 text-sm">
+            <p class="text-xs text-slate-600 leading-relaxed">소재지(법정동·지번)가 실제 아파트 단지인지 판별하는 <strong>기준 데이터</strong>를 올립니다. 법정동+지번이 <strong>정확히 일치</strong>할 때만 단지명을 붙이며, 일치하지 않으면 비워 둡니다. 부번만 다른 경우는 "후보"로 따로 표시합니다.</p>
+            <ul class="text-xs text-slate-600 list-disc pl-4 space-y-1">
+                <li><strong>국토교통부 실거래가 공개시스템</strong> 아파트 매매 CSV(열: 시군구, 번지, 단지명)를 그대로 올릴 수 있습니다. (EUC-KR/UTF-8 자동 인식)</li>
+                <li>공공데이터포털 건축물대장 등에서 만든 CSV·JSON도 가능합니다. 필요한 열: <code>시군구(또는 자치구)</code>, <code>법정동</code>, <code>지번(또는 번지, 본번·부번)</code>, <code>단지명</code>.</li>
+                <li>내장 DB는 <strong>참고용(미검증)</strong>이라 일치해도 "(참고)"로만 표시하고 아파트 확정 건수에는 넣지 않습니다. 기준DB를 올리면 기준DB가 우선 적용되고, 일치한 건은 확정으로 집계됩니다.</li>
+                <li>기준DB의 자치구 정보는 원문에 자치구가 없는 허가 행의 자치구를 추정하는 데에도 쓰입니다.</li>
+            </ul>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+                <label for="ref-upload" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition shadow-sm"><i data-lucide="folder-open" class="w-4 h-4"></i><span>CSV / JSON 선택</span></label>
+                <input type="file" id="ref-upload" accept=".csv,.tsv,.txt,.json" onchange="handleRefUpload(event)" class="hidden">
+                <button onclick="clearRefDB()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">기준DB 삭제</button>
+            </div>
+            <p id="ref-status" class="text-xs font-semibold text-emerald-700"></p>
+        </div>
+            <div class="px-6 pt-3 pb-2 border-t border-slate-100">
+                <details id="coverage-panel" class="text-xs">
+                    <summary class="cursor-pointer font-bold text-slate-700">수집 현황 (자치구별 보유 기간) <span id="coverage-summary" class="font-semibold text-slate-500"></span></summary>
+                    <div id="coverage-grid" class="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-48 overflow-y-auto"></div>
+                </details>
+                <div id="quality-box" class="hidden mt-2 p-2 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700 flex flex-wrap items-center justify-between gap-2">
+                    <span id="quality-text"></span>
+                    <button onclick="deleteNoAddressRecords()" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-semibold">주소 없는 레코드 삭제</button>
+                </div>
+            </div>
+            <div class="px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <span id="update-status" class="text-xs font-semibold text-emerald-700"></span>
+                <button onclick="exportBackupJSON()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">현재 데이터 JSON 백업</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 상세 내역 모달 -->
+    <div id="detail-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <span id="modal-permit-no" class="text-xs font-bold text-brand-600">허가번호</span>
+                    <h3 id="modal-title" class="text-base font-extrabold text-slate-900 mt-0.5">소재지 상세</h3>
+                </div>
+                <button onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm">
+                <div class="grid grid-cols-2 gap-3 bg-brand-50/70 p-3.5 rounded-xl border border-brand-100">
+                    <div class="bg-white p-3 rounded-lg border border-brand-100 text-center">
+                        <p class="text-[11px] font-semibold text-slate-500">동일 소재지 최근 1개월 허가</p><p id="modal-window-note" class="text-[10px] text-slate-400"></p>
+                        <p id="modal-count-1m" class="text-xl font-extrabold text-brand-700 mt-1">0건</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-brand-100 text-center">
+                        <p class="text-[11px] font-semibold text-slate-500">동일 소재지 최근 3개월 허가</p>
+                        <p id="modal-count-3m" class="text-xl font-extrabold text-indigo-700 mt-1">0건</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <div>
+                        <span class="text-xs text-slate-400 block">허가일자</span>
+                        <span id="modal-date" class="font-semibold text-slate-800">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">아파트 / 단지명</span>
+                        <span id="modal-apt" class="font-semibold text-indigo-700">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">허가 이용목적</span>
+                        <span id="modal-purpose" class="font-semibold text-slate-800">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">처리구분</span>
+                        <span id="modal-status" class="font-semibold text-slate-800">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">지목</span>
+                        <span id="modal-jimok" class="font-semibold text-slate-800">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">이용의무 기간 / 종료일</span>
+                        <span id="modal-period" class="font-semibold text-slate-800">-</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-400 block mb-1">비고 및 연계 정보</span>
+                    <p id="modal-detail-desc" class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="closeDetailModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-semibold transition">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 관심지역 알림 설정 모달 -->
+    <div id="watchlist-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-amber-50 border-b border-amber-100 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="bell-ring" class="w-5 h-5 text-amber-600"></i>
+                    관심지역(소재지 / 아파트) 알림 설정
+                </h3>
+                <button onclick="closeWatchlistModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    관심 있는 <strong>자치구, 법정동, 지번 또는 아파트(단지)명</strong>을 등록해 두시면, 데이터를 업데이트할 때 해당 지역 허가 발생 시 즉시 알림 팝업을 띄워드립니다.
+                </p>
+                <div class="flex gap-2">
+                    <input type="text" id="watchlist-input" onkeyup="if(event.key==='Enter') addWatchlistItem()" placeholder="예: 대치동, 은마아파트, 올림픽파크포레온" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    <button onclick="addWatchlistItem()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold transition shrink-0">
+                        + 등록
+                    </button>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-700">등록된 관심 키워드 목록</span>
+                        <button onclick="checkWatchlistAgainstAllData(true)" class="text-[11px] text-brand-600 hover:underline font-semibold">현재 데이터에서 즉시 스캔</button>
+                    </div>
+                    <div id="watchlist-items-container" class="flex flex-wrap gap-2 min-h-[60px] p-3 bg-slate-50 rounded-xl border border-slate-200"></div>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="closeWatchlistModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-semibold transition">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- [기능 4] 토지거래허가 동향 요약 보고서 (자동 집계 · 가격 전망 아님) 모달 -->
+    <div id="report-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="no-print px-6 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2"><i data-lucide="file-text" class="w-5 h-5 text-indigo-400"></i>
+                    <span class="font-bold text-sm">서울 토허제 레이더 — 토지거래허가 동향 요약 (자동 집계)</span></div>
+                <div class="flex items-center gap-2">
+                    <button onclick="printReport()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1"><i data-lucide="printer" class="w-3.5 h-3.5"></i><span>인쇄 / PDF 저장</span></button>
+                    <button onclick="closeReportModal()" class="text-slate-400 hover:text-white p-1 rounded-lg" aria-label="닫기"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+            <div id="report-printable-area" class="p-6 sm:p-8 space-y-5 text-slate-800 max-h-[82vh] overflow-y-auto bg-white">
+                <div id="report-sim-banner" class="hidden p-3 rounded-xl bg-rose-50 border-2 border-rose-300 text-rose-700 text-xs font-bold text-center">⚠ 이 보고서는 가상(시뮬레이션) 데이터로 작성되었습니다. 수치와 해석은 실제 허가 현황과 무관합니다.</div>
+                <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-bold mb-1">AUTO-GENERATED SUMMARY · 투자 권유 아님</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">서울 토지거래허가 건수 추이 요약</h2>
+                    </div>
+                    <div class="text-xs text-slate-500 sm:text-right">
+                        <p class="font-bold text-slate-800" id="report-friday-date">집계 기준일</p>
+                        <p id="report-data-source-label">-</p>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 rep-block">
+                    <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span class="w-1.5 h-4 bg-brand-600 rounded-sm inline-block"></span>1. 허가 건수 추이 (1주일 · 1개월 · 3개월)</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center">
+                        <div><p class="text-[11px] text-slate-500">최근 1주일 허가</p><p class="text-lg font-extrabold text-slate-900 mt-0.5" id="rep-1w-count">0건</p></div>
+                        <div><p class="text-[11px] text-slate-500">최근 1개월 허가</p><p class="text-lg font-extrabold text-brand-600 mt-0.5" id="rep-1m-count">0건</p></div>
+                        <div><p class="text-[11px] text-slate-500">최근 3개월 허가</p><p class="text-lg font-extrabold text-indigo-700 mt-0.5" id="rep-3m-count">0건</p></div>
+                        <div><p class="text-[11px] text-slate-500">최근 1개월 최다 승인 구</p><p class="text-base font-extrabold text-slate-900 mt-0.5" id="rep-top-gu">-</p></div>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed bg-white p-3 rounded-xl border border-slate-100" id="rep-trend-commentary"></p>
+                </div>
+
+                <div class="space-y-2">
+                    <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span class="w-1.5 h-4 bg-indigo-600 rounded-sm inline-block"></span>2. 제도 배경 <span id="rep-policy-asof" class="font-semibold text-slate-500"></span></h3>
+                    <div id="rep-policy" class="rep-block p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5 text-xs"></div>
+                    <div class="rep-block p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs leading-relaxed" id="rep-expert-synthesis"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span class="w-1.5 h-4 bg-rose-600 rounded-sm inline-block"></span>3. 해석상 유의사항 및 면책</h3>
+                    <div class="rep-block p-4 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs text-slate-800 space-y-2 leading-relaxed" id="rep-price-forecast"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+        <i data-lucide="info" class="w-4 h-4 text-brand-400"></i>
+        <span id="toast-msg">알림 메시지</span>
+    </div>
+
+    <script>
+/* ============================================================
+ * 서울 토허제 레이더 v3
+ *  - 입력: 서울부동산정보광장 '토지거래허가 내역 조회' 표 붙여넣기 / 조회 응답 JSON / 백업 JSON
+ *  - 집계: 기본은 처리구분 '허가'만 (취소·취하·불허가·반려는 저장하되 따로 셈)
+ * ============================================================ */
+const STORAGE_KEY = "SEOUL_PERMIT_RADAR_DATA_V1";      // v1(localStorage) — 이전용
+const WATCHLIST_KEY = "SEOUL_PERMIT_RADAR_WATCHLIST_V1";
+const REFDB_KEY = "SEOUL_PERMIT_RADAR_APT_REF_V1";      // v1(localStorage) — 이전용
+
+/* ---------- 저장소: IndexedDB (localStorage 5MB 한계 회피) ----------
+ * 실데이터·기준DB는 IndexedDB에, 관심 키워드(작음)는 localStorage에 둡니다.
+ * 예전 버전이 localStorage에 남긴 데이터는 첫 실행 때 IndexedDB로 옮깁니다.
+ * IndexedDB를 쓸 수 없는 환경에서만 localStorage로 대체합니다. */
+const IDB_NAME = "SEOUL_PERMIT_RADAR", IDB_STORE = "kv";
+const KV_PERMITS = "permits_v3", KV_PERMITS_V2 = "permits_v2", KV_REFDB = "refdb_v2";
+let idbPromise = null;
+function idbOpen() {
+  if (idbPromise) return idbPromise;
+  idbPromise = new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("no indexedDB"));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+    req.onblocked = () => reject(new Error("indexedDB blocked"));
+  }).catch((e) => { idbPromise = Promise.resolve(null); return null; });
+  return idbPromise;
+}
+async function kvGet(key) {
+  const db = await idbOpen();
+  if (!db) { const s = localStorage.getItem("KV_" + key); return s ? JSON.parse(s) : undefined; }
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(IDB_STORE, "readonly").objectStore(IDB_STORE).get(key);
+    req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error);
+  });
+}
+async function kvSet(key, val) {
+  const db = await idbOpen();
+  if (!db) { localStorage.setItem("KV_" + key, JSON.stringify(val)); return; }
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, "readwrite");
+    tx.objectStore(IDB_STORE).put(val, key);
+    tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error);
+  });
+}
+async function kvDel(key) {
+  const db = await idbOpen();
+  if (!db) { localStorage.removeItem("KV_" + key); return; }
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, "readwrite");
+    tx.objectStore(IDB_STORE).delete(key);
+    tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
+  });
+}
+
+        const SEOUL_GU_LIST = [
+            "강남구", "강동구", "강북구", "강서구", "관악구", "광진구", "구로구", "금천구",
+            "노원구", "도봉구", "동대문구", "동작구", "마포구", "서대문구", "서초구", "성동구",
+            "성북구", "송파구", "양천구", "영등포구", "용산구", "은평구", "종로구", "중구", "중랑구"
+        ];
+        const DONG_BY_GU = {
+            "강남구": ["대치동", "삼성동", "청담동", "압구정동", "역삼동", "개포동", "도곡동", "일원동", "수서동", "세곡동", "자곡동", "율현동", "논현동", "신사동"],
+            "강동구": ["둔촌동", "명일동", "고덕동", "암사동", "천호동", "상일동", "길동", "성내동", "강일동"],
+            "강북구": ["미아동", "번동", "수유동", "우이동"],
+            "강서구": ["마곡동", "화곡동", "등촌동", "염창동", "가양동", "내발산동", "방화동", "공항동"],
+            "관악구": ["봉천동", "신림동", "남현동"],
+            "광진구": ["광장동", "구의동", "자양동", "화양동", "군자동", "중곡동"],
+            "구로구": ["신도림동", "구로동", "고척동", "개봉동", "오류동", "항동", "궁동"],
+            "금천구": ["독산동", "시흥동", "가산동"],
+            "노원구": ["상계동", "중계동", "하계동", "월계동", "공릉동"],
+            "도봉구": ["창동", "쌍문동", "방학동", "도봉동"],
+            "동대문구": ["전농동", "답십리동", "장안동", "이문동", "휘경동", "청량리동", "용두동", "제기동"],
+            "동작구": ["흑석동", "노량진동", "상도동", "사당동", "대방동", "신대방동"],
+            "마포구": ["아현동", "공덕동", "염리동", "대흥동", "용강동", "도화동", "상암동", "합정동", "망원동", "성산동"],
+            "서대문구": ["북아현동", "남가좌동", "북가좌동", "홍제동", "홍은동", "연희동", "천연동", "대현동"],
+            "서초구": ["반포동", "잠원동", "서초동", "방배동", "양재동", "우면동", "내곡동"],
+            "성동구": ["성수동1가", "성수동2가", "옥수동", "금호동1가", "금호동2가", "금호동3가", "금호동4가", "행당동", "왕십리도선동", "하왕십리동", "응봉동", "마장동"],
+            "성북구": ["길음동", "돈암동", "장위동", "정릉동", "종암동", "석관동", "보문동", "삼선동", "안암동"],
+            "송파구": ["잠실동", "신천동", "가락동", "문정동", "방이동", "오금동", "거여동", "마천동", "풍납동", "송파동", "석촌동", "삼전동"],
+            "양천구": ["목동", "신정동", "신월동"],
+            "영등포구": ["여의도동", "당산동", "당산동4가", "영등포동", "신길동", "문래동3가", "양평동"],
+            "용산구": ["한남동", "이촌동", "한강로1가", "한강로2가", "한강로3가", "이태원동", "서빙고동", "효창동", "용문동", "산천동", "문배동"],
+            "은평구": ["진관동", "녹번동", "응암동", "불광동", "대조동", "갈현동", "수색동", "증산동", "신사동"],
+            "종로구": ["평동", "사직동", "부암동", "평창동", "무악동", "홍파동", "숭인동", "창신동", "내수동", "신문로2가"],
+            "중구": ["신당동", "황학동", "중림동", "만리동2가", "순화동", "회현동1가", "필동"],
+            "중랑구": ["면목동", "상봉동", "중화동", "묵동", "망우동", "신내동"]
+        };
+        const SEOUL_APT_DB = {
+            // 강남구
+            "대치동|316": "은마아파트", "대치동|500": "개포우성2차", "대치동|503": "개포우성1차", "대치동|506": "선경1·2차",
+            "대치동|511": "한보미도맨션", "대치동|1027": "래미안대치팰리스", "대치동|992": "대치아이파크",
+            "삼성동|19-4": "삼성힐스테이트1단지", "삼성동|87": "아이파크삼성", "삼성동|105": "래미안라클래시",
+            "압구정동|369-1": "현대1·2차", "압구정동|456": "현대6·7차", "압구정동|489": "한양1차", "압구정동|513": "한양7차", "개포동|185": "개포주공5단지", "개포동|1280": "래미안블레스티지", "개포동|1282": "디에이치아너힐즈", "개포동|189": "개포자이프레지던스",
+            "도곡동|467": "타워팰리스1차", "도곡동|527": "도곡렉슬", "도곡동|963": "역삼럭키",
+            "역삼동|754": "개나리래미안", "역삼동|757": "역삼래미안", "청담동|134-18": "청담자이", "일원동|711": "디에이치자이개포", "수서동|735": "신동아아파트",
+            // 서초구
+            "반포동|1-1": "아크로리버파크", "반포동|18-1": "래미안퍼스티지", "반포동|20-43": "반포자이", "반포동|1341": "래미안원베일리", "반포동|2-12": "반포주공1단지",
+            "잠원동|52": "신반포2차", "잠원동|73": "신반포4지구(메이플자이)", "잠원동|56-3": "아크로리버뷰신반포",
+            "서초동|1685": "삼풍아파트", "서초동|1335": "서초그랑자이", "서초동|1315": "래미안리더스원", "방배동|1008": "방배그랑자이",
+            // 송파구
+            "잠실동|19": "잠실엘스", "잠실동|22": "리센츠", "잠실동|35": "트리지움", "잠실동|44": "레이크팰리스", "잠실동|27": "잠실주공5단지", "잠실동|101-1": "우성1·2·3차", "잠실동|86": "아시아선수촌",
+            "신천동|17": "파크리오", "신천동|20-4": "잠실진주(잠실래미안아이파크)", "신천동|7": "장미1·2차",
+            "가락동|95": "헬리오시티", "가락동|140": "가락쌍용1차", "문정동|150": "올림픽훼밀리타운", "방이동|89": "올림픽선수기자촌", "거여동|290": "e편한세상송파파크센트럴",
+            // 강동구
+            "둔촌동|170-1": "올림픽파크포레온", "둔촌동|610": "둔촌푸르지오", "둔촌동|175": "둔촌현대1차",
+            "고덕동|693": "고덕그라시움", "고덕동|695": "고덕아르테온", "고덕동|499": "고덕래미안힐스테이트", "고덕동|217": "고덕아이파크",
+            "상일동|519": "고덕자이", "상일동|520": "고덕센트럴아이파크", "상일동|514": "고덕롯데캐슬베네루체",
+            "명일동|42": "삼익그린2차", "명일동|54": "한양아파트", "명일동|270": "고덕주공9단지", "명일동|309-1": "래미안솔베뉴",
+            "암사동|414-2": "선사현대아파트", "암사동|509": "강동롯데캐슬퍼스트", "암사동|400": "프라이어팰리스",
+            "천호동|423-200": "래미안강동팰리스", "천호동|447": "강동역신동아파밀리에", "길동|474": "길동우성", "강일동|674": "강일리버파크",
+            // 용산구
+            "한남동|810": "한남더힐", "한남동|829": "나인원한남", "한남동|1-35": "유엔빌리지",
+            "이촌동|300-10": "한강맨션", "이촌동|436": "래미안첼리투스", "이촌동|302-64": "왕궁아파트", "이촌동|402": "강촌아파트",
+            "한강로2가|191": "용산푸르지오써밋", "한강로3가|63-389": "용산센트럴파크", "서빙고동|241-21": "신동아아파트", "효창동|287": "효창파크푸르지오",
+            // 성동구
+            "성수동1가|685-696": "갤러리아포레", "성수동1가|685-700": "트리마제", "성수동1가|685-701": "아크로서울포레스트", "성수동1가|547-1": "강변건영",
+            "옥수동|561": "래미안옥수리버젠", "옥수동|528": "e편한세상옥수파크힐스", "옥수동|100": "옥수하이츠",
+            "금호동4가|1540": "서울숲푸르지오1차", "금호동2가|1": "신금호파크자이", "행당동|346": "서울숲리버뷰자이", "하왕십리동|1070": "텐즈힐1단지", "응봉동|100": "대림강변타운",
+            // 양천구
+            "목동|901": "목동신시가지1단지", "목동|902": "목동신시가지2단지", "목동|903": "목동신시가지3단지", "목동|904": "목동신시가지4단지",
+            "목동|905": "목동신시가지5단지", "목동|906": "목동신시가지6단지", "목동|925": "목동신시가지7단지", "목동|914": "목동신시가지8단지",
+            "목동|903-1": "목동신시가지9단지", "목동|926": "목동신시가지10단지", "목동|927": "목동신시가지11단지", "목동|928": "목동신시가지12단지",
+            "목동|929": "목동신시가지13단지", "목동|930": "목동신시가지14단지", "신정동|1316": "목동힐스테이트", "신정동|1321": "래미안목동아델리체",
+            // 영등포구
+            "여의도동|50": "여의도시범아파트", "여의도동|28": "광장아파트", "여의도동|30-2": "삼부아파트", "여의도동|42": "한양아파트", "여의도동|21-2": "공작아파트",
+            "당산동4가|91": "당산삼성래미안4차", "당산동|121-22": "당산센트럴아이파크", "신길동|4953": "래미안에스티움", "신길동|4960": "보라매SK뷰", "문래동3가|55": "문래자이",
+            // 마포구
+            "아현동|800": "마포래미안푸르지오", "아현동|777": "마포더클래시", "염리동|507": "마포프레스티지자이", "염리동|514": "마포자이3차",
+            "공덕동|468": "공덕자이", "공덕동|463": "래미안공덕5차", "대흥동|808": "신촌그랑자이", "용강동|502": "래미안마포리버웰", "상암동|1658": "상암월드컵파크",
+            // 동작구
+            "흑석동|339": "아크로리버하임", "흑석동|340": "흑석한강센트레빌", "흑석동|345": "흑석자이",
+            "상도동|533": "상도역롯데캐슬파크엘", "사당동|1156": "래미안이수역로이파크", "대방동|501": "대방대림", "신대방동|565": "보라매자이더포레스트",
+            // 광진구
+            "광장동|145-8": "워커힐아파트", "광장동|577": "광장현대5단지", "광장동|581": "광장힐스테이트",
+            "자양동|695": "더샵스타시티", "자양동|860": "래미안프리미어팰리스", "구의동|631-1": "현대프라임", "구의동|689": "강변SK뷰",
+            // 노원구
+            "상계동|720": "상계주공6단지", "상계동|666": "상계주공7단지", "상계동|624": "포레나노원", "상계동|1301": "노원센트럴푸르지오",
+            "중계동|360-15": "청구3차", "중계동|361": "건영3차", "중계동|506": "중계무지개", "월계동|13": "미륭·미성·삼호3차(광운대역세권)",
+            // 도봉구·강북구·성북구·중랑구·동대문구
+            "창동|347": "창동주공3단지", "창동|808": "북한산아이파크", "쌍문동|724": "쌍문한양1차",
+            "미아동|1353": "꿈의숲롯데캐슬", "미아동|811-2": "래미안트리베라1차", "번동|242": "번동주공1단지",
+            "길음동|1284": "길음뉴타운8단지래미안", "길음동|1289": "롯데캐슬클라시아", "돈암동|609-1": "한신·한진아파트", "장위동|318": "래미안장위퍼스트하이",
+            "면목동|1544": "사가정센트럴아이파크", "신내동|650": "신내6단지", "묵동|385": "e편한세상화랑대",
+            "전농동|690": "래미안크레시티", "전농동|695": "청량리역롯데캐슬SKY-L65", "답십리동|1003": "래미안위브", "이문동|412": "래미안라그란데",
+            // 종로구·중구·서대문구·은평구
+            "홍파동|199": "경희궁자이2단지", "평동|233": "경희궁자이3단지", "무악동|82": "무악현대", "사직동|9": "광화문스페이스본",
+            "신당동|844": "남산타운", "만리동2가|176": "서울역센트럴자이", "순화동|217": "덕수궁롯데캐슬",
+            "북아현동|1013": "e편한세상신촌", "북아현동|1015": "힐스테이트신촌", "남가좌동|385": "DMC파크뷰자이", "홍제동|470": "홍제역해링턴플레이스",
+            "진관동|127": "은평뉴타운상림마을", "녹번동|278": "래미안베라힐즈", "응암동|760": "백련산SK뷰아이파크",
+            // 강서구·구로구·금천구·관악구
+            "마곡동|743": "마곡엠밸리7단지", "마곡동|751": "마곡엠밸리6단지", "염창동|298": "강변힐스테이트", "가양동|1487": "가양6단지", "화곡동|1165": "우장산아이파크e편한세상",
+            "신도림동|643": "신도림4차e편한세상", "신도림동|692": "디큐브시티", "구로동|1267": "신도림롯데캐슬", "항동|235": "항동하버라인",
+            "독산동|1151": "롯데캐슬골드파크1차", "시흥동|1014": "관악산벽산타운5단지",
+            "봉천동|1712": "관악드림타운", "봉천동|1717": "e편한세상서울대입구", "신림동|1730": "신림푸르지오1차"
+        };
+const GU_VIEWBOX = "0 0 740 616";
+const GU_SHAPES = [{"name": "강동구", "d": "M602.5 317.6L608.5 318.3L613.0 312.7L617.8 309.4L637.2 300.5L659.6 293.6L669.3 289.4L688.9 277.1L694.8 277.7L704.3 277.0L709.3 274.6L706.7 281.9L707.9 288.2L710.8 292.8L713.0 299.0L713.7 306.4L717.7 316.4L716.8 333.4L719.7 335.9L719.0 343.5L720.0 349.1L717.0 349.5L712.9 346.5L707.1 349.5L701.6 348.8L691.3 351.6L686.3 350.0L670.2 373.2L669.7 383.1L663.3 390.9L660.4 398.4L657.2 398.6L655.4 404.0L655.2 409.2L652.9 408.1L612.6 385.7L614.7 381.0L619.4 363.7L611.6 358.6L596.6 353.2L600.8 344.6L603.8 332.4L603.9 321.3L602.5 317.6Z", "cx": 659.1, "cy": 336.9}, {"name": "송파구", "d": "M525.3 392.0L535.2 394.9L543.1 395.2L554.3 393.4L567.6 388.4L578.5 386.6L585.2 373.2L596.6 353.2L611.6 358.6L619.4 363.7L614.7 381.0L612.6 385.7L652.9 408.1L655.2 409.2L655.2 412.1L651.7 414.7L649.4 419.0L647.5 426.8L649.4 433.5L656.3 437.6L660.4 438.1L664.5 435.4L667.4 438.3L678.9 441.4L683.3 444.4L680.8 451.6L681.1 456.7L678.1 464.8L675.6 468.3L667.3 471.0L663.2 486.6L663.2 490.5L658.3 494.3L651.0 494.6L645.9 501.1L637.8 497.8L632.0 496.9L632.4 504.6L639.8 509.8L635.3 512.7L628.7 512.7L622.7 509.2L622.7 514.5L617.9 518.4L617.9 514.1L615.0 507.5L600.2 482.0L601.1 479.7L595.8 469.2L590.1 463.1L584.3 458.6L575.2 453.8L544.5 443.6L537.7 442.0L530.1 434.3L525.7 402.8L524.6 400.8L525.3 392.0Z", "cx": 606.2, "cy": 434.2}, {"name": "강남구", "d": "M507.9 383.5L525.3 392.0L524.6 400.8L525.7 402.8L530.1 434.3L537.7 442.0L544.5 443.6L575.2 453.8L584.3 458.6L590.1 463.1L595.8 469.2L601.1 479.7L600.2 482.0L615.0 507.5L617.9 514.1L617.9 518.4L609.8 524.8L608.6 532.3L602.8 529.3L600.7 526.1L591.2 524.0L586.5 530.2L577.6 531.9L574.4 526.4L572.3 521.7L561.0 511.8L554.7 502.2L554.3 496.7L544.1 498.2L537.0 502.2L534.9 498.1L530.8 497.4L529.1 500.1L517.9 502.3L516.4 510.5L508.2 511.6L503.3 510.9L488.6 492.9L482.5 475.4L470.4 477.5L466.2 467.0L447.7 418.0L443.9 401.7L441.9 396.7L433.2 386.2L448.3 370.8L454.9 365.5L463.3 362.9L490.2 376.4L491.8 372.8L495.4 376.3L507.9 383.5Z", "cx": 518.2, "cy": 450.7}, {"name": "서초구", "d": "M433.2 386.2L441.9 396.7L443.9 401.7L447.7 418.0L466.2 467.0L470.4 477.5L482.5 475.4L488.6 492.9L503.3 510.9L508.2 511.6L516.4 510.5L517.9 502.3L529.1 500.1L530.8 497.4L534.9 498.1L537.0 502.2L544.1 498.2L554.3 496.7L554.7 502.2L561.0 511.8L572.3 521.7L574.4 526.4L571.6 531.9L572.4 536.6L570.0 537.5L568.2 542.7L565.3 544.5L561.1 552.2L561.1 559.4L554.0 563.1L551.0 569.0L538.4 566.5L533.2 567.8L533.7 571.6L538.0 574.1L537.0 577.7L532.9 580.0L531.4 588.0L532.5 590.7L525.0 592.4L523.2 594.8L515.5 592.5L510.1 592.4L500.5 595.7L496.7 592.0L492.8 590.9L490.9 585.3L479.9 574.7L473.3 573.4L472.5 569.1L477.2 561.6L476.0 558.1L476.5 551.8L473.8 547.1L475.3 540.7L474.7 536.5L471.6 533.2L469.6 526.3L471.4 521.3L465.6 517.2L457.0 532.5L447.7 537.5L440.4 539.1L431.8 539.1L428.4 534.9L423.8 524.8L422.1 523.8L419.0 514.1L409.9 513.8L407.1 515.2L408.6 521.1L408.0 524.8L401.9 526.4L394.3 533.3L392.3 528.5L393.5 517.7L391.3 512.8L387.4 508.8L384.1 502.4L382.5 494.2L384.7 452.6L388.3 445.0L381.8 440.1L380.4 436.5L380.1 419.4L384.0 416.5L392.2 416.1L395.5 418.1L410.0 409.7L419.5 403.4L423.5 399.4L426.9 392.6L433.2 386.2Z", "cx": 465.4, "cy": 500.3}, {"name": "관악구", "d": "M382.5 494.2L384.1 502.4L387.4 508.8L391.3 512.8L393.5 517.7L392.3 528.5L394.3 533.3L384.4 536.3L381.2 544.1L373.6 549.5L369.8 555.5L364.8 555.7L353.8 559.8L353.2 567.0L351.6 569.3L345.4 570.0L343.8 572.5L335.0 572.5L321.7 576.7L316.8 576.7L312.0 580.1L310.0 577.0L310.4 570.9L305.6 564.8L297.9 559.5L297.9 554.4L294.1 550.1L284.8 541.1L283.5 536.3L274.1 534.1L270.6 534.2L270.0 526.2L267.5 521.0L269.0 518.2L265.5 515.5L259.8 502.7L263.9 500.6L266.0 493.5L261.9 491.0L262.3 485.2L247.1 488.6L245.1 486.4L251.4 476.6L256.0 476.6L268.2 472.0L274.6 467.3L286.6 466.1L290.5 457.4L292.4 455.5L298.5 459.2L303.9 459.6L306.8 461.5L315.7 461.4L324.8 457.5L332.8 461.1L336.1 463.9L340.9 462.8L348.4 458.9L347.7 464.3L350.3 471.9L348.6 479.8L363.9 496.9L374.7 494.4L382.5 494.2Z", "cx": 322.9, "cy": 514.1}, {"name": "동작구", "d": "M380.1 419.4L380.4 436.5L381.8 440.1L388.3 445.0L384.7 452.6L382.5 494.2L374.7 494.4L363.9 496.9L348.6 479.8L350.3 471.9L347.7 464.3L348.4 458.9L340.9 462.8L336.1 463.9L332.8 461.1L324.8 457.5L315.7 461.4L306.8 461.5L303.9 459.6L298.5 459.2L292.4 455.5L290.5 457.4L286.6 466.1L274.6 467.3L268.2 472.0L256.0 476.6L251.4 476.6L266.9 452.6L278.9 449.8L281.4 440.6L288.5 418.2L291.3 417.5L289.5 411.0L300.3 411.9L316.2 408.2L330.3 402.7L335.4 407.9L342.0 412.7L354.1 418.0L380.1 419.4Z", "cx": 333.4, "cy": 445.7}, {"name": "영등포구", "d": "M228.9 339.1L247.2 351.8L256.4 356.3L294.9 367.0L304.1 368.5L318.9 382.9L324.1 387.9L326.2 395.2L330.3 402.7L316.2 408.2L300.3 411.9L289.5 411.0L291.3 417.5L288.5 418.2L281.4 440.6L278.9 449.8L266.9 452.6L251.4 476.6L246.8 475.3L240.2 468.0L235.5 451.9L235.0 438.3L235.7 429.2L230.0 420.6L211.6 409.6L212.2 398.1L213.4 391.7L215.4 389.4L224.2 384.5L226.7 380.1L229.3 380.8L231.8 375.0L231.4 369.3L224.7 353.4L222.8 353.0L221.4 347.2L228.9 339.1Z", "cx": 262.7, "cy": 402.3}, {"name": "금천구", "d": "M245.1 486.4L247.1 488.6L262.3 485.2L261.9 491.0L266.0 493.5L263.9 500.6L259.8 502.7L265.5 515.5L269.0 518.2L267.5 521.0L270.0 526.2L270.6 534.2L274.1 534.1L283.5 536.3L284.8 541.1L294.1 550.1L285.3 557.7L281.3 562.9L279.3 568.9L276.0 571.8L270.0 571.5L265.0 576.7L260.6 584.6L250.6 584.0L250.5 580.2L245.0 575.5L243.9 573.0L244.3 565.0L243.0 561.8L238.6 559.5L239.4 554.0L236.1 544.9L233.7 546.4L228.4 544.7L227.7 539.5L222.9 537.0L222.9 530.5L227.0 524.2L212.4 502.4L206.9 492.3L201.6 477.3L203.7 475.8L210.4 473.3L213.6 474.6L222.5 481.8L227.7 488.0L237.3 490.3L244.2 489.4L245.1 486.4Z", "cx": 248.1, "cy": 528.3}, {"name": "구로구", "d": "M120.2 427.5L127.4 427.6L132.4 434.0L139.6 439.8L146.6 436.5L145.7 433.3L153.7 433.0L154.3 428.0L160.2 426.3L162.5 423.6L167.2 422.6L171.7 425.5L176.0 424.0L179.2 430.8L183.2 430.8L184.4 433.9L188.9 433.2L194.1 434.7L199.5 433.5L201.6 427.0L210.0 414.8L211.6 409.6L230.0 420.6L235.7 429.2L235.0 438.3L235.5 451.9L240.2 468.0L246.8 475.3L251.4 476.6L245.1 486.4L244.2 489.4L237.3 490.3L227.7 488.0L222.5 481.8L213.6 474.6L210.4 473.3L203.7 475.8L207.8 470.4L205.8 468.1L200.7 469.6L200.7 466.0L192.1 458.1L187.1 463.3L181.2 466.4L175.2 474.7L170.9 476.2L168.6 481.1L165.5 483.7L157.4 482.8L155.6 485.1L154.9 499.2L144.7 496.2L138.0 497.0L131.9 492.3L127.7 495.1L119.7 494.7L115.7 496.1L111.7 491.4L112.1 483.6L111.0 478.4L112.2 474.9L118.0 470.7L116.7 466.1L108.5 462.7L102.8 459.2L100.0 453.0L100.6 449.1L104.8 450.1L110.0 447.6L112.1 442.2L114.8 440.6L117.1 432.7L116.5 428.6L120.2 427.5Z", "cx": 173.8, "cy": 456.4}, {"name": "강서구", "d": "M175.3 287.4L174.7 295.0L176.4 298.0L189.6 305.9L209.0 322.8L228.9 339.1L221.4 347.2L222.8 353.0L221.2 353.0L213.7 343.9L202.5 345.9L197.0 344.4L186.2 336.5L182.7 351.0L185.3 358.5L184.8 367.7L185.8 382.1L160.5 386.1L146.4 389.0L136.4 368.0L137.4 365.3L134.1 356.7L129.6 356.8L128.6 351.5L125.7 349.1L123.5 356.5L115.7 359.1L103.2 359.2L96.0 357.1L94.3 353.9L84.3 354.4L78.3 359.6L76.7 365.1L70.0 369.3L68.2 361.7L70.1 357.5L65.0 356.7L64.9 352.4L59.7 351.2L56.5 347.2L45.1 347.4L37.7 341.7L30.4 342.2L24.6 332.4L20.0 327.6L26.3 327.3L27.4 324.4L39.7 314.1L39.9 309.6L36.2 302.8L41.5 303.5L46.0 301.1L49.6 296.7L48.4 293.3L50.1 289.4L61.4 281.4L67.5 281.8L67.2 275.3L68.3 269.8L71.8 269.5L76.7 258.8L80.0 257.1L77.4 252.5L77.7 248.9L74.6 242.9L73.7 237.1L76.0 231.7L78.5 231.1L79.7 225.3L81.8 224.1L87.9 226.1L105.6 245.8L112.9 253.3L123.6 258.5L163.9 285.4L175.3 287.4Z", "cx": 119.6, "cy": 316.1}, {"name": "양천구", "d": "M115.7 359.1L123.5 356.5L125.7 349.1L128.6 351.5L129.6 356.8L134.1 356.7L137.4 365.3L136.4 368.0L146.4 389.0L160.5 386.1L185.8 382.1L184.8 367.7L185.3 358.5L182.7 351.0L186.2 336.5L197.0 344.4L202.5 345.9L213.7 343.9L221.2 353.0L222.8 353.0L224.7 353.4L231.4 369.3L231.8 375.0L229.3 380.8L226.7 380.1L224.2 384.5L215.4 389.4L213.4 391.7L212.2 398.1L211.6 409.6L210.0 414.8L201.6 427.0L199.5 433.5L194.1 434.7L188.9 433.2L184.4 433.9L183.2 430.8L179.2 430.8L176.0 424.0L171.7 425.5L167.2 422.6L162.5 423.6L160.2 426.3L154.3 428.0L153.7 433.0L145.7 433.3L146.6 436.5L139.6 439.8L132.4 434.0L127.4 427.6L120.2 427.5L118.9 422.5L119.8 417.1L117.5 410.8L121.4 403.3L121.0 396.8L126.3 388.6L124.4 382.5L121.5 381.9L115.2 371.5L115.7 359.1Z", "cx": 172.8, "cy": 392.6}, {"name": "마포구", "d": "M251.2 282.7L248.7 285.7L254.0 290.1L279.1 304.2L289.0 307.2L293.3 311.3L290.7 316.2L290.5 320.8L307.7 328.7L314.7 325.8L341.5 323.7L344.2 325.4L348.9 320.8L351.6 325.9L349.2 328.2L350.4 336.3L353.0 340.1L349.6 342.3L346.7 347.2L343.9 349.0L341.6 356.8L331.8 368.4L321.4 371.2L318.9 382.9L304.1 368.5L294.9 367.0L256.4 356.3L247.2 351.8L228.9 339.1L209.0 322.8L189.6 305.9L176.4 298.0L174.7 295.0L175.3 287.4L175.5 285.4L182.0 284.9L185.0 283.2L188.4 285.7L192.4 281.6L197.0 280.9L205.6 277.0L207.7 270.9L207.0 267.4L210.8 262.2L213.0 255.8L216.3 253.1L228.3 266.0L234.7 271.5L238.1 273.0L242.9 279.7L248.7 284.7L251.2 282.7Z", "cx": 262.4, "cy": 322.0}, {"name": "서대문구", "d": "M330.3 217.3L334.2 220.0L335.6 224.2L334.2 233.1L336.5 237.0L341.6 237.6L340.2 244.2L343.6 251.9L343.7 255.0L340.9 266.2L345.8 270.9L339.3 274.6L335.6 278.5L357.5 305.8L362.4 314.1L357.9 315.6L352.4 319.8L348.9 320.8L344.2 325.4L341.5 323.7L314.7 325.8L307.7 328.7L290.5 320.8L290.7 316.2L293.3 311.3L289.0 307.2L279.1 304.2L254.0 290.1L248.7 285.7L251.2 282.7L267.0 263.4L273.1 264.4L272.5 269.5L283.4 267.6L285.9 260.9L289.6 261.0L293.0 258.4L292.6 254.0L294.4 249.2L302.3 241.5L314.1 236.7L315.4 227.3L317.0 223.7L321.1 223.8L324.8 217.3L330.3 217.3Z", "cx": 311.3, "cy": 281.5}, {"name": "은평구", "d": "M366.1 165.8L361.9 170.1L345.6 173.8L340.9 180.4L333.3 181.5L332.7 188.4L330.9 194.0L328.6 196.5L330.3 199.9L331.3 208.5L329.3 215.4L330.3 217.3L324.8 217.3L321.1 223.8L317.0 223.7L315.4 227.3L314.1 236.7L302.3 241.5L294.4 249.2L292.6 254.0L293.0 258.4L289.6 261.0L285.9 260.9L283.4 267.6L272.5 269.5L273.1 264.4L267.0 263.4L251.2 282.7L248.7 284.7L242.9 279.7L238.1 273.0L234.7 271.5L228.3 266.0L216.3 253.1L221.0 247.0L224.7 247.0L221.6 252.7L224.7 258.0L231.6 258.3L234.7 256.8L240.9 257.9L245.7 255.3L244.3 249.4L249.1 244.3L247.9 239.5L248.5 235.3L246.4 227.3L249.5 225.9L249.1 212.8L247.6 207.0L251.7 194.2L254.6 193.3L258.1 187.7L256.8 183.2L260.6 178.7L261.2 174.0L256.9 165.3L264.2 158.2L263.1 152.3L265.6 147.4L266.8 140.5L258.8 136.1L259.9 133.7L269.2 139.6L281.6 137.8L288.5 133.8L294.3 128.5L303.7 127.2L308.0 124.3L313.6 114.4L319.0 111.2L325.1 109.6L325.8 112.8L331.7 118.0L337.0 117.3L341.0 122.8L342.4 130.2L346.6 132.0L350.0 142.1L353.8 143.0L361.1 152.3L361.0 156.8L366.1 165.8Z", "cx": 294.3, "cy": 192.1}, {"name": "노원구", "d": "M590.2 190.0L583.1 192.1L580.3 195.7L574.2 197.8L562.5 192.1L556.9 191.2L549.1 193.7L532.8 200.9L527.1 201.1L522.3 204.1L517.1 203.6L504.0 191.4L496.9 182.4L493.4 177.1L482.7 167.9L486.8 163.4L488.6 156.1L497.2 139.4L505.2 147.9L506.8 136.9L504.1 126.4L503.8 116.3L499.6 106.1L499.2 99.6L495.0 88.1L495.5 79.6L497.8 70.6L500.2 55.0L498.3 50.3L504.7 45.5L508.4 44.9L516.3 46.6L522.2 44.3L529.4 34.8L535.3 34.6L542.7 30.5L550.1 30.5L554.3 35.5L557.6 43.3L572.2 45.8L574.4 53.0L568.4 61.8L566.9 66.8L569.9 72.2L571.4 78.8L573.2 80.3L573.8 85.7L570.7 94.1L574.5 103.4L573.5 108.3L557.8 116.8L568.6 118.1L570.7 122.5L567.7 128.6L571.8 137.8L577.5 138.7L581.5 137.5L594.0 139.7L600.6 149.1L601.3 159.6L599.0 169.4L589.4 177.1L589.4 180.7L586.5 185.6L590.2 190.0Z", "cx": 539.3, "cy": 123.9}, {"name": "도봉구", "d": "M498.3 50.3L500.2 55.0L497.8 70.6L495.5 79.6L495.0 88.1L499.2 99.6L499.6 106.1L503.8 116.3L504.1 126.4L506.8 136.9L505.2 147.9L497.2 139.4L488.6 156.1L486.8 163.4L482.7 167.9L477.7 162.4L475.1 156.4L471.0 154.0L468.0 146.1L459.1 138.8L454.2 133.7L447.2 130.4L439.4 130.3L435.5 127.5L434.3 123.7L436.5 109.4L438.7 103.9L439.5 93.2L444.3 86.3L441.1 80.6L436.5 74.9L433.2 66.5L427.7 65.7L427.2 55.2L428.3 49.9L426.8 45.9L428.2 34.0L433.3 26.6L437.3 26.6L439.9 20.7L445.6 20.0L450.3 23.7L455.0 24.1L460.3 21.7L462.2 25.0L463.0 30.9L465.5 37.9L467.5 40.3L473.3 39.3L483.1 32.7L485.2 36.1L489.6 38.9L495.2 35.7L498.3 50.3Z", "cx": 467.5, "cy": 88.0}, {"name": "강북구", "d": "M427.2 55.2L427.7 65.7L433.2 66.5L436.5 74.9L441.1 80.6L444.3 86.3L439.5 93.2L438.7 103.9L436.5 109.4L434.3 123.7L435.5 127.5L439.4 130.3L447.2 130.4L454.2 133.7L459.1 138.8L468.0 146.1L471.0 154.0L475.1 156.4L477.7 162.4L482.7 167.9L493.4 177.1L496.9 182.4L491.6 186.4L486.9 194.5L480.0 200.9L474.9 207.5L464.2 214.6L463.8 207.9L457.5 207.2L450.5 210.1L445.5 204.9L438.0 201.0L431.2 199.2L427.5 194.8L425.9 189.6L426.5 183.5L413.3 179.5L407.6 172.5L403.3 170.6L401.9 166.3L398.7 166.4L389.2 159.1L387.6 156.8L390.2 149.1L385.3 141.9L388.1 136.9L386.0 128.9L381.8 123.6L379.2 118.1L379.8 114.5L388.2 108.8L393.6 99.3L401.3 96.7L402.8 90.6L403.5 81.5L401.5 70.1L399.5 66.3L403.1 64.4L409.8 57.1L419.3 54.4L427.2 55.2Z", "cx": 431.8, "cy": 142.1}, {"name": "성북구", "d": "M371.6 167.7L375.3 163.2L382.3 160.7L387.6 156.8L389.2 159.1L398.7 166.4L401.9 166.3L403.3 170.6L407.6 172.5L413.3 179.5L426.5 183.5L425.9 189.6L427.5 194.8L431.2 199.2L438.0 201.0L445.5 204.9L450.5 210.1L457.5 207.2L463.8 207.9L464.2 214.6L474.9 207.5L480.0 200.9L486.9 194.5L491.6 186.4L496.9 182.4L504.0 191.4L517.1 203.6L522.3 204.1L527.1 201.1L532.8 200.9L533.3 219.6L531.2 214.2L528.1 214.3L528.3 219.4L522.8 222.3L517.3 223.1L512.3 231.8L509.3 230.7L500.4 234.0L497.4 231.6L493.0 241.8L487.0 241.7L481.2 244.1L478.7 252.3L474.2 255.2L462.0 271.1L452.1 280.3L449.9 278.5L443.9 279.2L440.7 272.2L437.9 271.4L428.1 275.2L425.1 271.7L424.8 264.9L423.2 261.6L417.4 257.0L414.9 250.0L406.0 250.3L403.9 252.4L398.9 252.2L390.7 249.7L386.3 246.9L383.2 242.7L382.5 235.7L388.1 235.1L392.8 231.4L389.7 218.9L391.5 211.6L391.0 202.9L384.5 198.7L381.3 185.9L378.5 182.1L379.0 172.3L374.3 173.1L371.6 167.7Z", "cx": 443.4, "cy": 221.6}, {"name": "중랑구", "d": "M532.8 200.9L549.1 193.7L556.9 191.2L562.5 192.1L574.2 197.8L580.3 195.7L583.1 192.1L590.2 190.0L599.6 190.3L609.1 196.4L608.5 199.8L610.0 209.2L608.5 215.1L611.3 217.9L610.7 224.3L603.8 234.0L604.1 236.0L611.3 244.5L610.4 246.6L603.0 248.0L598.2 256.7L596.2 266.3L583.0 268.1L585.2 272.4L585.1 279.7L582.4 285.1L582.2 289.7L579.8 291.9L565.8 298.2L552.9 294.4L544.8 293.3L544.1 280.3L542.2 273.3L532.4 257.7L529.4 241.9L530.5 237.8L534.5 231.6L534.9 228.0L533.3 219.6L532.8 200.9Z", "cx": 568.9, "cy": 238.2}, {"name": "동대문구", "d": "M452.1 280.3L462.0 271.1L474.2 255.2L478.7 252.3L481.2 244.1L487.0 241.7L493.0 241.8L497.4 231.6L500.4 234.0L509.3 230.7L512.3 231.8L517.3 223.1L522.8 222.3L528.3 219.4L528.1 214.3L531.2 214.2L533.3 219.6L534.9 228.0L534.5 231.6L530.5 237.8L529.4 241.9L532.4 257.7L542.2 273.3L544.1 280.3L544.8 293.3L533.9 318.2L531.7 317.1L512.7 313.6L510.7 312.6L493.5 296.4L483.9 290.9L476.8 291.1L468.1 296.5L463.0 297.4L452.4 293.6L452.1 280.3Z", "cx": 505.8, "cy": 271.9}, {"name": "광진구", "d": "M544.8 293.3L552.9 294.4L565.8 298.2L579.8 291.9L582.2 289.7L587.6 295.3L586.2 298.0L583.9 313.3L582.5 318.3L598.3 318.7L602.5 317.6L603.9 321.3L603.8 332.4L600.8 344.6L596.6 353.2L585.2 373.2L578.5 386.6L567.6 388.4L554.3 393.4L543.1 395.2L535.2 394.9L525.3 392.0L507.9 383.5L525.2 345.4L536.6 319.5L533.9 318.2L544.8 293.3Z", "cx": 558.3, "cy": 346.6}, {"name": "성동구", "d": "M452.4 293.6L463.0 297.4L468.1 296.5L476.8 291.1L483.9 290.9L493.5 296.4L510.7 312.6L512.7 313.6L531.7 317.1L533.9 318.2L536.6 319.5L525.2 345.4L507.9 383.5L495.4 376.3L491.8 372.8L490.2 376.4L463.3 362.9L454.9 365.5L448.3 370.8L438.0 362.9L429.1 361.4L427.2 356.6L427.7 352.1L429.4 343.6L432.8 342.6L441.4 332.3L442.4 326.8L446.2 323.5L451.5 322.8L452.9 315.9L457.2 312.0L458.0 307.8L452.8 307.4L452.4 293.6Z", "cx": 482.3, "cy": 336.8}, {"name": "용산구", "d": "M427.7 352.1L427.2 356.6L429.1 361.4L438.0 362.9L448.3 370.8L433.2 386.2L426.9 392.6L423.5 399.4L419.5 403.4L410.0 409.7L395.5 418.1L392.2 416.1L384.0 416.5L380.1 419.4L354.1 418.0L342.0 412.7L335.4 407.9L330.3 402.7L326.2 395.2L324.1 387.9L318.9 382.9L321.4 371.2L331.8 368.4L341.6 356.8L343.9 349.0L346.7 347.2L349.6 342.3L353.0 340.1L350.4 336.3L356.0 330.8L366.7 331.2L374.0 332.8L375.1 328.9L380.7 332.3L386.1 333.0L388.9 331.5L392.9 336.3L397.0 336.4L405.5 345.3L410.8 339.6L417.8 340.3L420.4 338.6L421.4 347.5L425.4 352.5L427.7 352.1Z", "cx": 380.1, "cy": 376.5}, {"name": "중구", "d": "M452.4 293.6L452.8 307.4L458.0 307.8L457.2 312.0L452.9 315.9L451.5 322.8L446.2 323.5L442.4 326.8L441.4 332.3L432.8 342.6L429.4 343.6L427.7 352.1L425.4 352.5L421.4 347.5L420.4 338.6L417.8 340.3L410.8 339.6L405.5 345.3L397.0 336.4L392.9 336.3L388.9 331.5L386.1 333.0L380.7 332.3L375.1 328.9L374.0 332.8L366.7 331.2L356.0 330.8L350.4 336.3L349.2 328.2L351.6 325.9L348.9 320.8L352.4 319.8L357.9 315.6L362.4 314.1L357.5 305.8L361.5 301.0L368.0 298.9L376.2 298.8L394.7 301.2L407.8 300.0L416.0 298.1L439.7 297.6L447.4 293.6L452.4 293.6Z", "cx": 406.2, "cy": 318.2}, {"name": "종로구", "d": "M366.1 165.8L371.6 167.7L374.3 173.1L379.0 172.3L378.5 182.1L381.3 185.9L384.5 198.7L391.0 202.9L391.5 211.6L389.7 218.9L392.8 231.4L388.1 235.1L382.5 235.7L383.2 242.7L386.3 246.9L390.7 249.7L398.9 252.2L403.9 252.4L406.0 250.3L414.9 250.0L417.4 257.0L423.2 261.6L424.8 264.9L425.1 271.7L428.1 275.2L437.9 271.4L440.7 272.2L443.9 279.2L449.9 278.5L452.1 280.3L452.4 293.6L447.4 293.6L439.7 297.6L416.0 298.1L407.8 300.0L394.7 301.2L376.2 298.8L368.0 298.9L361.5 301.0L357.5 305.8L335.6 278.5L339.3 274.6L345.8 270.9L340.9 266.2L343.7 255.0L343.6 251.9L340.2 244.2L341.6 237.6L336.5 237.0L334.2 233.1L335.6 224.2L334.2 220.0L330.3 217.3L329.3 215.4L331.3 208.5L330.3 199.9L328.6 196.5L330.9 194.0L332.7 188.4L333.3 181.5L340.9 180.4L345.6 173.8L361.9 170.1L366.1 165.8Z", "cx": 376.0, "cy": 246.0}];
+
+/* 자치구 코드 (서울부동산정보광장 getSggList 기준) — 조회 응답 JSON의 SGG_CD 해석용 */
+const GU_BY_CODE = {
+  "11110": "종로구", "11140": "중구", "11170": "용산구", "11200": "성동구", "11215": "광진구", "11230": "동대문구",
+  "11260": "중랑구", "11290": "성북구", "11305": "강북구", "11320": "도봉구", "11350": "노원구", "11380": "은평구",
+  "11410": "서대문구", "11440": "마포구", "11470": "양천구", "11500": "강서구", "11530": "구로구", "11545": "금천구",
+  "11560": "영등포구", "11590": "동작구", "11620": "관악구", "11650": "서초구", "11680": "강남구", "11710": "송파구", "11740": "강동구"
+};
+
+/* ---------- 분류 체계 ----------
+ * 이용목적: 서울시 토지거래허가 내역(USE_PURP)의 실제 값 기준.
+ *   2026.11~12 서울 전체 2,969건: 주거용 2,824 · 사업용 74 · 주택임대사업토지 51 · 복지편익시설용 12 · 현상보존토지 7 · 기타 1
+ * 예전 버전의 분류값(자기거주용 주택용지 등)은 불러올 때 아래 규칙으로 바꿉니다. */
+const PURPOSES = ["주거용", "주택임대사업토지", "사업용", "복지편익시설용", "현상보존토지", "농·축·임·어업용", "공익사업용", "기타"];
+const UNCLASSIFIED = "미분류";
+const PURPOSE_RULES = [
+  [/주택\s*임대/, "주택임대사업토지"],                 // '주택'보다 먼저 검사
+  [/자기\s*거주|거주용|주거용|주택\s*용지|^\s*주거\s*$|^\s*주택\s*$/, "주거용"],
+  [/복지|편익/, "복지편익시설용"],
+  [/현상\s*보존/, "현상보존토지"],
+  [/농업|축산|임업|어업/, "농·축·임·어업용"],      // '농' 한 글자는 쓰지 않음(전농동 오분류 방지)
+  [/공익/, "공익사업용"],
+  [/사업용|개발\s*사업|상업|업무/, "사업용"],
+  [/^\s*기타\s*$/, "기타"]
+];
+const NON_APT_PURPOSES = new Set(["사업용", "복지편익시설용", "현상보존토지", "농·축·임·어업용", "공익사업용"]);
+function purposeFrom(text) { const t = String(text ?? ""); for (const [re, p] of PURPOSE_RULES) if (re.test(t)) return p; return ""; }
+/* 이용목적 열·필드처럼 '목적'이라고 확실한 값: 규칙에 없으면 원문을 그대로 둠 */
+function canonPurpose(raw) {
+  const t = String(raw ?? "").replace(/\s+/g, " ").trim();
+  if (!t || t === "-") return UNCLASSIFIED;
+  return purposeFrom(t) || (t.length <= 20 ? t : UNCLASSIFIED);
+}
+
+/* 처리구분(JOB_GBN_NM): 허가 · 취소 · 취하 · 불허가 · 반려 · 미결 · 기타 */
+const STATUS_APPROVED = "허가";
+const STATUS_WORDS = ["허가", "취소", "취하", "불허가", "반려", "미결", "기타"];
+function statusFrom(cell) {
+  const t = String(cell ?? "").replace(/\s+/g, "");
+  if (STATUS_WORDS.includes(t)) return t;
+  if (t === "허가취소") return "취소";
+  return "";
+}
+function canonStatus(raw) {
+  const t = String(raw ?? "").replace(/\s+/g, " ").trim();
+  if (!t || t === "-") return STATUS_APPROVED;
+  return statusFrom(t) || (t.length <= 10 ? t : "기타");
+}
+const isApproved = (r) => r.status === STATUS_APPROVED;
+
+const JIMOK_SET = new Set(["대", "전", "답", "과수원", "목장용지", "임야", "광천지", "염전", "공장용지", "학교용지", "주차장", "주유소용지",
+  "창고용지", "도로", "철도용지", "제방", "하천", "구거", "유지", "양어장", "수도용지", "공원", "체육용지", "유원지", "종교용지", "사적지", "묘지", "잡종지"]);
+
+const MATCH_LABEL = { text: "원문 명시", file: "파일 제공", ref: "기준DB 일치", builtin: "내장DB 참고(미검증)", candidate: "후보·확인필요" };
+/* 확정: 원문·파일·사용자 기준DB만. 내장DB(builtin)는 미검증이라 '참고'로 따로 셈 */
+const CONFIRMED_SRC = new Set(["text", "file", "ref"]);
+
+/* ---------- 제도 배경 (보고서) — 정책이 바뀌면 이 상수만 고치면 됩니다 ---------- */
+const POLICY = {
+  asOf: "2026-12-28",
+  validUntil: "2027-06-30",
+  items: [
+    { title: "지정 현황", html: "2025.10.15 주택시장 안정화 대책으로 서울 전역(25개 자치구)과 경기 12개 지역이 토지거래허가구역으로 지정되었습니다(2025.10.20 효력). 정부는 2026.12.17 주거정책심의위원회·중앙도시계획위원회 심의를 거쳐 <strong>2027.1.1~2027.6.30 6개월 연장·재지정</strong>을 2026.12.18 발표했습니다. 서울 용산정비창 일대는 1년 연장되었고, 수도권 투기과열지구·조정대상지역 지정도 유지됩니다.",
+      src: [["전기신문(연합뉴스) 2026.12.18", "https://news.jkn.co.kr/post/1176443"]] },
+    { title: "허가 대상·의무", html: "대상은 아파트와, 같은 단지에 아파트가 1개 동 이상 포함된 연립·다세대주택입니다. 허가를 받은 매입자는 허가일로부터 4개월 안에 전입하고 2년간 직접 거주해야 합니다.",
+      src: [["SEN머니 2026.12.18", "https://www.senmoney.co.kr/news/39479"], ["연합뉴스 2025.10.15", "https://www.yna.co.kr/view/AKR20251015046500003"]] },
+    { title: "대출 규제 (2025.10.15 발표 기준)", html: "수도권·규제지역 주택구입 목적 주담대 한도가 주택가격 15억원 이하 6억원, 15억 초과~25억 이하 4억원, 25억 초과 2억원으로 차등화되었고, 스트레스 DSR 금리 하한이 상향되었습니다. 이후 변경 여부는 금융위원회 발표를 확인하세요.",
+      src: [["금융위원회 주요정책문답", "https://fsc.go.kr/po020201/85518"]] }
+  ]
+};
+
+/* 공휴일 — 시뮬레이션(가상 데이터)의 영업일 계산에만 사용. 해마다 추가 필요 */
+const HOLIDAYS = new Set([
+  "2025-10-03", "2025-10-05", "2025-10-06", "2025-10-07", "2025-10-08", "2025-10-09", "2025-12-25",
+  "2026-01-01", "2026-02-16", "2026-02-17", "2026-02-18", "2026-03-01", "2026-03-02", "2026-05-01", "2026-05-05",
+  "2026-05-24", "2026-05-25", "2026-06-03", "2026-06-06", "2026-08-15", "2026-08-17", "2026-09-24", "2026-09-25",
+  "2026-09-26", "2026-10-03", "2026-10-05", "2026-10-09", "2026-12-25",
+  "2027-01-01", "2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08", "2027-03-01", "2027-05-01", "2027-05-05",
+  "2027-05-13", "2027-06-06", "2027-08-15", "2027-08-16", "2027-09-14", "2027-09-15", "2027-09-16", "2027-10-03",
+  "2027-10-04", "2027-10-09", "2027-10-11", "2027-12-25", "2027-12-27"
+]);
+
+/* ---------- 상태 ---------- */
+let realDataMap = null;      // { "YYYY-MM-DD": [record,...] } — null 이면 시뮬레이션
+let refDB = [];              // 사용자 기준DB [[gu,dong,jibun,name],...]
+let periodPermits = [];      // 조회 기간의 모든 레코드(처리구분 무관)
+let filteredPermits = [];
+let activePreset = "today";
+let mapPreset = null;
+let watchlist = [];
+let storageOK = true;
+let idIndex = new Map();
+let addrIndex = null;        // 소재지별 레코드 목록 (지연 생성)
+let recSeq = 0;              // 실행 중 레코드 id용 일련번호
+let migratedCount = 0;        // 이번 실행에서 이전 버전 데이터를 옮긴 건수
+const simCache = new Map();
+const MODAL_IDS = ["map-modal", "update-modal", "detail-modal", "watchlist-modal", "report-modal"];
+const SIM_MAX_DAYS = 3700;   // 시뮬레이션은 약 10년까지만 생성
+
+/* ---------- 유틸 ---------- */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad2 = (n) => String(n).padStart(2, "0");
+function formatDate(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+function parseDate(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate() + n); return r; }
+function addMonthsClamped(d, n) {
+  const day = d.getDate();
+  const r = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+  r.setDate(Math.min(day, last));
+  return r;
+}
+function daysBetween(a, b) { return Math.round((parseDate(b) - parseDate(a)) / 86400000); }
+function isBusinessDay(d) { const w = d.getDay(); return w !== 0 && w !== 6 && !HOLIDAYS.has(formatDate(d)); }
+function getLatestBusinessDay() { let d = new Date(); while (!isBusinessDay(d)) d = addDays(d, -1); return d; }
+function csvSafe(v) {
+  let s = String(v ?? "");
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
+}
+function showToast(msg) {
+  $("toast-msg").textContent = msg;
+  const t = $("toast");
+  t.classList.remove("translate-y-20", "opacity-0");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.add("translate-y-20", "opacity-0"), 4000);
+}
+function pct(a, b) { return b > 0 ? Math.round(((a - b) / b) * 100) : null; }
+const countBy = (arr, f) => arr.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});
+
+/* 날짜: "2026-12-24", "2026.12.24", "2026/12/24", "2026년 12월 24일", "20261224" */
+const DATE_RE = /(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/;
+function isValidYMD(y, m, d) { const t = new Date(y, m - 1, d); return y >= 2000 && y <= 2100 && t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d; }
+function parseDateText(s) {
+  const m = String(s ?? "").match(DATE_RE);
+  if (!m) return "";
+  const y = +m[1], mo = +m[2], d = +m[3];
+  return isValidYMD(y, mo, d) ? `${y}-${pad2(mo)}-${pad2(d)}` : "";
+}
+function normDateStr(v) {
+  const s = String(v ?? "").trim();
+  if (/^\d{8}$/.test(s)) return parseDateText(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`);
+  return parseDateText(s);
+}
+const DATE_CELL_RE = /^\d{4}\s*[.\-\/년]\s*\d{1,2}\s*[.\-\/월]\s*\d{1,2}\s*일?\.?\s*(\([월화수목금토일]\))?$/;
+const isDateCell = (c) => { const t = String(c ?? "").trim(); return (DATE_CELL_RE.test(t) || /^\d{8}$/.test(t)) && !!normDateStr(t); };
+function normPeriod(v) {
+  const t = String(v ?? "").replace(/\s+/g, " ").trim();
+  if (!t || t === "-") return "";
+  if (isDateCell(t)) return `종료일 ${normDateStr(t)}`;
+  const m = t.match(/^(\d{1,2})\s*(년|개월)\s*(간)?$/);
+  if (m) return `${Number(m[1])}${m[2]}`;
+  return t.length <= 20 ? t : "";
+}
+const PERIOD_IN_TEXT_RE = /(?<![\d.\-\/])(\d{1,2})\s*(년|개월)(?:간)?(?!\s*\d)/;
+
+/* 아이콘: Lucide v0.469.0 (ISC 라이선스) SVG를 파일 안에 내장 — 외부 요청 없음 */
+const ICON_SVG = {"radar":"<path d=\"M19.07 4.93A10 10 0 0 0 6.99 3.34\" /><path d=\"M4 6h.01\" /><path d=\"M2.29 9.62A10 10 0 1 0 21.31 8.35\" /><path d=\"M16.24 7.76A6 6 0 1 0 8.23 16.67\" /><path d=\"M12 18h.01\" /><path d=\"M17.99 11.66A6 6 0 0 1 15.77 16.67\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><path d=\"m13.41 10.59 5.66-5.66\" />","map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" /><path d=\"M15 5.764v15\" /><path d=\"M9 3.236v15\" />","bell-ring":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /><path d=\"M22 8c0-2.3-.8-4.3-2-6\" /><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" /><path d=\"M4 2C2.8 3.7 2 5.7 2 8\" />","file-text":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /><path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","database-zap":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /><path d=\"M3 5V19A9 3 0 0 0 15 21.84\" /><path d=\"M21 5V8\" /><path d=\"M21 12L18 17H22L19 22\" /><path d=\"M3 12A9 3 0 0 0 14.59 14.87\" />","trash-2":"<path d=\"M3 6h18\" /><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","calendar":"<path d=\"M8 2v4\" /><path d=\"M16 2v4\" /><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /><path d=\"M3 10h18\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","search":"<circle cx=\"11\" cy=\"11\" r=\"8\" /><path d=\"m21 21-4.3-4.3\" />","file-check-2":"<path d=\"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4\" /><path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /><path d=\"m3 15 2 2 4-4\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />","building-2":"<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /><path d=\"M10 6h4\" /><path d=\"M10 10h4\" /><path d=\"M10 14h4\" /><path d=\"M10 18h4\" />","calendar-range":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /><path d=\"M16 2v4\" /><path d=\"M3 10h18\" /><path d=\"M8 2v4\" /><path d=\"M17 14h-6\" /><path d=\"M13 18H7\" /><path d=\"M7 14h.01\" /><path d=\"M17 18h.01\" />","download":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><polyline points=\"7 10 12 15 17 10\" /><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />","folder-search":"<path d=\"M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1\" /><path d=\"m21 21-1.9-1.9\" /><circle cx=\"17\" cy=\"17\" r=\"3\" />","clipboard-paste":"<path d=\"M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z\" /><path d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M16 4h2a2 2 0 0 1 2 2v2M11 14h10\" /><path d=\"m17 10 4 4-4 4\" />","file-json":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /><path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /><path d=\"M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1\" /><path d=\"M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1\" />","cloud-upload":"<path d=\"M12 13v8\" /><path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /><path d=\"m8 17 4-4 4 4\" />","folder-open":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />"};
+const ICON_ALIAS = { "upload-cloud": "cloud-upload" };
+function icons() {
+  document.querySelectorAll("i[data-lucide]").forEach((el) => {
+    const name = el.getAttribute("data-lucide");
+    const body = ICON_SVG[ICON_ALIAS[name] || name];
+    if (!body) return;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    [["xmlns", "http://www.w3.org/2000/svg"], ["width", "24"], ["height", "24"], ["viewBox", "0 0 24 24"], ["fill", "none"], ["stroke", "currentColor"],
+     ["stroke-width", "2"], ["stroke-linecap", "round"], ["stroke-linejoin", "round"], ["aria-hidden", "true"]].forEach(([k, v]) => svg.setAttribute(k, v));
+    svg.setAttribute("class", `lucide lucide-${name} ${el.getAttribute("class") || ""}`.trim());
+    svg.innerHTML = body;
+    el.replaceWith(svg);
+  });
+}
+
+/* ---------- 동 → 구, 지번 정규화 ---------- */
+const DONG_TO_GU = {};
+Object.entries(DONG_BY_GU).forEach(([gu, dongs]) => dongs.forEach((d) => { (DONG_TO_GU[d] = DONG_TO_GU[d] || []).push(gu); }));
+function normJibun(j) {
+  return String(j || "").replace(/\s+/g, "").replace(/번지$/, "").replace(/^(산?)0+(?=\d)/, "$1").replace(/-0+(?=\d)/, "-").replace(/-0+$/, "");
+}
+function normDong(d) { return String(d || "").replace(/\s+/g, ""); }
+function bonbun(j) { return normJibun(j).split("-")[0]; }
+/* 법정동 → 자치구 추정: 내장 목록 + 사용자 기준DB(국토부 CSV엔 구가 들어 있음).
+ * 같은 이름의 동이 두 구 이상에 있으면(예: 신사동 — 강남·은평) 추정하지 않습니다. */
+let REF_DONG_GU = new Map();   // 동 → Set(구)
+function inferGuFromDong(dong) {
+  const d = normDong(dong); if (!d) return "";
+  const s = new Set(DONG_TO_GU[d] || []);
+  (REF_DONG_GU.get(d) || []).forEach((g) => s.add(g));
+  return s.size === 1 ? [...s][0] : "";
+}
+
+/* ---------- 단지명 매칭 엔진 ----------
+ * 확정: ①원문 명시 ②기준DB 동+지번 정확 일치 ③내장DB 동+지번 정확 일치
+ * 후보: 지번의 부번을 떼고 본번만 일치(같은 단지의 다른 필지일 수 있으나 확정 불가)
+ * 그 외는 단지명을 비워 둡니다(해시·임의 배정 없음).
+ */
+const BUILTIN_IDX = new Map();   // "동|지번" → [{gu,name}]
+const BUILTIN_BON = new Map();   // "동|본번" → [{gu,name,jibun}] (부번 없는 항목만)
+Object.entries(SEOUL_APT_DB).forEach(([k, name]) => {
+  const [dong, jibun] = k.split("|");
+  const gus = DONG_TO_GU[dong] || [""];
+  gus.forEach((gu) => {
+    const key = `${dong}|${normJibun(jibun)}`;
+    (BUILTIN_IDX.get(key) || BUILTIN_IDX.set(key, []).get(key)).push({ gu, name });
+  });
+});
+let REF_IDX = new Map();
+function rebuildRefIndex() {
+  REF_IDX = new Map(); REF_DONG_GU = new Map();
+  refDB.forEach(([gu, dong, jibun, name]) => {
+    const key = `${normDong(dong)}|${normJibun(jibun)}`;
+    (REF_IDX.get(key) || REF_IDX.set(key, []).get(key)).push({ gu, name });
+    if (gu) { const d = normDong(dong); (REF_DONG_GU.get(d) || REF_DONG_GU.set(d, new Set()).get(d)).add(gu); }
+  });
+}
+function pickByGu(cands, gu) {
+  if (!cands) return null;
+  const ok = cands.filter((c) => !gu || !c.gu || c.gu === gu);
+  return ok.length ? ok[0] : null;
+}
+const NAME_RE = /([가-힣A-Za-z0-9·]{2,}(?:아파트|맨션|빌라|타운|파크|캐슬|자이|푸르지오|래미안|힐스테이트|아이파크|e편한세상|더샵|롯데캐슬|리버|시티|팰리스|포레온|센트럴|프레스티지|뉴타운)[가-힣A-Za-z0-9·]*)/;
+function detectFromText(raw) {
+  if (!raw) return null;
+  const m = String(raw).match(NAME_RE);
+  if (!m) return null;
+  const n = m[1].trim();
+  return n.length >= 3 && n !== "아파트" ? n : null;
+}
+function matchApartment({ gu, dong, jibun, purpose, rawText }) {
+  const direct = detectFromText(rawText);
+  if (direct) return { name: direct, source: "text" };
+  if (purpose && NON_APT_PURPOSES.has(purpose)) return { name: "", source: "" };
+  const d = normDong(dong), j = normJibun(jibun);
+  if (!d || !j) return { name: "", source: "" };
+  let hit = pickByGu(REF_IDX.get(`${d}|${j}`), gu);
+  if (hit) return { name: hit.name, source: "ref" };
+  hit = pickByGu(BUILTIN_IDX.get(`${d}|${j}`), gu);
+  if (hit) return { name: hit.name, source: "builtin" };
+  if (j.includes("-")) {
+    const b = bonbun(j);
+    hit = pickByGu(REF_IDX.get(`${d}|${b}`), gu) || pickByGu(BUILTIN_IDX.get(`${d}|${b}`), gu);
+    if (hit) return { name: hit.name, source: "candidate" };
+  }
+  return { name: "", source: "" };
+}
+function applyMatch(rec) {
+  if (rec.aptSource === "file" || rec.aptSource === "text") return;
+  const m = matchApartment({ gu: rec.sigungu, dong: rec.dong, jibun: rec.jibun, purpose: rec.purpose, rawText: "" });
+  rec.apartmentName = m.name; rec.aptSource = m.source;
+}
+function isConfirmedApt(r) { return !!r.apartmentName && CONFIRMED_SRC.has(r.aptSource); }
+function isBuiltinApt(r) { return !!r.apartmentName && r.aptSource === "builtin"; }
+
+/* ---------- 주소 해석 ----------
+ * 법정동: '세곡동', '성수동1가', '을지로3가', '명동1가', '세종로' 형태만 인정.
+ * (숫자 없는 '…가'는 받지 않음 → '토지거래허가' 같은 낱말을 동으로 오인하지 않음) */
+const DONG_SRC = "[가-힣][가-힣0-9]*?(?:동\\d*가|동|\\d+가|세종로)";
+const ADDR_RE = new RegExp(`(${DONG_SRC})\\s*((?:산\\s*)?\\d+(?:\\s*-\\s*\\d+)?)(?![\\d가-힣])`);
+const DONG_ONLY_RE = new RegExp(`^${DONG_SRC}$`);
+const DONG_IN_TEXT_RE = new RegExp(`(${DONG_SRC})(?![가-힣0-9])`);
+const JIBUN_CELL_RE = /^(산\s*)?\d+(\s*-\s*\d+)?\s*(번지)?$/;
+function findGu(text) {
+  const t = String(text ?? "");
+  const m = t.match(/서울(?:특별시|시)?\s*([가-힣]+구)/);
+  if (m && SEOUL_GU_LIST.includes(m[1])) return m[1];
+  for (const gu of SEOUL_GU_LIST) if (new RegExp(`(^|[\\s,\\t(])${gu}($|[\\s,\\t)])`).test(t)) return gu;
+  return "";
+}
+/* 반환: { dong, jibun, rest } — rest는 구·동·지번을 뺀 나머지 글자 */
+function parseAddressText(text, gu) {
+  const t = String(text ?? "").replace(/서울(?:특별시|시)?/g, " ");
+  let before = "", after = t;
+  if (gu) { const i = t.indexOf(gu); if (i >= 0) { before = t.slice(0, i); after = t.slice(i + gu.length); } }
+  let m = after.match(ADDR_RE);
+  if (m) return { dong: m[1], jibun: normJibun(m[2].replace(/\s+/g, "")), rest: `${before} ${after.replace(m[0], " ")}` };
+  m = after.match(DONG_IN_TEXT_RE);
+  if (m) return { dong: m[1], jibun: "", rest: `${before} ${after.replace(m[0], " ")}` };
+  return { dong: "", jibun: "", rest: `${before} ${after}` };
+}
+
+/* ---------- 시뮬레이션 데이터 (가상) ----------
+ * 규모·구성은 실제 서울 자료(2026.11~12, 하루 약 135건, 허가 96%)와 비슷하게 맞춤 */
+function seededRand(seed) { let s = seed >>> 0; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+const SIM_ENTRIES_BY_GU = {};
+Object.entries(SEOUL_APT_DB).forEach(([k, name]) => {
+  const [dong, jibun] = k.split("|");
+  (DONG_TO_GU[dong] || []).forEach((gu) => (SIM_ENTRIES_BY_GU[gu] = SIM_ENTRIES_BY_GU[gu] || []).push({ dong, jibun, name }));
+});
+const SIM_PURPOSE = [["주거용", 0.95], ["사업용", 0.025], ["주택임대사업토지", 0.017], ["복지편익시설용", 0.004], ["현상보존토지", 0.003]];
+const SIM_STATUS = [["허가", 0.958], ["취소", 0.029], ["취하", 0.01], ["불허가", 0.002]];
+function pickWeighted(rnd, table, rest) { let x = rnd(); for (const [v, w] of table) { if (x < w) return v; x -= w; } return rest; }
+function generateSingleDayData(dateStr) {
+  if (simCache.has(dateStr)) return simCache.get(dateStr);
+  const d = parseDate(dateStr);
+  const list = [];
+  if (isBusinessDay(d)) {
+    const rnd = seededRand(Number(dateStr.replace(/-/g, "")));
+    let seq = 1;
+    SEOUL_GU_LIST.forEach((gu) => {
+      const n = Math.floor(rnd() * 11);
+      for (let i = 0; i < n; i++) {
+        const purpose = pickWeighted(rnd, SIM_PURPOSE, "기타");
+        const status = pickWeighted(rnd, SIM_STATUS, "반려");
+        const pool = SIM_ENTRIES_BY_GU[gu];
+        let dong, jibun;
+        if (purpose === "주거용" && pool && pool.length && rnd() < 0.5) {
+          const p = pool[Math.floor(rnd() * pool.length)]; dong = p.dong; jibun = normJibun(p.jibun);
+        } else {
+          const dongs = DONG_BY_GU[gu];
+          dong = dongs[Math.floor(rnd() * dongs.length)];
+          const b = 100 + Math.floor(rnd() * 850);
+          jibun = rnd() < 0.25 ? `${b}-${1 + Math.floor(rnd() * 30)}` : `${b}`;
+        }
+        const rec = {
+          id: `S${dateStr}-${seq}`, permitNo: "", date: dateStr, sido: "서울특별시", sigungu: gu, guInferred: false, dong, jibun,
+          fullAddress: `서울특별시 ${gu} ${dong} ${jibun}`, purpose, status, jimok: "대", period: "", simulated: true,
+          purposeDetail: `${purpose} 관련 가상 허가 내역 (시뮬레이션 — 실제 허가 아님)`
+        };
+        applyMatch(rec);
+        list.push(rec); seq++;
+      }
+    });
+  }
+  simCache.set(dateStr, list);
+  return list;
+}
+/* 기간 자료. 실데이터는 저장된 날짜 키만 훑으므로 기간 길이 제한이 없음 */
+function loadPeriodData(startStr, endStr) {
+  const out = [];
+  loadPeriodData.truncated = false;
+  if (!startStr || !endStr || startStr > endStr) return out;
+  if (realDataMap) {
+    for (const k in realDataMap) if (k >= startStr && k <= endStr) for (const r of realDataMap[k]) out.push(r);
+    return out;
+  }
+  let cur = parseDate(startStr); const end = parseDate(endStr); let n = 0;
+  while (cur <= end) {
+    if (++n > SIM_MAX_DAYS) { loadPeriodData.truncated = true; break; }
+    for (const r of generateSingleDayData(formatDate(cur))) out.push(r);
+    cur = addDays(cur, 1);
+  }
+  return out;
+}
+function realDateKeys() { return realDataMap ? Object.keys(realDataMap).filter((k) => realDataMap[k].length).sort() : []; }
+function getLatestRealDataDate() { const ks = realDateKeys(); return ks.length ? ks[ks.length - 1] : null; }
+function getEarliestRealDataDate() { const ks = realDateKeys(); return ks.length ? ks[0] : null; }
+function getAnchorDate() { const latest = getLatestRealDataDate(); return latest ? parseDate(latest) : getLatestBusinessDay(); }
+function allRealRecords() { return realDataMap ? Object.values(realDataMap).flat() : []; }
+
+/* ---------- 레코드 정규화 ----------
+ * 받는 형식: 이 앱의 레코드/백업, 서울시 조회 응답(ADDRESS·HNDL_YMD·USE_PURP·JOB_GBN_NM·ACC_NO…), 한글 열 이름 */
+function pick(raw, keys) { for (const k of keys) { const v = raw[k]; if (v != null && String(v).trim() !== "") return v; } return ""; }
+function normalizeRecord(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const date = normDateStr(pick(raw, ["date", "허가일자", "허가년월일", "허가일", "HNDL_YMD"]));
+  if (!date) return null;
+  const addr = String(pick(raw, ["fullAddress", "주소", "소재지", "ADDRESS"])).replace(/\s+/g, " ").trim();
+  /* 예전 버전이 '추정'으로 채운 구는 원문 값이 아니므로 버리고 다시 추정 */
+  let gu = "";
+  if (!raw.guInferred) {
+    const g = String(pick(raw, ["sigungu", "시군구", "자치구"])).trim();
+    gu = SEOUL_GU_LIST.includes(g) ? g : (GU_BY_CODE[String(raw.SGG_CD ?? "").trim()] || findGu(g) || findGu(addr));
+  }
+  let dong = String(pick(raw, ["dong", "법정동"])).trim();
+  let jibun = String(pick(raw, ["jibun", "지번", "번지"])).trim();
+  if ((!dong || !jibun) && addr) {
+    const a = parseAddressText(addr, gu || findGu(addr));
+    if (!dong) dong = a.dong;
+    if (!jibun && (!dong || a.dong === dong)) jibun = a.jibun;
+  }
+  if (!jibun && raw.BOBN != null && String(raw.BOBN).replace(/^0+/, "")) {
+    const b = String(raw.BOBN).replace(/^0+/, ""), u = String(raw.BUBN ?? "").replace(/^0+/, "");
+    jibun = `${String(raw.LAND_GBN) === "2" ? "산" : ""}${b}${u ? `-${u}` : ""}`;
+  }
+  jibun = normJibun(jibun);
+  let sigungu = gu || UNCLASSIFIED, guInferred = false;
+  if (sigungu === UNCLASSIFIED) { const g = inferGuFromDong(dong); if (g) { sigungu = g; guInferred = true; } }
+  let permitNo = String(pick(raw, ["permitNo", "허가번호", "접수번호"])).trim();
+  if (!permitNo && raw.ACC_NO != null && String(raw.ACC_NO).trim()) {
+    const seq = String(raw.OBJ_SEQNO ?? "1").trim();
+    permitNo = `${raw.ACC_YEAR ? String(raw.ACC_YEAR).trim() + "-" : ""}${String(raw.ACC_NO).trim()}${seq && seq !== "1" ? "-" + seq : ""}`;
+  }
+  /* v2는 허가일자 '2026-12-24'의 앞부분 '2026-12'를 허가번호로 잘못 저장했음 → 그 값만 정리 */
+  const pn = permitNo.replace(/\s+/g, "").replace(/[.\/]/g, "-");
+  if (permitNo === "-" || pn === date || pn === date.slice(0, 7) || pn === date.slice(0, 7).replace("-0", "-") || pn === jibun) permitNo = "";
+  const builtAddr = `서울특별시 ${sigungu === UNCLASSIFIED ? "" : sigungu} ${dong} ${jibun}`.replace(/\s+/g, " ").trim();
+  const rec = {
+    permitNo, date, sido: "서울특별시", sigungu, guInferred, dong, jibun,
+    fullAddress: (addr && !guInferred && /\d/.test(addr) ? (addr.startsWith("서울") ? addr : `서울특별시 ${addr}`) : builtAddr).replace(/\s+/g, " ").trim(),
+    purpose: canonPurpose(pick(raw, ["purpose", "이용목적", "USE_PURP"])),
+    status: canonStatus(pick(raw, ["status", "처리구분", "허가사항", "JOB_GBN_NM"])),
+    period: normPeriod(pick(raw, ["period", "이용의무기간", "이용의무종료일", "DEAL_END_YMD"])),
+    jimok: String(pick(raw, ["jimok", "지목", "JIMOK"])).trim(),
+    purposeDetail: String(raw.purposeDetail ?? "").trim(),
+    apartmentName: String(pick(raw, ["apartmentName", "단지명", "아파트명"])).trim(),
+    aptSource: "",
+    /* 이전 버전(v1·v2)이 저장한 레코드: 목적·처리구분 분류가 부정확할 수 있음 → 같은 소재지 새 자료가 오면 교체 */
+    legacy: !!raw.lg || Object.prototype.hasOwnProperty.call(raw, "occ")
+  };
+  if (rec.apartmentName) rec.aptSource = (raw.aptSource === "text" || raw.aptSource === "file") ? raw.aptSource : (raw.aptSource ? "" : "file");
+  if (!rec.aptSource) { rec.apartmentName = ""; applyMatch(rec); }
+  rec.baseKey = [rec.date, rec.sigungu, normDong(rec.dong), rec.jibun, rec.purpose, rec.status].join("|");
+  rec.permitKey = permitNo ? `P|${sigungu}|${permitNo}` : "";
+  rec.id = "R" + (++recSeq);
+  return rec;
+}
+const hasAddress = (r) => !!(r.dong || r.jibun);
+const addrKey = (r) => `${r.sigungu}|${normDong(r.dong)}|${r.jibun}`;
+const sameContent = (a, b) => ["date", "sigungu", "dong", "jibun", "purpose", "status", "period", "jimok"].every((k) => a[k] === b[k]);
+
+/* ---------- 병합(중복 판별) ----------
+ * 들어온 레코드마다 기존 레코드 하나를 '짝'으로 찾습니다(한 기존 레코드는 한 번만 짝이 됨).
+ * ① 접수번호가 있으면 같은 번호가 짝: 내용이 같으면 건너뛰고, 처리구분 등이 바뀌었으면 교체(갱신).
+ * ② 같은 '날짜·구·동·지번·목적·처리구분'(baseKey)의 기존 레코드가 짝: 건너뜀.
+ *    → 같은 표를 다시 넣거나 기간이 겹쳐도 중복 없음, 같은 날 같은 소재지의 여러 허가는 개수대로 유지.
+ *    (접수번호 있는 자료는 번호 없는 기존 레코드만 짝으로 삼아 교체 → 붙여넣기 후 JSON을 넣어도 이중 집계 없음)
+ * ③ 이전 버전(v1·v2) 레코드는 목적·처리구분이 잘못 분류됐을 수 있어 '날짜·구·동·지번'만 같아도 짝으로 보고 새 자료로 교체.
+ * ④ 짝이 없으면 추가. */
+function mergeRecords(records, append) {
+  if (!append || !realDataMap) realDataMap = {};
+  const byPermit = new Map(), byBase = new Map(), legacyByAddr = new Map(), claimed = new Set();
+  const push = (m, k, r) => { (m.get(k) || m.set(k, []).get(k)).push(r); };
+  const legacyKey = (r) => `${r.date}|${addrKey(r)}`;
+  const index = (r) => { push(byBase, r.baseKey, r); if (r.permitKey) byPermit.set(r.permitKey, r); if (r.legacy) push(legacyByAddr, legacyKey(r), r); };
+  for (const arr of Object.values(realDataMap)) for (const r of arr) index(r);
+  const take = (list, ok = () => true) => {
+    if (!list) return null;
+    for (const x of list) if (!claimed.has(x) && ok(x)) { claimed.add(x); return x; }
+    return null;
+  };
+  const addRec = (r) => { (realDataMap[r.date] = realDataMap[r.date] || []).push(r); index(r); claimed.add(r); };
+  const removeRec = (r) => {
+    const arr = realDataMap[r.date]; const i = arr ? arr.indexOf(r) : -1;
+    if (i >= 0) { arr.splice(i, 1); if (!arr.length) delete realDataMap[r.date]; }
+    if (r.permitKey && byPermit.get(r.permitKey) === r) byPermit.delete(r.permitKey);
+  };
+  let added = 0, skipped = 0, updated = 0; const newly = [];
+  for (const r of records) {
+    let ex = null;
+    if (r.permitKey) {
+      ex = byPermit.get(r.permitKey) || null;
+      if (ex) {
+        claimed.add(ex);
+        if (sameContent(ex, r) && !ex.legacy) { skipped++; continue; }
+        removeRec(ex); addRec(r); updated++;
+        if (isApproved(r) && !isApproved(ex)) newly.push(r);
+        continue;
+      }
+      ex = take(byBase.get(r.baseKey), (x) => !x.permitKey);
+    } else {
+      ex = take(byBase.get(r.baseKey));
+      if (ex && !ex.legacy) { skipped++; continue; }
+    }
+    if (!ex) ex = take(legacyByAddr.get(legacyKey(r)));
+    if (ex) {
+      removeRec(ex); addRec(r);
+      if (ex.legacy && sameContent(ex, r) && !r.permitKey) skipped++; else updated++;
+      if (isApproved(r) && !isApproved(ex)) newly.push(r);
+      continue;
+    }
+    addRec(r); added++; newly.push(r);
+  }
+  invalidateIndexes();
+  return { added, skipped, updated, newly };
+}
+function invalidateIndexes() { addrIndex = null; }
+
+/* ---------- 저장 ---------- */
+/* 저장용 레코드: 다시 계산할 수 있는 값(키·id·매칭 결과)은 빼서 용량을 줄임 */
+function toStored(r) {
+  const o = { date: r.date, sigungu: r.guInferred ? "" : r.sigungu, dong: r.dong, jibun: r.jibun, purpose: r.purpose };
+  if (r.guInferred) o.guInferred = true;
+  if (r.legacy) o.lg = 1;
+  if (r.status !== STATUS_APPROVED) o.status = r.status;
+  if (r.permitNo) o.permitNo = r.permitNo;
+  if (r.period) o.period = r.period;
+  if (r.jimok) o.jimok = r.jimok;
+  if (r.purposeDetail) o.purposeDetail = r.purposeDetail;
+  if (r.apartmentName && (r.aptSource === "text" || r.aptSource === "file")) { o.apartmentName = r.apartmentName; o.aptSource = r.aptSource; }
+  return o;
+}
+let saveChain = Promise.resolve();
+function saveRealDataToStorage() {
+  if (AUTO.on) { updateLiveBadge(); return Promise.resolve(); }   // 자동 수집 모드: 서버 자료가 원본
+  const snapshot = allRealRecords().map(toStored);
+  saveChain = saveChain.then(() => kvSet(KV_PERMITS, snapshot)).then(() => { storageOK = true; })
+    .catch(() => { storageOK = false; showToast("브라우저 저장 실패 — 현재 화면에만 유지됩니다. [현재 데이터 JSON 백업]을 받아 두세요."); })
+    .then(updateLiveBadge);
+  updateLiveBadge();
+  return saveChain;
+}
+function recordsFromStored(arr) {
+  const recs = [];
+  (Array.isArray(arr) ? arr : []).forEach((r) => { const n = normalizeRecord(r); if (n) recs.push(n); });
+  return recs;
+}
+async function restoreRealDataFromStorage() {
+  realDataMap = null;
+  try {
+    const stored = await kvGet(KV_PERMITS);
+    if (stored !== undefined) {
+      const recs = recordsFromStored(stored);
+      if (recs.length) { realDataMap = {}; mergeRecords(recs, false); }
+      return;
+    }
+    /* 이전 버전 데이터 이전: v2(IndexedDB) → v1(localStorage). 이전한 레코드에는 legacy 표시 */
+    let legacy = await kvGet(KV_PERMITS_V2), from = "v2";
+    if (legacy === undefined) {
+      const ls = localStorage.getItem(STORAGE_KEY);
+      if (!ls) return;
+      const parsed = JSON.parse(ls); from = "v1";
+      legacy = parsed && typeof parsed === "object" ? Object.values(parsed).filter(Array.isArray).flat() : [];
+    }
+    const recs = recordsFromStored((Array.isArray(legacy) ? legacy : []).map((r) => ({ ...r, lg: 1 })));
+    if (recs.length) { realDataMap = {}; mergeRecords(recs, false); }
+    await saveRealDataToStorage();
+    if (storageOK) { if (from === "v2") await kvDel(KV_PERMITS_V2); else localStorage.removeItem(STORAGE_KEY); }
+    if (recs.length) migratedCount = recs.length;
+  } catch (e) { realDataMap = null; }
+}
+async function saveRefDB() {
+  try { await kvSet(KV_REFDB, refDB); return true; }
+  catch (e) { showToast("기준DB를 브라우저에 저장하지 못했습니다(이번 세션에서만 사용)."); return false; }
+}
+async function restoreRefDB() {
+  try {
+    let s = await kvGet(KV_REFDB);
+    if (s === undefined) {
+      const legacy = localStorage.getItem(REFDB_KEY);
+      s = legacy ? JSON.parse(legacy) : [];
+      if (legacy) { refDB = Array.isArray(s) ? s.filter((x) => Array.isArray(x) && x.length === 4) : []; if (await saveRefDB()) localStorage.removeItem(REFDB_KEY); }
+    }
+    refDB = Array.isArray(s) ? s.filter((x) => Array.isArray(x) && x.length === 4) : [];
+  } catch (e) { refDB = []; }
+  rebuildRefIndex();
+}
+/* 기준DB가 바뀌면 전체를 다시 정규화: 단지명 재매칭 + 미분류 자치구 재추정 (개수 기준 병합이라 건수는 그대로) */
+function rematchAll() {
+  if (AUTO.on) { rebuildAutoRecords(); return; }
+  if (!realDataMap) return;
+  const recs = recordsFromStored(allRealRecords().map(toStored));
+  realDataMap = {}; mergeRecords(recs, false);
+  if (!realDataMap || !Object.keys(realDataMap).length) realDataMap = null;
+  saveRealDataToStorage();
+}
+function totalRealCount() { return realDataMap ? Object.values(realDataMap).reduce((a, b) => a + b.length, 0) : 0; }
+function updateLiveBadge() {
+  const live = $("live-status"), dot = $("status-dot"), txt = $("status-text");
+  const n = totalRealCount();
+  const sim = !realDataMap || n === 0;
+  live.className = "hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border " + (sim ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-emerald-50 text-emerald-700 border-emerald-200");
+  dot.className = "w-2 h-2 rounded-full mr-1.5 " + (sim ? "bg-amber-500" : "bg-emerald-500");
+  txt.textContent = sim ? "시뮬레이션(가상 데이터)" : `실데이터 ${n.toLocaleString()}건${storageOK ? " · 저장됨" : " · 저장 실패"}`;
+  if (AUTO.on && AUTO.meta) {
+    const stale = autoStale() || !!AUTO.error;
+    live.className = "hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border " + (stale ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-emerald-50 text-emerald-700 border-emerald-200");
+    dot.className = "w-2 h-2 rounded-full mr-1.5 " + (stale ? "bg-amber-500" : "bg-emerald-500 animate-pulse");
+    txt.textContent = `자동 수집 ${n.toLocaleString()}건 · ${kstText(AUTO.meta.lastRunAt)}${stale ? " (지연)" : ""}`;
+  }
+  $("clear-storage-btn").classList.toggle("hidden", sim || AUTO.on);
+  $("sim-banner").classList.toggle("hidden", !sim);
+  $("map-sim-note").classList.toggle("hidden", !sim);
+}
+function clearSavedData() {
+  if (!confirm("저장된 실데이터를 모두 삭제하고 시뮬레이션 모드로 돌아갑니다. 계속할까요? (단지 기준DB는 유지됩니다)")) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* noop */ }
+  kvDel(KV_PERMITS).catch(() => {}); kvDel(KV_PERMITS_V2).catch(() => {});
+  realDataMap = null; invalidateIndexes(); updateLiveBadge(); refreshPurposeOptions(); renderCoverage(); setRangePreset("today");
+}
+function exportBackupJSON() {
+  if (!realDataMap) return showToast("백업할 실데이터가 없습니다.");
+  const blob = new Blob([JSON.stringify(allRealRecords().map(toStored), null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `seoul_land_permits_backup_${formatDate(new Date())}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function deleteNoAddressRecords() {
+  if (!realDataMap) return;
+  const bad = allRealRecords().filter((r) => !hasAddress(r)).length;
+  if (!bad || !confirm(`주소(법정동·지번)가 없는 레코드 ${bad}건을 삭제합니다. 예전 버전에서 머리글째 붙여넣어 주소가 빠진 자료입니다. 해당 기간 표를 다시 붙여넣으면 정상 자료로 채워집니다. 계속할까요?`)) return;
+  for (const k of Object.keys(realDataMap)) { realDataMap[k] = realDataMap[k].filter(hasAddress); if (!realDataMap[k].length) delete realDataMap[k]; }
+  if (!Object.keys(realDataMap).length) realDataMap = null;
+  invalidateIndexes(); saveRealDataToStorage(); renderCoverage(); refreshPurposeOptions(); refreshView();
+  showToast(`주소 없는 레코드 ${bad}건을 삭제했습니다.`);
+}
+
+/* ---------- 자동 수집 모드 ----------
+ * 웹 주소(GitHub Pages 등)로 열었고 같은 위치에 data/index.json 이 있으면, 수집기(collector/collect.py)가
+ * 1시간마다 쌓는 서울시 자료를 읽어 표시하고 5분마다 새 자료를 확인합니다. 이 모드에서는 브라우저에 따로 저장하지 않습니다.
+ * 파일을 내려받아 직접 열면(file://) 예전처럼 붙여넣기 방식으로 동작합니다. */
+const AUTO = { on: false, meta: null, rows: {}, busy: false, error: "" };
+const AUTO_REFRESH_MS = 5 * 60 * 1000;
+const AUTO_STALE_MS = 3 * 60 * 60 * 1000;
+async function fetchJson(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+function kstText(iso) {   // "2026-12-28T14:17+09:00" → "12-28 14:17"
+  const m = String(iso || "").match(/^\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  return m ? `${m[1]}-${m[2]} ${m[3]}:${m[4]}` : "-";
+}
+function agoText(iso) {
+  const t = Date.parse(iso); if (!t) return "";
+  const min = Math.round((Date.now() - t) / 60000);
+  return min < 1 ? "방금" : min < 60 ? `${min}분 전` : min < 1440 ? `${Math.floor(min / 60)}시간 전` : `${Math.floor(min / 1440)}일 전`;
+}
+const autoStale = () => !!(AUTO.meta && Date.now() - Date.parse(AUTO.meta.lastRunAt) > AUTO_STALE_MS);
+function rebuildAutoRecords() {
+  const recs = [];
+  for (const { fields, rows } of Object.values(AUTO.rows)) for (const row of rows) {
+    const o = {}; fields.forEach((f, i) => { o[f] = row[i]; });
+    const rec = normalizeRecord(o); if (!rec) continue;
+    const s = String(o.SEEN || "");
+    if (s.length === 12) { rec.seenAt = `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)} ${s.slice(8, 10)}:${s.slice(10, 12)}`; rec.seenTs = Date.parse(`${rec.seenAt.replace(" ", "T")}:00+09:00`); }
+    recs.push(rec);
+  }
+  realDataMap = {}; mergeRecords(recs, false);
+  if (!recs.length) realDataMap = null;
+  invalidateIndexes();
+}
+/* 반환: 자동 수집 자료를 쓸 수 있으면 true */
+async function loadAutoData(first) {
+  if (AUTO.busy) return AUTO.on;
+  AUTO.busy = true;
+  try {
+    const meta = await fetchJson(`data/index.json?t=${Date.now()}`);
+    if (!meta || typeof meta.months !== "object") throw new Error("index.json 형식 오류");
+    const changed = !AUTO.meta || JSON.stringify(meta.months) !== JSON.stringify(AUTO.meta.months);
+    AUTO.meta = meta; AUTO.error = "";
+    if (!changed) return true;
+    for (const [m, info] of Object.entries(meta.months)) {
+      if (AUTO.rows[m] && AUTO.rows[m].sha === info.sha) continue;
+      const d = await fetchJson(`data/permits-${m}.json?v=${info.sha}`);
+      AUTO.rows[m] = { sha: info.sha, fields: d.fields, rows: d.rows };
+    }
+    Object.keys(AUTO.rows).forEach((m) => { if (!meta.months[m]) delete AUTO.rows[m]; });
+    const before = first ? null : new Map(allRealRecords().map((r) => [r.permitKey, r.status]));
+    rebuildAutoRecords();
+    if (!first) {
+      const fresh = allRealRecords().filter((r) => isApproved(r) && before.get(r.permitKey) !== STATUS_APPROVED);
+      refreshPurposeOptions(); renderCoverage();
+      if (activePreset === "custom") refreshView(); else setRangePreset(activePreset);
+      if (fresh.length) { showToast(`새 허가 ${fresh.length.toLocaleString()}건이 수집되었습니다.`); checkWatchlist(fresh, "ingest"); notifyWatch(fresh); }
+    }
+    return true;
+  } catch (e) {
+    AUTO.error = String(e && e.message || e);
+    return !first && AUTO.on;
+  } finally {
+    AUTO.busy = false;
+    if (AUTO.on) { updateLiveBadge(); renderAutoPanel(); }
+  }
+}
+/* 관심지역 새 허가 → 탭이 뒤에 있으면 브라우저 알림 (허용한 경우에만) */
+function notifyWatch(fresh) {
+  if (!watchlist.length || !("Notification" in window) || Notification.permission !== "granted" || !document.hidden) return;
+  const hits = fresh.filter((r) => watchlist.some((kw) => recMatchesKeyword(r, kw)));
+  if (!hits.length) return;
+  try { new Notification(`관심지역 새 허가 ${hits.length}건`, { body: hits.slice(0, 3).map((r) => `${r.sigungu} ${r.dong} ${r.jibun}`).join(", ") }); } catch (e) { /* noop */ }
+}
+function renderAutoPanel() {
+  const el = $("auto-panel"); if (!el || !AUTO.on || !AUTO.meta) return;
+  const m = AUTO.meta, lr = m.lastRun || {};
+  const bad = Object.values(m.gu || {}).filter((g) => !g.ok).map((g) => g.name);
+  el.innerHTML = `<p class="font-bold text-sky-900 mb-1">자동 수집 모드</p>
+    <p>수집기가 1시간마다 서울부동산정보광장에서 25개 구의 최근 2주 자료를 다시 조회해 새 허가와 처리구분 변경을 반영합니다. 이 화면은 5분마다 새 자료를 확인합니다.</p>
+    <p class="mt-1">마지막 수집 <b>${esc(kstText(m.lastRunAt))}</b> (${esc(agoText(m.lastRunAt))}) · 직전 실행 신규 ${Number(lr.added || 0).toLocaleString()}건, 변경 ${Number(lr.updated || 0).toLocaleString()}건 · 누적 ${Number(m.total || 0).toLocaleString()}건 (${esc(m.start || "")}부터)</p>
+    ${autoStale() ? `<p class="mt-1 font-bold text-amber-700">⚠ 마지막 수집이 3시간 넘게 지났습니다. GitHub 저장소의 Actions 탭에서 수집 작업 상태를 확인하세요.</p>` : ""}
+    ${bad.length ? `<p class="mt-1 font-bold text-rose-700">직전 실행에서 수집하지 못한 구: ${esc(bad.join(", "))} (다음 실행 때 다시 시도)</p>` : ""}
+    ${AUTO.error ? `<p class="mt-1 font-bold text-rose-700">자료 확인 실패: ${esc(AUTO.error)} — 잠시 후 다시 시도합니다.</p>` : ""}
+    <p class="mt-1 text-sky-700">이 모드에서는 붙여넣기가 필요 없습니다. 아래 ③ 단지 기준DB 등록과 백업은 그대로 쓸 수 있습니다.</p>`;
+}
+function applyAutoModeUI() {
+  $("tab-btn-paste").classList.add("hidden"); $("tab-btn-json").classList.add("hidden");
+  $("update-tabs").classList.replace("grid-cols-3", "grid-cols-1");
+  $("update-btn-label").textContent = "수집 현황";
+  $("auto-panel").classList.remove("hidden");
+  renderAutoPanel();
+  setInterval(() => loadAutoData(false), AUTO_REFRESH_MS);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadAutoData(false); });
+}
+
+/* ---------- 필터 ---------- */
+function currentFilter() {
+  return { gu: $("sigungu-filter").value, purpose: $("purpose-filter").value, status: $("status-filter").value, kw: $("keyword-filter").value.trim().toLowerCase() };
+}
+function statusPass(r, mode) { return mode === "ALL" || (mode === "NONAPPROVED" ? !isApproved(r) : isApproved(r)); }
+const searchText = (r) => `${r.sigungu} ${r.dong} ${r.jibun} ${r.apartmentName} ${r.fullAddress} ${r.permitNo}`.toLowerCase();
+function filterRecords(recs, f, { ignoreGu = false } = {}) {
+  return recs.filter((r) => {
+    if (!ignoreGu && f.gu !== "ALL" && r.sigungu !== f.gu) return false;
+    if (f.purpose !== "ALL" && r.purpose !== f.purpose) return false;
+    if (!statusPass(r, f.status)) return false;
+    if (f.kw && !searchText(r).includes(f.kw)) return false;
+    return true;
+  });
+}
+const STATUS_MODE_LABEL = { APPROVED: "허가", NONAPPROVED: "비승인", ALL: "전체(허가+비승인)" };
+
+/* ---------- 기간 ---------- */
+function presetRange(p, end) {
+  let start = end;
+  if (p === "1w") start = addDays(end, -6);
+  else if (p === "1m") start = addDays(addMonthsClamped(end, -1), 1);
+  else if (p === "3m") start = addDays(addMonthsClamped(end, -3), 1);
+  return [formatDate(start), formatDate(end)];
+}
+function setRangePreset(p) {
+  activePreset = p;
+  const [s, e] = presetRange(p, getAnchorDate());
+  $("start-date-input").value = s; $("end-date-input").value = e;
+  updatePresetButtons(); refreshView();
+}
+function setCustomRange(s, e) {
+  $("start-date-input").value = s; $("end-date-input").value = e;
+  activePreset = "custom"; updatePresetButtons(); refreshView();
+}
+function updatePresetButtons() {
+  document.querySelectorAll("#range-preset-buttons .preset-btn").forEach((b) => {
+    const on = b.dataset.preset === activePreset;
+    b.className = "preset-btn px-3 py-1.5 rounded-lg text-xs transition " + (on ? "font-bold bg-brand-600 text-white" : "font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700");
+  });
+}
+function onCustomDateChange() {
+  let s = $("start-date-input").value, e = $("end-date-input").value;
+  if (s && e && s > e) { [s, e] = [e, s]; $("start-date-input").value = s; $("end-date-input").value = e; }
+  activePreset = "custom"; updatePresetButtons(); refreshView();
+}
+function shiftPeriod(dir) {
+  const s = $("start-date-input").value, e = $("end-date-input").value;
+  if (!s || !e) return;
+  const span = daysBetween(s, e) + 1;
+  setCustomRange(formatDate(addDays(parseDate(s), dir * span)), formatDate(addDays(parseDate(e), dir * span)));
+}
+function refreshView() {
+  const s = $("start-date-input").value, e = $("end-date-input").value;
+  if (!s || !e) return;
+  periodPermits = loadPeriodData(s, e);
+  if (loadPeriodData.truncated) showToast(`시뮬레이션은 최대 ${SIM_MAX_DAYS.toLocaleString()}일까지만 만듭니다. 앞쪽 ${SIM_MAX_DAYS.toLocaleString()}일만 표시합니다.`);
+  idIndex = new Map(periodPermits.map((r) => [r.id, r]));
+  applyFilters();
+}
+function applyFilters() {
+  filteredPermits = filterRecords(periodPermits, currentFilter())
+    .sort((a, b) => (b.date.localeCompare(a.date)) || a.sigungu.localeCompare(b.sigungu, "ko") || a.dong.localeCompare(b.dong, "ko"));
+  renderSummary(); renderTable();
+}
+
+/* ---------- 요약·표 ---------- */
+function renderSummary() {
+  const s = $("start-date-input").value, e = $("end-date-input").value;
+  const days = daysBetween(s, e) + 1;
+  const f = currentFilter();
+  const sim = !realDataMap;
+  const anchor = formatDate(getAnchorDate());
+  /* 기준일 배지 */
+  const badge = $("period-badge");
+  let btxt = activePreset === "custom" ? "사용자 지정 기간" : `기준일 ${anchor} (${sim ? "최근 영업일 · 가상" : "보유 데이터 최신일"})`;
+  let stale = false;
+  if (!sim) { const lag = daysBetween(anchor, formatDate(new Date())); if (lag > 7) { btxt += ` · 최신 자료가 ${lag}일 전까지입니다`; stale = true; } }
+  if (AUTO.on && AUTO.meta) { btxt += ` · 마지막 수집 ${kstText(AUTO.meta.lastRunAt)}`; if (autoStale()) stale = true; }
+  badge.textContent = btxt;
+  badge.className = "text-xs font-semibold px-2.5 py-1 rounded-lg " + (stale ? "bg-amber-50 text-amber-700" : "bg-brand-50 text-brand-700");
+
+  $("stat-total-title").textContent = `조회 기간 ${STATUS_MODE_LABEL[f.status]} 건수`;
+  $("stat-total-count").textContent = filteredPermits.length.toLocaleString();
+  let sub = sim ? "⚠ 가상(시뮬레이션) 데이터 기준" : AUTO.on ? "서울시 자료 자동 수집 기준" : "사용자 입력 실데이터 기준";
+  if (f.status === "APPROVED") {
+    const non = filterRecords(periodPermits, { ...f, status: "NONAPPROVED" }).length;
+    if (non) sub += ` · 비승인 ${non.toLocaleString()}건 제외`;
+  }
+  $("stat-count-sub").textContent = sub;
+
+  const cnt = countBy(filteredPermits.filter((r) => r.sigungu !== UNCLASSIFIED), (r) => r.sigungu);
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+  $("stat-top-region").textContent = top ? top[0] : "-";
+  $("stat-top-region-sub").textContent = top ? `${top[1].toLocaleString()}건 (자치구 미분류 제외)` : "조회 기간 내 최다 구";
+
+  const conf = filteredPermits.filter(isConfirmedApt).length;
+  const ref = filteredPermits.filter(isBuiltinApt).length;
+  const cand = filteredPermits.filter((r) => r.aptSource === "candidate").length;
+  const res = filteredPermits.filter((r) => r.purpose === "주거용").length;
+  $("stat-apt-count").textContent = conf.toLocaleString();
+  const extra = [ref ? `내장DB 참고 ${ref}건` : "", cand ? `후보 ${cand}건` : ""].filter(Boolean).join(" · ");
+  $("stat-apt-sub").textContent = `주거용 ${res.toLocaleString()}건 중` + (extra ? ` · 별도: ${extra}` : "") +
+    (refDB.length ? "" : ` · 기준DB 미등록(${AUTO.on ? "수집 현황" : "데이터 업데이트"} → ③에서 등록)`);
+  $("stat-period-days").textContent = `${s} ~ ${e}`;
+  $("stat-period-sub").textContent = `${days}일간${sim ? " · 가상 데이터" : ""}`;
+}
+function aptCellHtml(r) {
+  if (!r.apartmentName) return '<span class="text-slate-300">-</span>';
+  const cand = r.aptSource === "candidate", ref = r.aptSource === "builtin";
+  const nameCls = cand ? "text-amber-700" : ref ? "text-slate-600" : "text-indigo-700";
+  const tagCls = cand ? "text-amber-600" : ref ? "text-slate-500" : "text-slate-400";
+  return `<span class="font-semibold ${nameCls}">${cand ? "(후보) " : ref ? "(참고) " : ""}${esc(r.apartmentName)}</span>
+    <span class="block text-[10px] ${tagCls}">${esc(MATCH_LABEL[r.aptSource] || "")}</span>`;
+}
+function guCellHtml(r) {
+  return `${esc(r.sigungu)}${r.guInferred ? ' <span class="text-[10px] px-1 py-0.5 rounded bg-slate-100 text-slate-500 font-bold" title="원문에 자치구가 없어 법정동 이름으로 추정">추정</span>' : ""}`;
+}
+function statusBadge(r) {
+  return isApproved(r) ? '<span class="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">허가</span>'
+    : `<span class="text-xs px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold">${esc(r.status)}</span>`;
+}
+function renderTable() {
+  const body = $("permits-table-body");
+  $("table-count-badge").textContent = `${filteredPermits.length.toLocaleString()}건`;
+  $("empty-state").classList.toggle("hidden", filteredPermits.length > 0);
+  const LIMIT = 500;
+  const rows = filteredPermits.slice(0, LIMIT).map((r) => `
+    <tr class="hover:bg-slate-50 cursor-pointer permit-row" data-id="${esc(r.id)}">
+      <td class="py-3 px-4 whitespace-nowrap font-semibold">${esc(r.date)}${r.seenTs && Date.now() - r.seenTs < 86400000 ? ' <span class="ml-1 text-[10px] px-1 py-0.5 rounded bg-rose-100 text-rose-700 font-bold" title="최근 24시간 안에 새로 수집됨">NEW</span>' : ""}${r.simulated ? ' <span class="ml-1 text-[10px] px-1 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">가상</span>' : ""}</td>
+      <td class="py-3 px-4 whitespace-nowrap">${guCellHtml(r)}</td>
+      <td class="py-3 px-4">${hasAddress(r) ? `${esc(r.dong)} ${esc(r.jibun)}` : '<span class="text-rose-500 text-xs font-semibold">주소 없음</span>'}</td>
+      <td class="py-3 px-4">${aptCellHtml(r)}</td>
+      <td class="py-3 px-4"><span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 font-medium">${esc(r.purpose)}</span></td>
+      <td class="py-3 px-4">${statusBadge(r)}</td>
+      <td class="py-3 px-4 text-center text-brand-600 text-xs font-bold">보기</td>
+    </tr>`).join("");
+  const more = filteredPermits.length > LIMIT ? `<tr><td colspan="7" class="py-3 px-4 text-center text-xs text-slate-500 bg-slate-50">화면에는 최신순 ${LIMIT}건만 표시합니다. 전체 ${filteredPermits.length.toLocaleString()}건은 CSV 다운로드로 확인하세요.</td></tr>` : "";
+  body.innerHTML = rows + more;
+}
+function exportToCSV() {
+  if (!filteredPermits.length) return showToast("내보낼 내역이 없습니다.");
+  const head = ["허가일자", "시/군/구", "자치구 추정여부", "법정동", "지번", "지목", "단지명", "단지명 매칭구분", "이용목적", "처리구분", "이용의무 기간/종료일", "허가(접수)번호", "데이터구분"];
+  const lines = [head.map(csvSafe).join(",")];
+  filteredPermits.forEach((r) => lines.push([r.date, r.sigungu, r.guInferred ? "법정동으로 추정" : "", r.dong, r.jibun, r.jimok, r.apartmentName, MATCH_LABEL[r.aptSource] || "",
+    r.purpose, r.status, r.period || "", r.permitNo, r.simulated ? "가상(시뮬레이션)" : "실데이터"].map(csvSafe).join(",")));
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `seoul_land_permits_${$("start-date-input").value}_${$("end-date-input").value}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------- 상세 모달 ---------- */
+function buildAddrIndex() {
+  addrIndex = new Map();
+  allRealRecords().forEach((r) => { const k = addrKey(r); (addrIndex.get(k) || addrIndex.set(k, []).get(k)).push(r); });
+}
+function addressWindow(endStr, months) { return [formatDate(addDays(addMonthsClamped(parseDate(endStr), -months), 1)), endStr]; }
+/* 같은 소재지의 허가 건수(비승인은 따로) */
+function countAddressPermitsInWindow(r, endStr, months) {
+  const [start] = addressWindow(endStr, months);
+  let list;
+  if (realDataMap) { if (!addrIndex) buildAddrIndex(); list = addrIndex.get(addrKey(r)) || []; }
+  else list = loadPeriodData(start, endStr).filter((x) => addrKey(x) === addrKey(r));
+  const inWin = list.filter((x) => x.date >= start && x.date <= endStr);
+  const ok = inWin.filter(isApproved).length;
+  return { ok, non: inWin.length - ok };
+}
+function openDetailModal(id) {
+  const r = idIndex.get(id); if (!r) return;
+  const end = formatDate(getAnchorDate());
+  $("modal-permit-no").textContent = r.permitNo ? `접수(허가)번호 ${r.permitNo}` : (r.simulated ? "가상 데이터 (실제 허가 아님)" : "접수번호 원문 미제공");
+  $("modal-title").textContent = hasAddress(r) ? `${r.sigungu} ${r.dong} ${r.jibun}`.trim() : `${r.sigungu} (주소 없음)`;
+  const fmt = (c) => `${c.ok}건${c.non ? ` (비승인 ${c.non}건 별도)` : ""}`;
+  if (hasAddress(r)) {
+    $("modal-count-1m").textContent = fmt(countAddressPermitsInWindow(r, end, 1));
+    $("modal-count-3m").textContent = fmt(countAddressPermitsInWindow(r, end, 3));
+  } else { $("modal-count-1m").textContent = "-"; $("modal-count-3m").textContent = "-"; }
+  $("modal-window-note").textContent = `${addressWindow(end, 1)[0]} ~ ${end} · 허가 기준`;
+  $("modal-date").textContent = r.date;
+  $("modal-apt").textContent = r.apartmentName ? `${r.aptSource === "candidate" ? "(후보) " : r.aptSource === "builtin" ? "(참고) " : ""}${r.apartmentName} · ${MATCH_LABEL[r.aptSource] || ""}` : "식별된 단지 없음";
+  $("modal-purpose").textContent = r.purpose;
+  $("modal-status").textContent = r.status;
+  $("modal-status").className = "font-semibold " + (isApproved(r) ? "text-emerald-700" : "text-rose-700");
+  $("modal-jimok").textContent = r.jimok || "-";
+  $("modal-period").textContent = r.period || "원문 미제공";
+  const notes = [r.purposeDetail || "추가 비고 없음"];
+  if (r.seenAt) notes.push(`수집기가 처음 확인한 시각: ${r.seenAt}`);
+  if (!isApproved(r)) notes.push(`처리구분이 '${r.status}'인 건으로, 허가 건수 집계에서는 빠집니다.`);
+  if (r.aptSource === "candidate") notes.push("지번의 본번만 일치한 후보입니다. 같은 단지의 다른 필지인지 건축물대장으로 확인하세요.");
+  if (r.aptSource === "builtin") notes.push("내장 참고DB(미검증)와 일치한 단지명입니다. [데이터 업데이트 → ③ 단지 기준DB]에 국토교통부 실거래 CSV를 올리면 확정 여부를 판별합니다.");
+  if (r.guInferred) notes.push(`원문에 자치구가 없어 법정동(${r.dong}) 이름으로 ${r.sigungu}를 추정했습니다.`);
+  if (!hasAddress(r)) notes.push("주소가 없는 레코드입니다(예전 버전에서 머리글째 붙여넣은 자료). [데이터 업데이트] 하단에서 삭제한 뒤 다시 붙여넣으세요.");
+  $("modal-detail-desc").textContent = notes.join(" / ");
+  openModal("detail-modal");
+}
+
+/* ---------- 모달 공통 ---------- */
+let lastFocus = null;
+function openModal(id) { lastFocus = document.activeElement; $(id).classList.remove("hidden"); icons(); }
+function closeModal(id) { $(id).classList.add("hidden"); if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) { /* noop */ } }
+const closeDetailModal = () => closeModal("detail-modal");
+const closeMapModal = () => closeModal("map-modal");
+const closeReportModal = () => closeModal("report-modal");
+const closeWatchlistModal = () => closeModal("watchlist-modal");
+const closeUpdateModal = () => closeModal("update-modal");
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") MODAL_IDS.forEach((id) => { if (!$(id).classList.contains("hidden")) closeModal(id); });
+});
+
+/* ---------- 지도 ---------- */
+const HEAT_COLORS = [
+  { fill: "#e2e8f0", text: "#475569", chip: "bg-slate-200 border border-slate-300" },
+  { fill: "#bae6fd", text: "#0c4a6e", chip: "bg-sky-200 border border-sky-300" },
+  { fill: "#60a5fa", text: "#ffffff", chip: "bg-blue-400" },
+  { fill: "#4f46e5", text: "#ffffff", chip: "bg-indigo-600" },
+  { fill: "#e11d48", text: "#ffffff", chip: "bg-rose-600" }
+];
+/* 색 구간: 선택 기간의 구별 건수(0 제외)를 사분위로 나눔 → 1주든 3개월이든 구별 차이가 보임 */
+function heatScale(values) {
+  const nz = values.filter((v) => v > 0).sort((a, b) => a - b);
+  if (!nz.length) return { cls: () => 0, legend: [[0, "0건"]] };
+  const q = (p) => nz[Math.round(p * (nz.length - 1))];
+  const bounds = [];
+  [0.25, 0.5, 0.75].forEach((p) => { const b = q(p); if (!bounds.length || b > bounds[bounds.length - 1]) bounds.push(b); });
+  const max = nz[nz.length - 1];
+  const ranges = []; let lo = 1;
+  bounds.forEach((b) => { ranges.push([lo, b]); lo = b + 1; });
+  if (max >= lo) ranges.push([lo, max]);
+  const slots = ranges.map((_, i) => 4 - (ranges.length - 1 - i));   // 가장 높은 구간 = 4(빨강)
+  const cls = (v) => { if (v <= 0) return 0; for (let i = 0; i < ranges.length; i++) if (v <= ranges[i][1]) return slots[i]; return 4; };
+  return { cls, legend: [[0, "0건"], ...ranges.map((r, i) => [slots[i], r[0] === r[1] ? `${r[0]}건` : `${r[0]}~${r[1]}건`])] };
+}
+function openMapModal() {
+  $("map-start-date").value = $("start-date-input").value;
+  $("map-end-date").value = $("end-date-input").value;
+  mapPreset = activePreset === "custom" ? null : activePreset;
+  $("seoul-gu-svg").setAttribute("viewBox", GU_VIEWBOX);
+  renderSeoulHeatmap(true); openModal("map-modal");
+}
+function setMapPreset(p) {
+  mapPreset = p;
+  const [s, e] = presetRange(p, getAnchorDate());
+  $("map-start-date").value = s; $("map-end-date").value = e;
+  renderSeoulHeatmap(true);
+}
+function renderSeoulHeatmap(fromPreset) {
+  if (fromPreset !== true) mapPreset = null;
+  document.querySelectorAll("[data-map-preset]").forEach((b) => {
+    const on = b.dataset.mapPreset === mapPreset;
+    b.className = "map-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold border " + (on ? "bg-sky-600 text-white border-sky-600" : "bg-white border-slate-200 hover:bg-sky-50 text-slate-700");
+  });
+  let s = $("map-start-date").value, e = $("map-end-date").value;
+  if (!s || !e) return;
+  if (s > e) { [s, e] = [e, s]; $("map-start-date").value = s; $("map-end-date").value = e; }
+  const f = currentFilter();
+  const recs = filterRecords(loadPeriodData(s, e), f, { ignoreGu: true });
+  const cnt = {}; SEOUL_GU_LIST.forEach((g) => (cnt[g] = 0));
+  let unclassified = 0;
+  recs.forEach((r) => { if (cnt[r.sigungu] !== undefined) cnt[r.sigungu]++; else unclassified++; });
+  const scale = heatScale(Object.values(cnt));
+  $("map-summary-label").textContent = `${s} ~ ${e} ${STATUS_MODE_LABEL[f.status]} ${recs.length.toLocaleString()}건${unclassified ? ` (자치구 미분류 ${unclassified}건 제외)` : ""}${realDataMap ? "" : " · 가상 데이터"}`;
+  $("map-legend").innerHTML = scale.legend.map(([slot, label]) => `<span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded ${HEAT_COLORS[slot].chip}"></span>${esc(label)}</span>`).join("");
+  const conds = [`처리구분: ${STATUS_MODE_LABEL[f.status]}`];
+  if (f.purpose !== "ALL") conds.push(`이용목적: ${f.purpose}`);
+  if (f.kw) conds.push(`검색어: "${f.kw}"`);
+  $("map-filter-note").textContent = `메인 화면 필터 적용 — ${conds.join(" · ")} (자치구 선택은 지도에 적용하지 않음)`;
+  const SMALL = ["중구", "종로구", "성동구", "광진구", "동대문구", "금천구", "도봉구", "강북구", "양천구", "용산구", "서대문구", "동작구"];
+  $("seoul-gu-polygons").innerHTML = GU_SHAPES.map((sh) => {
+    const c = cnt[sh.name] || 0, st = HEAT_COLORS[scale.cls(c)];
+    const fs = SMALL.includes(sh.name) ? 9.5 : 11.5;
+    return `<g class="gu-node" data-gu="${esc(sh.name)}" tabindex="0" role="button" aria-label="${esc(sh.name)} ${c}건">
+      <path d="${sh.d}" fill="${st.fill}" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+      <text x="${sh.cx}" y="${sh.cy - 2}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${st.text}" pointer-events="none">${esc(sh.name)}</text>
+      <text x="${sh.cx}" y="${sh.cy + fs}" text-anchor="middle" font-size="${fs - 0.5}" font-weight="700" fill="${st.text}" pointer-events="none">${c}건</text></g>`;
+  }).join("");
+  const rank = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, rank[0][1]);
+  $("map-ranking-list").innerHTML = rank.map(([gu, c], i) => `
+    <div class="gu-rank p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-slate-100" data-gu="${esc(gu)}">
+      <div class="flex justify-between items-center mb-1"><span class="font-bold text-slate-800">${i + 1}. ${esc(gu)}</span><span class="font-extrabold text-slate-900">${c}건</span></div>
+      <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-brand-500" style="width:${Math.round((c / max) * 100)}%"></div></div>
+    </div>`).join("");
+}
+function selectGuFromMap(gu) {
+  $("sigungu-filter").value = gu;
+  closeMapModal();
+  setCustomRange($("map-start-date").value, $("map-end-date").value);
+  showToast(`${gu} 내역으로 필터링되었습니다.`);
+}
+
+/* ---------- 데이터 업데이트 모달 ---------- */
+function openUpdateModal(tab) {
+  if (!tab || (AUTO.on && (tab === "paste" || tab === "json"))) tab = AUTO.on ? "ref" : "paste";
+  switchUpdateTab(tab); renderCoverage(); renderAutoPanel(); openModal("update-modal");
+}
+function switchUpdateTab(tab) {
+  ["paste", "json", "ref"].forEach((t) => {
+    const on = t === tab;
+    $(`tab-btn-${t}`).className = "py-3 px-2 text-xs sm:text-sm border-b-2 flex items-center justify-center gap-1.5 " + (on ? "font-bold border-emerald-600 text-emerald-700 bg-white" : "font-semibold border-transparent text-slate-500 hover:text-slate-800");
+    if (AUTO.on && t !== "ref") $(`tab-btn-${t}`).classList.add("hidden");   // 자동 수집 모드: 붙여넣기·JSON 탭 숨김
+    $(`update-panel-${t}`).classList.toggle("hidden", !on);
+  });
+  $("update-status").textContent = "";
+}
+/* 수집 현황: 구별 보유 기간 — 사이트가 구별·62일 단위라 빠진 구를 찾기 쉽게 */
+function renderCoverage() {
+  const grid = $("coverage-grid"), sum = $("coverage-summary"), qb = $("quality-box");
+  if (!realDataMap) { grid.innerHTML = '<p class="col-span-full text-slate-400">저장된 실데이터가 없습니다.</p>'; sum.textContent = ""; qb.classList.add("hidden"); return; }
+  const by = {};
+  allRealRecords().forEach((r) => {
+    const g = by[r.sigungu] || (by[r.sigungu] = { n: 0, min: r.date, max: r.date });
+    g.n++; if (r.date < g.min) g.min = r.date; if (r.date > g.max) g.max = r.date;
+  });
+  const latest = getLatestRealDataDate();
+  const lagLimit = formatDate(addDays(parseDate(latest), -7));
+  let have = 0, lagging = 0;
+  grid.innerHTML = SEOUL_GU_LIST.map((gu) => {
+    const g = by[gu];
+    if (!g) return `<div class="px-2 py-1 rounded bg-rose-50 text-rose-700"><b>${esc(gu)}</b> 자료 없음</div>`;
+    have++;
+    const lag = g.max < lagLimit; if (lag) lagging++;
+    return `<div class="px-2 py-1 rounded ${lag ? "bg-amber-50 text-amber-800" : "bg-slate-50 text-slate-700"}" title="${esc(g.min)} ~ ${esc(g.max)}"><b>${esc(gu)}</b> ${g.n.toLocaleString()}건 · ${esc(g.min.slice(5))}~${esc(g.max.slice(5))}${lag ? " (갱신 필요)" : ""}</div>`;
+  }).join("") + (by[UNCLASSIFIED] ? `<div class="px-2 py-1 rounded bg-slate-100 text-slate-600"><b>미분류</b> ${by[UNCLASSIFIED].n.toLocaleString()}건</div>` : "");
+  sum.textContent = `— 25개 구 중 ${have}개 구 보유, 최신일 ${latest}${lagging ? `, ${lagging}개 구는 최신일보다 7일 넘게 뒤처짐` : ""}`;
+  const bad = allRealRecords().filter((r) => !hasAddress(r)).length;
+  const old = allRealRecords().filter((r) => r.legacy).length;
+  if (old) sum.textContent += ` · 이전 버전 자료 ${old.toLocaleString()}건(같은 기간을 다시 붙여넣으면 정확한 자료로 교체)`;
+  qb.classList.toggle("hidden", !bad);
+  if (bad) $("quality-text").textContent = `주소(법정동·지번)가 없는 레코드 ${bad.toLocaleString()}건이 있습니다. 예전 버전에서 머리글째 붙여넣어 주소가 빠진 자료입니다.`;
+}
+
+/* ---------- 표 붙여넣기 파서 ----------
+ * 서울부동산정보광장 표: 연번 | 주소 | 지목 | 허가년월일 | 이용목적 | 이용의무종료일('-') | 처리구분
+ *   - 머리글이 2줄이고 칸 안 줄바꿈 때문에 복사하면 머리글이 여러 조각으로 갈라짐
+ *   → 머리글은 '데이터 행과 칸 수가 같을 때만' 쓰고, 그 외에는 칸의 내용으로 판별 */
+const HEADER_RULES = [
+  ["period", /의무|이용\s*기간|종료일/],
+  ["date", /허가.*(일자|년월일|일)|^일자$|^날짜$/],
+  ["gu", /시군구|자치구|^구$/],
+  ["jibun", /지번|번지/],
+  ["addr", /법정동|소재지|주소|^동$/],
+  ["purpose", /이용\s*목적|목적|용도/],
+  ["status", /처리\s*구분|처리\s*결과|결정|상태|허가\s*사항|구분/],
+  ["no", /허가\s*번호|접수\s*번호|^번호$/],
+  ["apt", /단지|아파트|건물명/],
+  ["jimok", /지목/],
+  ["seq", /^(연번|순번|no\.?)$/i]
+];
+function headerOf(cells) {
+  if (cells.some(isDateCell)) return null;
+  const map = {}; let hits = 0;
+  cells.forEach((c, i) => {
+    const t = c.replace(/\s+/g, " ").trim();
+    for (const [key, re] of HEADER_RULES) if (map[key] == null && re.test(t)) { map[key] = i; hits++; break; }
+  });
+  return hits >= 2 ? { n: cells.length, map } : null;
+}
+function parseCellsRow(cells, hdr) {
+  const use = hdr && hdr.n === cells.length ? hdr.map : null;
+  const used = new Set();
+  const take = (i) => { used.add(i); return cells[i] ?? ""; };
+  const free = (i) => !used.has(i);
+  let dateIdx = -1;
+  if (use && use.date != null && normDateStr(cells[use.date])) dateIdx = use.date;
+  if (dateIdx < 0) dateIdx = cells.findIndex(isDateCell);
+  if (dateIdx < 0) dateIdx = cells.findIndex((c) => !!parseDateText(c));
+  if (dateIdx < 0) return null;
+  const date = normDateStr(take(dateIdx)) || parseDateText(cells[dateIdx]);
+  if (use && use.seq != null) used.add(use.seq);
+
+  let gu = "", dong = "", jibun = "", addrRest = "";
+  if (use && (use.addr != null || use.gu != null)) {
+    const guCell = use.gu != null ? take(use.gu) : "";
+    const addrCell = use.addr != null ? take(use.addr) : "";
+    const jCell = use.jibun != null ? take(use.jibun) : "";
+    gu = (SEOUL_GU_LIST.includes(guCell.trim()) ? guCell.trim() : findGu(guCell)) || findGu(addrCell);
+    const a = parseAddressText(`${addrCell} ${jCell}`, gu);
+    dong = DONG_ONLY_RE.test(addrCell.trim()) ? addrCell.trim() : a.dong;
+    jibun = (jCell && JIBUN_CELL_RE.test(jCell.trim()) ? normJibun(jCell.replace(/번지/, "")) : "") || a.jibun;
+    addrRest = a.rest;
+  } else {
+    const gi = cells.findIndex((c, i) => free(i) && SEOUL_GU_LIST.includes(c.trim()));
+    if (gi >= 0) gu = take(gi).trim();
+    const ai = cells.findIndex((c, i) => free(i) && /^[가-힣]/.test(c.trim()) && ADDR_RE.test(c));
+    if (ai >= 0) {
+      const c = take(ai); gu = gu || findGu(c);
+      const a = parseAddressText(c, gu); dong = a.dong; jibun = a.jibun; addrRest = a.rest;
+    } else {
+      const di = cells.findIndex((c, i) => free(i) && DONG_ONLY_RE.test(c.trim()));
+      if (di >= 0) {
+        dong = take(di).trim();
+        const jc = cells[di + 1];
+        if (jc != null && free(di + 1) && JIBUN_CELL_RE.test(jc.trim())) jibun = normJibun(take(di + 1).replace(/번지/, ""));
+      }
+    }
+    if (!gu) { const gc = cells.findIndex((c, i) => free(i) && findGu(c)); if (gc >= 0) gu = findGu(take(gc)); }
+  }
+
+  let statusIdx = -1, purposeIdx = -1;
+  /* 머리글로 다른 항목(이용목적 등)에 배정된 칸은 처리구분 후보에서 뺌 */
+  const reserved = new Set(use ? Object.entries(use).filter(([k]) => k !== "status").map(([, i]) => i) : []);
+  if (use && use.status != null) statusIdx = use.status;
+  else for (let i = cells.length - 1; i >= 0; i--) if (free(i) && !reserved.has(i) && statusFrom(cells[i])) { statusIdx = i; break; }
+  if (use && use.purpose != null) purposeIdx = use.purpose;
+  else purposeIdx = cells.findIndex((c, i) => free(i) && i !== statusIdx && purposeFrom(c));
+  /* 목적이 '기타'뿐이고 처리구분 열이 없는 표: '기타'를 목적으로 봄 */
+  if (purposeIdx < 0 && statusIdx >= 0 && !(use && use.status != null) && statusFrom(cells[statusIdx]) === "기타") { purposeIdx = statusIdx; statusIdx = -1; }
+  const status = statusIdx >= 0 ? canonStatus(take(statusIdx)) : STATUS_APPROVED;
+  const purpose = purposeIdx >= 0 ? canonPurpose(take(purposeIdx)) : UNCLASSIFIED;
+
+  const pIdx = use && use.period != null ? use.period : cells.findIndex((c, i) => free(i) && /^\d{1,2}\s*(년|개월)\s*(간)?$/.test(c.trim()));
+  const period = pIdx >= 0 ? normPeriod(take(pIdx)) : "";
+  const jIdx = use && use.jimok != null ? use.jimok : cells.findIndex((c, i) => free(i) && JIMOK_SET.has(c.trim()));
+  const jimok = jIdx >= 0 ? take(jIdx).trim() : "";
+  let permitNo = "";
+  if (use && use.no != null) { permitNo = take(use.no).trim(); if (permitNo === "-") permitNo = ""; }
+  let aptName = "";
+  if (use && use.apt != null) { const v = take(use.apt).trim(); if (v && v !== "-") aptName = detectFromText(v) || v; }
+  else aptName = detectFromText([addrRest, ...cells.filter((_, i) => free(i))].join(" ")) || "";
+  return { date, gu, dong, jibun, purpose, status, period, jimok, permitNo, aptName };
+}
+/* 탭이 없는 한 줄 텍스트 */
+function parseFreeLine(line) {
+  const date = parseDateText(line);
+  if (!date) return null;
+  let rest = line.replace(DATE_RE, " ");
+  let permitNo = "";
+  const pm = rest.match(/제\s*(\d{4}\s*-\s*\d+)\s*호|(?:허가|접수)\s*번호\s*[:：]?\s*([0-9A-Za-z가-힣\-]+)/);
+  if (pm) { permitNo = (pm[1] || pm[2]).replace(/\s+/g, ""); rest = rest.replace(pm[0], " "); }
+  const gu = findGu(rest);
+  const a = parseAddressText(rest, gu);
+  let r2 = a.rest;
+  if (gu) r2 = r2.replace(gu, " ");
+  const tokens = r2.split(/[\s,·]+/).filter(Boolean);
+  const stTok = tokens.find((t) => ["취소", "취하", "불허가", "반려", "허가취소"].includes(t));
+  const status = stTok ? canonStatus(stTok) : STATUS_APPROVED;
+  if (stTok) r2 = r2.replace(stTok, " ");
+  const aptName = detectFromText(r2) || "";
+  const r3 = aptName ? r2.replace(aptName, " ") : r2;
+  const purpose = purposeFrom(r3) || (tokens.includes("기타") ? "기타" : UNCLASSIFIED);
+  const pm2 = r3.match(PERIOD_IN_TEXT_RE);
+  const jimok = tokens.find((t) => JIMOK_SET.has(t) && t.length > 1) || "";
+  return { date, gu, dong: a.dong, jibun: a.jibun, purpose, status, period: pm2 ? `${Number(pm2[1])}${pm2[2]}` : "", jimok, permitNo, aptName };
+}
+/* 반환: { recs, noAddr } — 주소(법정동·지번)를 못 찾은 행은 만들지 않고 개수만 셈 */
+function parsePastedRows(text) {
+  const recs = []; let hdr = null, noAddr = 0;
+  for (const raw of String(text ?? "").split(/\r?\n/)) {
+    const line = raw.replace(/\u00a0/g, " ").trim();
+    if (!line) continue;
+    const cells = line.split("\t").map((c) => c.trim());
+    let p;
+    if (cells.length >= 2) {
+      const h = headerOf(cells);
+      if (h) { hdr = h; continue; }
+      p = parseCellsRow(cells, hdr);
+    } else p = parseFreeLine(line);
+    if (!p) continue;
+    if (!p.dong && !p.jibun) { noAddr++; continue; }
+    const rec = normalizeRecord({
+      date: p.date, sigungu: p.gu, dong: p.dong, jibun: p.jibun, purpose: p.purpose, status: p.status, period: p.period,
+      jimok: p.jimok, permitNo: p.permitNo, apartmentName: p.aptName, aptSource: p.aptName ? "text" : ""
+    });
+    if (rec) recs.push(rec);
+  }
+  return { recs, noAddr };
+}
+function afterIngest(res, label, noAddr = 0) {
+  invalidateIndexes(); saveRealDataToStorage(); refreshPurposeOptions(); renderCoverage();
+  const L = (n) => n.toLocaleString();
+  const msg = `${label}: 신규 ${L(res.added)}건${res.updated ? `, 갱신 ${L(res.updated)}건` : ""}, 중복 ${L(res.skipped)}건 제외${noAddr ? `, 주소 인식 실패 ${L(noAddr)}행 제외` : ""}`;
+  $("update-status").textContent = msg;
+  if (res.added + res.updated > 0) {
+    const ds = res.newly.length ? res.newly.map((r) => r.date).sort() : realDateKeys();
+    setCustomRange(ds[0], ds[ds.length - 1]);
+    showToast(`${msg} — 반영한 기간(${ds[0]} ~ ${ds[ds.length - 1]})을 표시합니다.`);
+  } else { refreshView(); showToast(msg); }
+  checkWatchlist(res.newly.filter(isApproved), "ingest");
+}
+function parsePastedTable(append) {
+  const text = $("paste-textarea").value;
+  if (!text.trim()) return showToast("붙여넣은 내용이 없습니다.");
+  const { recs, noAddr } = parsePastedRows(text);
+  if (!recs.length) return showToast(noAddr ? `날짜는 있지만 주소를 찾지 못한 행 ${noAddr}개뿐입니다. 표 형식을 확인해 주세요.` : "허가일자가 포함된 행을 찾지 못했습니다. 표 형식을 확인해 주세요.");
+  const unc = recs.filter((r) => r.sigungu === UNCLASSIFIED).length;
+  const inf = recs.filter((r) => r.guInferred).length;
+  const non = recs.filter((r) => !isApproved(r)).length;
+  if (!append && realDataMap && !confirm("기존 저장 데이터를 모두 지우고 이번 내용으로 덮어씁니다. 계속할까요?")) return;
+  const res = mergeRecords(recs, append);
+  afterIngest(res, `표 붙여넣기(${recs.length.toLocaleString()}행 인식${non ? `, 비승인 ${non.toLocaleString()}행 포함` : ""}${inf ? `, 자치구 추정 ${inf}행` : ""}${unc ? `, 자치구 미분류 ${unc}행` : ""})`, noAddr);
+  $("paste-textarea").value = "";
+}
+/* JSON: 레코드 배열, {result:[…]} 조회 응답, 그 응답들의 배열, 날짜별 묶음 모두 펼침 */
+function flattenJson(data, depth = 0) {
+  if (depth > 4 || data == null) return [];
+  if (Array.isArray(data)) return data.flatMap((x) => (x && typeof x === "object" && !Array.isArray(x) && Array.isArray(x.result)) ? flattenJson(x.result, depth + 1) : Array.isArray(x) ? flattenJson(x, depth + 1) : [x]);
+  if (typeof data === "object") {
+    if (Array.isArray(data.result)) return flattenJson(data.result, depth + 1);
+    if (normDateStr(pick(data, ["date", "허가일자", "HNDL_YMD"]))) return [data];
+    return Object.values(data).flatMap((v) => (v && typeof v === "object") ? flattenJson(v, depth + 1) : []);
+  }
+  return [];
+}
+async function handleJsonUpload(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  try {
+    const items = flattenJson(JSON.parse(await f.text()));
+    const all = items.map(normalizeRecord).filter(Boolean);
+    const recs = all.filter(hasAddress);
+    if (!recs.length) return showToast("인식할 레코드가 없습니다. 필요한 값: 허가일자(date 또는 HNDL_YMD)와 주소(ADDRESS 또는 sigungu·dong·jibun).");
+    afterIngest(mergeRecords(recs, true), `JSON(${recs.length.toLocaleString()}건 인식)`, all.length - recs.length);
+  } catch (e) { showToast("JSON 파일을 읽을 수 없습니다."); }
+  finally { ev.target.value = ""; }
+}
+
+/* ---------- 단지 기준DB 업로드 (CSV/JSON) ---------- */
+function decodeBuffer(buf) {
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+  catch (e) { try { return new TextDecoder("euc-kr").decode(buf); } catch (e2) { return new TextDecoder("utf-8").decode(buf); } }
+}
+function parseCSV(text) {
+  const first = text.slice(0, 3000);
+  const delim = (first.match(/\t/g) || []).length > (first.match(/,/g) || []).length ? "\t" : ",";
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === delim) { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function refRowsFromTable(rows) {
+  const norm = (s) => String(s || "").replace(/[\s"'()]/g, "");
+  let hi = rows.findIndex((r) => r.some((c) => /단지명|아파트명?$|건물명/.test(norm(c))) && r.some((c) => /시군구|법정동|^동$|읍면동|번지|지번|소재지/.test(norm(c))));
+  if (hi < 0) return [];
+  const H = rows[hi].map(norm);
+  const idx = (re) => H.findIndex((h) => re.test(h));
+  const cName = idx(/단지명|^아파트명?$|건물명/), cSgg = idx(/시군구|소재지/), cGu = idx(/^자치구$|^구$/), cDong = idx(/법정동|^동$|읍면동/);
+  const cJibun = idx(/번지|지번/), cBon = idx(/본번/), cBu = idx(/부번/);
+  const out = [];
+  rows.slice(hi + 1).forEach((r) => {
+    const name = String(r[cName] || "").trim(); if (!name) return;
+    let gu = "", dong = "";
+    if (cSgg >= 0) {
+      const toks = String(r[cSgg] || "").trim().split(/\s+/);
+      gu = toks.find((t) => SEOUL_GU_LIST.includes(t)) || "";
+      const gi = toks.indexOf(gu); if (gi >= 0 && toks[gi + 1]) dong = toks[gi + 1];
+      if (!gu && toks.length === 1) dong = toks[0];
+    }
+    if (cGu >= 0 && r[cGu]) gu = String(r[cGu]).trim();
+    if (cDong >= 0 && r[cDong]) dong = String(r[cDong]).trim();
+    let jibun = cJibun >= 0 ? normJibun(r[cJibun]) : "";
+    if (!jibun && cBon >= 0) { const b = String(r[cBon] || "").replace(/^0+/, ""), u = String(r[cBu] || "").replace(/^0+/, ""); jibun = u ? `${b}-${u}` : b; }
+    if (!dong || !jibun) return;
+    if (gu && !SEOUL_GU_LIST.includes(gu)) return;
+    out.push([gu, normDong(dong), jibun, name]);
+  });
+  return out;
+}
+async function handleRefUpload(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  try {
+    const text = decodeBuffer(await f.arrayBuffer());
+    let rows = [];
+    if (/\.json$/i.test(f.name)) {
+      const data = JSON.parse(text);
+      (Array.isArray(data) ? data : []).forEach((o) => {
+        const name = o.name || o["단지명"] || o.apartmentName; const dong = o.dong || o["법정동"]; const jibun = o.jibun || o["지번"] || o["번지"];
+        if (name && dong && jibun) rows.push([o.sigungu || o["시군구"] || "", normDong(dong), normJibun(jibun), String(name).trim()]);
+      });
+    } else rows = refRowsFromTable(parseCSV(text));
+    if (!rows.length) return showToast("단지명·법정동·지번 열을 찾지 못했습니다. 열 이름을 확인해 주세요.");
+    const map = new Map(refDB.map((x) => [x.slice(0, 3).join("|"), x]));
+    rows.forEach((x) => map.set(x.slice(0, 3).join("|"), x));
+    refDB = Array.from(map.values()); rebuildRefIndex();
+    await saveRefDB();
+    simCache.clear(); rematchAll(); refreshView(); renderCoverage(); refreshPurposeOptions();
+    $("ref-status").textContent = `기준DB ${refDB.length.toLocaleString()}건 적재 (이번 파일 ${rows.length.toLocaleString()}행). 기존 데이터의 단지명을 다시 매칭했습니다.`;
+    showToast("단지 기준DB를 적용했습니다.");
+  } catch (e) { showToast("기준DB 파일을 읽을 수 없습니다."); }
+  ev.target.value = "";
+}
+function clearRefDB() {
+  refDB = []; rebuildRefIndex();
+  try { localStorage.removeItem(REFDB_KEY); } catch (e) { /* noop */ }
+  kvDel(KV_REFDB).catch(() => {});
+  simCache.clear(); rematchAll(); refreshView(); renderCoverage(); refreshPurposeOptions(); $("ref-status").textContent = "기준DB를 삭제했습니다.";
+}
+
+/* ---------- 관심지역 ---------- */
+function loadWatchlist() { try { const w = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || "[]"); watchlist = Array.isArray(w) ? w.map(String) : []; } catch (e) { watchlist = []; } }
+function saveWatchlist() { try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify(watchlist)); } catch (e) { /* noop */ } }
+function renderWatchlist() {
+  $("watchlist-badge").textContent = watchlist.length;
+  const c = $("watchlist-items-container");
+  c.innerHTML = watchlist.length ? watchlist.map((kw, i) => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${esc(kw)}<button class="wl-del hover:text-rose-600" data-i="${i}" aria-label="삭제">✕</button></span>`).join("") : '<span class="text-xs text-slate-400">등록된 키워드가 없습니다.</span>';
+}
+function openWatchlistModal() { renderWatchlist(); openModal("watchlist-modal"); }
+function addWatchlistItem() {
+  const v = $("watchlist-input").value.trim().slice(0, 40);
+  if (!v) return;
+  if (!watchlist.includes(v)) { watchlist.push(v); saveWatchlist(); }
+  /* 자동 수집 모드: 탭이 뒤에 있을 때도 알 수 있도록 브라우저 알림 권한 요청 */
+  if (AUTO.on && "Notification" in window && Notification.permission === "default") Notification.requestPermission().catch(() => {});
+  $("watchlist-input").value = ""; renderWatchlist();
+}
+function recMatchesKeyword(r, kw) { return searchText(r).includes(kw.toLowerCase()); }
+/* mode: "ingest"(새로 들어온 허가) / "manual"(저장된 전체 스캔) */
+function checkWatchlist(records, mode) {
+  if (!watchlist.length) { if (mode === "manual") showToast("등록된 관심 키워드가 없습니다."); return; }
+  const hits = records.filter((r) => watchlist.some((kw) => recMatchesKeyword(r, kw)));
+  if (!hits.length) { if (mode === "manual") showToast("관심지역에 해당하는 내역이 없습니다."); return; }
+  hits.sort((a, b) => b.date.localeCompare(a.date));
+  const ok = hits.filter(isApproved).length;
+  $("alert-popup-title").textContent = mode === "ingest" ? `관심지역 신규 허가 ${hits.length}건 발생` : `관심지역 해당 내역 ${hits.length}건 (허가 ${ok}건)`;
+  $("alert-popup-list").innerHTML = hits.slice(0, 50).map((r) => {
+    const unverified = r.apartmentName && !isConfirmedApt(r);
+    const apt = r.apartmentName ? ` · ${unverified ? '<span class="text-slate-500">(미검증)</span> ' : ""}${esc(r.apartmentName)}` : "";
+    const st = isApproved(r) ? "" : ` <span class="text-rose-600 font-bold">[${esc(r.status)}]</span>`;
+    return `<div class="flex justify-between gap-2"><span class="font-semibold text-slate-800">${esc(r.sigungu)} ${esc(r.dong)} ${esc(r.jibun)}${apt}${st}</span><span class="text-slate-500 shrink-0">${esc(r.date)}</span></div>`;
+  }).join("") + (hits.length > 50 ? `<div class="text-slate-500">외 ${hits.length - 50}건</div>` : "");
+  $("watchlist-alert-popup").classList.remove("hidden");
+}
+function checkWatchlistAgainstAllData() { checkWatchlist(realDataMap ? allRealRecords() : periodPermits, "manual"); }
+function closeWatchlistAlert() { $("watchlist-alert-popup").classList.add("hidden"); }
+
+/* ---------- 보고서 (자동 집계 · 가격 전망 아님) ---------- */
+function topGu(recs, n = 3) {
+  return Object.entries(countBy(recs.filter((r) => r.sigungu !== UNCLASSIFIED), (r) => r.sigungu)).sort((a, b) => b[1] - a[1]).slice(0, n);
+}
+function openReportModal() { generateReport(); openModal("report-modal"); }
+function renderPolicy(todayStr) {
+  $("rep-policy-asof").textContent = `(공식 발표 기준 · 작성일 ${POLICY.asOf})`;
+  const expired = todayStr > POLICY.validUntil;
+  $("rep-policy").innerHTML = `<ul class="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">${POLICY.items.map((it) =>
+    `<li><strong>${esc(it.title)}:</strong> ${it.html}${it.src.length ? ` <span class="text-slate-500">(출처: ${it.src.map(([t, u]) => `<a class="underline" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(", ")})</span>` : ""}</li>`).join("")}
+    <li class="${expired ? "text-rose-700" : "text-amber-700"} font-semibold">${expired
+      ? `⚠ 이 문구가 다루는 지정 기간(~${POLICY.validUntil})이 지났습니다. 국토교통부·서울시의 최신 공고를 확인하고, 앱의 POLICY 상수를 갱신하세요.`
+      : `위 내용은 작성일 시점의 공식 발표입니다. 현재 지정 기간은 ${POLICY.validUntil}까지이며, 이후 연장·변경은 국토교통부·서울시 공고를 확인하세요.`}</li></ul>`;
+}
+function generateReport() {
+  const sim = !realDataMap;
+  const end = getAnchorDate(), endS = formatDate(end);
+  const [s1w] = presetRange("1w", end), [s1m] = presetRange("1m", end), [s3m] = presetRange("3m", end);
+  const all3 = loadPeriodData(s3m, endS);
+  const ok3 = all3.filter(isApproved);
+  const since = (arr, s) => arr.filter((r) => r.date >= s);
+  const r1w = since(ok3, s1w), r1m = since(ok3, s1m);
+  const earliest = sim ? null : getEarliestRealDataDate();
+  const covered = (s) => (!sim && earliest > s) ? daysBetween(earliest, endS) + 1 : 0;
+
+  $("report-friday-date").textContent = `집계 기준일: ${endS}${sim ? " (최근 영업일)" : " (보유 데이터 최신일)"}`;
+  const srcEl = $("report-data-source-label");
+  srcEl.textContent = sim ? "⚠ 가상 데이터(시뮬레이션) — 실제 허가 통계가 아님" : `${AUTO.on ? `서울부동산정보광장 자동 수집(마지막 ${kstText(AUTO.meta.lastRunAt)})` : "사용자 입력 데이터"} ${totalRealCount().toLocaleString()}건 (${earliest} ~ ${getLatestRealDataDate()}) 자동 집계 · 처리구분 '허가'만 집계`;
+  srcEl.className = sim ? "font-bold text-rose-600" : "text-slate-600";
+  $("report-sim-banner").classList.toggle("hidden", !sim);
+  const cntHtml = (n, s) => `${n.toLocaleString()}건${covered(s) ? `<span class="block text-[10px] font-semibold text-amber-600">보유 ${covered(s)}일치</span>` : ""}`;
+  $("rep-1w-count").innerHTML = cntHtml(r1w.length, s1w);
+  $("rep-1m-count").innerHTML = cntHtml(r1m.length, s1m);
+  $("rep-3m-count").innerHTML = cntHtml(ok3.length, s3m);
+  const top1m = topGu(r1m, 3);
+  $("rep-top-gu").textContent = top1m.length ? top1m[0][0] : "-";
+
+  /* 증감: 최근 1주 vs '직전 기간(최근 1주 앞, 보유 범위 안)'의 주평균. 직전 자료가 14일 미만이면 계산하지 않음 */
+  let trend = `최근 1주 ${r1w.length.toLocaleString()}건, 1개월 ${r1m.length.toLocaleString()}건, 3개월 ${ok3.length.toLocaleString()}건입니다(허가 기준).`;
+  const priorStart = sim || earliest <= s3m ? s3m : earliest;
+  const priorEnd = formatDate(addDays(parseDate(s1w), -1));
+  const priorDays = priorEnd >= priorStart ? daysBetween(priorStart, priorEnd) + 1 : 0;
+  const weekFull = sim || earliest <= s1w;
+  if (weekFull && priorDays >= 14) {
+    const prior = ok3.filter((r) => r.date >= priorStart && r.date <= priorEnd).length;
+    const avg = prior / (priorDays / 7);
+    const d = pct(r1w.length, avg);
+    trend += d === null ? ` 직전 ${priorDays}일(${priorStart}~${priorEnd})에는 허가가 없어 증감률을 계산하지 않았습니다.`
+      : ` 최근 1주는 직전 ${priorDays}일(${priorStart}~${priorEnd})의 주평균 ${avg.toFixed(1)}건 대비 ${d >= 0 ? "+" : ""}${d}%로, ${Math.abs(d) < 15 ? "비슷한 수준" : d > 0 ? "많은 편" : "적은 편"}입니다.`;
+  } else trend += ` 최근 1주와 비교할 직전 자료가 2주 미만이라(보유 데이터 ${earliest}부터) 증감률은 계산하지 않았습니다.`;
+  if (!sim) {
+    const lastByGu = {};
+    allRealRecords().forEach((r) => { if (!lastByGu[r.sigungu] || r.date > lastByGu[r.sigungu]) lastByGu[r.sigungu] = r.date; });
+    const stale = SEOUL_GU_LIST.filter((g) => !lastByGu[g] || lastByGu[g] < s1w);
+    if (stale.length) trend += ` 단, 최근 1주(${s1w}~) 자료가 없는 구가 ${stale.length}곳(${stale.slice(0, 6).join(", ")}${stale.length > 6 ? " 등" : ""}) 있습니다. ${AUTO.on ? "자동 수집 중이므로 그 기간에 해당 구의 처리 건이 없었던 것으로 보입니다." : "그 구의 자료를 아직 붙여넣지 않았다면 건수가 실제보다 적습니다."}`;
+  } else trend += " (가상 데이터에 기반한 수치로 의미 있는 해석이 불가합니다.)";
+  if (AUTO.on && endS === formatDate(new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000))) trend += ` 기준일(${endS}) 자료는 하루 동안 계속 수집되므로 최근 1주 건수는 아직 늘어날 수 있습니다.`;
+  $("rep-trend-commentary").textContent = trend;
+
+  const all1m = since(all3, s1m);
+  const non1m = all1m.filter((r) => !isApproved(r));
+  const conf = r1m.filter(isConfirmedApt).length, cand = r1m.filter((r) => r.aptSource === "candidate").length, refN = r1m.filter(isBuiltinApt).length;
+  const unc = r1m.filter((r) => r.sigungu === UNCLASSIFIED).length, inf = r1m.filter((r) => r.guInferred).length;
+  const purp = Object.entries(countBy(r1m, (r) => r.purpose)).sort((a, b) => b[1] - a[1]);
+  let syn = `<p class="font-bold text-white mb-1">■ 데이터 기반 관찰 (최근 1개월, 허가 기준)</p><ul class="list-disc pl-4 space-y-1">`;
+  syn += top1m.length ? `<li>허가 건수 상위 자치구: ${top1m.map(([g, c]) => `${esc(g)} ${c.toLocaleString()}건`).join(", ")} (상위 1개 구 비중 ${Math.round((top1m[0][1] / r1m.length) * 100)}%).</li>` : "<li>집계할 허가 내역이 없습니다.</li>";
+  if (purp.length) syn += `<li>이용목적: ${purp.map(([p, c]) => `${esc(p)} ${c.toLocaleString()}건`).join(", ")}.</li>`;
+  if (non1m.length) syn += `<li>같은 기간 비승인 ${non1m.length.toLocaleString()}건(${Object.entries(countBy(non1m, (r) => r.status)).map(([s, c]) => `${esc(s)} ${c}`).join(", ")})은 허가 건수에서 뺐습니다.</li>`;
+  syn += `<li>단지명이 확정된 건 ${conf.toLocaleString()}건(${r1m.length ? Math.round((conf / r1m.length) * 100) : 0}%)${refN ? `, 내장DB 참고(미검증) ${refN}건` : ""}${cand ? `, 후보 ${cand}건` : ""} 별도. 확정은 원문 명시, 파일 제공 또는 사용자가 올린 기준DB와 법정동·지번이 정확히 일치한 경우에 한합니다.</li>`;
+  if (inf) syn += `<li>원문에 자치구가 없던 ${inf}건은 법정동 이름으로 자치구를 추정해 집계했습니다.</li>`;
+  if (unc) syn += `<li>자치구를 식별하지 못한 ${unc}건은 자치구별 집계에서 제외했습니다.</li>`;
+  syn += "</ul>";
+  $("rep-expert-synthesis").innerHTML = syn;
+  renderPolicy(formatDate(new Date()));
+
+  $("rep-price-forecast").innerHTML = `
+    <p class="font-bold text-slate-900">■ 해석 시 유의사항 (가격 전망이 아닙니다)</p>
+    <ul class="list-disc pl-4 space-y-1">
+      <li>토지거래허가 건수는 <strong>허가 신청·승인 단계의 행정 통계</strong>이며, 매매가격이나 실거래가의 선행지표로 검증된 지표가 아닙니다. 이 보고서는 가격 방향을 예측하지 않습니다.</li>
+      <li>허가 후 계약·실거래 신고까지는 시차가 있고 개인별로 다르므로, 허가 건수가 곧바로 거래량·가격으로 이어진다고 해석할 수 없습니다.</li>
+      <li>서울부동산정보광장은 접수번호별로 지번 1개만 보여주고 ${AUTO.on ? "자동 수집은 접수번호로 같은 건을 추적해 최근 2주(매일 새벽 60일) 안의 취소 등 처리구분 변경을 반영합니다." : "최대 62일치만 조회되며, 붙여넣은 자료에는 접수번호가 없어 나중에 취소된 건을 기존 허가와 연결하지 못합니다."} 건수 증감은 신청 시기 쏠림, 처리 일정, 공휴일, 수집 누락의 영향도 받습니다.</li>
+      <li>가격·거래 동향은 <strong>한국부동산원 주간 동향, 국토교통부 실거래가 공개시스템</strong> 등 공식 통계를 함께 확인하세요.</li>
+    </ul>
+    <p class="text-[11px] text-slate-500 border-t border-indigo-200 pt-2 mt-2">※ 본 자료는 사용자가 입력한 데이터를 자동 집계한 참고용 자료이며 투자 권유나 자문이 아닙니다. 투자 판단과 그 결과의 책임은 이용자에게 있습니다.</p>`;
+}
+/* 보고서만 인쇄 (body에 print-report 클래스를 잠깐 붙임) */
+function printReport() {
+  const done = () => { document.body.classList.remove("print-report"); window.removeEventListener("afterprint", done); };
+  document.body.classList.add("print-report");
+  window.addEventListener("afterprint", done);
+  window.print();
+}
+
+/* ---------- 이벤트 위임 / 초기화 ---------- */
+function initEvents() {
+  $("permits-table-body").addEventListener("click", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) openDetailModal(tr.dataset.id); });
+  const guPick = (e) => { const n = e.target.closest("[data-gu]"); if (n) selectGuFromMap(n.dataset.gu); };
+  $("seoul-gu-polygons").addEventListener("click", guPick);
+  $("seoul-gu-polygons").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); guPick(e); } });
+  $("map-ranking-list").addEventListener("click", guPick);
+  $("watchlist-items-container").addEventListener("click", (e) => {
+    const b = e.target.closest(".wl-del"); if (!b) return;
+    watchlist.splice(Number(b.dataset.i), 1); saveWatchlist(); renderWatchlist();
+  });
+  MODAL_IDS.forEach((id) => { const m = $(id); m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); });
+}
+function initFilters() {
+  $("sigungu-filter").innerHTML = '<option value="ALL">서울특별시 전체 (25개 자치구)</option>' + SEOUL_GU_LIST.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join("") + `<option value="${UNCLASSIFIED}">${UNCLASSIFIED} (자치구 식별 불가)</option>`;
+  refreshPurposeOptions();
+}
+/* 이용목적 목록 = 기본 분류 + 실제 데이터에 있는 값 (선택값 유지) */
+function refreshPurposeOptions() {
+  const sel = $("purpose-filter"), cur = sel.value || "ALL";
+  const present = new Set(allRealRecords().map((r) => r.purpose));
+  const list = PURPOSES.concat([...present].filter((p) => !PURPOSES.includes(p) && p !== UNCLASSIFIED).sort(), present.has(UNCLASSIFIED) ? [UNCLASSIFIED] : []);
+  sel.innerHTML = '<option value="ALL">전체 이용목적</option>' + list.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+  sel.value = list.includes(cur) ? cur : "ALL";
+}
+window.addEventListener("DOMContentLoaded", async () => {
+  initFilters(); initEvents(); loadWatchlist(); renderWatchlist(); icons();
+  /* 기준DB를 먼저 불러와야 실데이터 복원 시 단지명 매칭·자치구 추정에 반영됨 */
+  await restoreRefDB();
+  AUTO.on = /^https?:$/.test(location.protocol) && await loadAutoData(true);
+  if (AUTO.on) applyAutoModeUI(); else await restoreRealDataFromStorage();
+  updateLiveBadge(); refreshPurposeOptions();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  $("ref-status").textContent = refDB.length ? `현재 기준DB ${refDB.length.toLocaleString()}건 적용 중` : "업로드한 기준DB 없음 — 내장 참고DB(미검증)만 사용 중";
+  setRangePreset("today");
+  if (migratedCount) showToast(`이전 버전 데이터 ${migratedCount.toLocaleString()}건을 옮겼습니다. 같은 기간 표를 다시 붙여넣으면 이용목적·처리구분이 정확한 자료로 자동 교체됩니다.`);
+  const bad = allRealRecords().filter((r) => !hasAddress(r)).length;
+  if (bad) showToast(`주소가 없는 저장 레코드 ${bad.toLocaleString()}건이 있습니다. [데이터 업데이트] 창 아래 '수집 현황'에서 정리할 수 있습니다.`);
+});
+
+    </script>
+</body>
+</html>
