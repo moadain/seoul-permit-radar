@@ -2188,14 +2188,25 @@ function topGu(recs, n = 3) {
   return Object.entries(countBy(recs.filter((r) => r.sigungu !== UNCLASSIFIED), (r) => r.sigungu)).sort((a, b) => b[1] - a[1]).slice(0, n);
 }
 function openReportModal() { generateReport(); openModal("report-modal"); }
+/* 정책 '공식 발표' 문구: 매주 갱신되는 analysis.json 의 policy 가 있으면 그것을, 없으면 앱에 내장된 POLICY 를 씀 */
+function currentPolicy() {
+  const p = REPORT.analysis && REPORT.analysis.policy;
+  if (p && Array.isArray(p.items) && p.items.length && p.asOf) {
+    return { auto: true, asOf: String(p.asOf), validUntil: String(p.validUntil || ""), items: p.items.map((it) => ({
+      title: String(it.title || ""), html: mdLite(it.text || ""),
+      src: (Array.isArray(it.src) ? it.src : []).filter((x) => x && x.url && /^https?:\/\//.test(x.url)).map((x) => [String(x.title || x.url), String(x.url)]) })) };
+  }
+  return { auto: false, ...POLICY };
+}
 function renderPolicy(todayStr) {
-  $("rep-policy-asof").textContent = `(공식 발표 기준 · 작성일 ${POLICY.asOf})`;
-  const expired = todayStr > POLICY.validUntil;
-  $("rep-policy").innerHTML = `<ul class="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">${POLICY.items.map((it) =>
+  const P = currentPolicy();
+  $("rep-policy-asof").textContent = `(공식 발표 기준 · ${P.auto ? "매주 자동 갱신 · " : ""}작성일 ${P.asOf})`;
+  const expired = P.validUntil && todayStr > P.validUntil;
+  $("rep-policy").innerHTML = `<ul class="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">${P.items.map((it) =>
     `<li><strong>${esc(it.title)}:</strong> ${it.html}${it.src.length ? ` <span class="text-slate-500">(출처: ${it.src.map(([t, u]) => `<a class="underline" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(", ")})</span>` : ""}</li>`).join("")}
-    <li class="${expired ? "text-rose-700" : "text-amber-700"} font-semibold">${expired
-      ? `⚠ 이 문구가 다루는 지정 기간(~${POLICY.validUntil})이 지났습니다. 국토교통부·서울시의 최신 공고를 확인하고, 앱의 POLICY 상수를 갱신하세요.`
-      : `위 내용은 작성일 시점의 공식 발표입니다. 현재 지정 기간은 ${POLICY.validUntil}까지이며, 이후 연장·변경은 국토교통부·서울시 공고를 확인하세요.`}</li></ul>`;
+    ${P.validUntil ? `<li class="${expired ? "text-rose-700" : "text-amber-700"} font-semibold">${expired
+      ? `⚠ 이 문구가 다루는 지정 기간(~${P.validUntil})이 지났습니다. ${P.auto ? "다음 주간 갱신 때 최신 공고로 바뀝니다. 그 전에는" : ""} 국토교통부·서울시의 최신 공고를 확인하세요.`
+      : `위 내용은 작성일 시점의 공식 발표입니다. 현재 지정 기간은 ${P.validUntil}까지이며, ${P.auto ? "연장·변경되면 주간 갱신 때 반영됩니다." : "이후 연장·변경은 국토교통부·서울시 공고를 확인하세요."}`}</li>` : ""}</ul>`;
 }
 function generateReport() {
   const sim = !realDataMap;
@@ -2256,7 +2267,7 @@ function generateReport() {
   if (unc) syn += `<li>자치구를 식별하지 못한 ${unc}건은 자치구별 집계에서 제외했습니다.</li>`;
   syn += "</ul>";
   $("rep-expert-synthesis").innerHTML = syn;
-  renderPolicy(formatDate(new Date()));
+  renderPolicy(formatDate(todayKST()));
 
   $("rep-price-forecast").innerHTML = `
     <p class="font-bold text-slate-900">■ 자료의 한계</p>
@@ -2563,7 +2574,7 @@ function renderTrack() {
 async function renderReportExtras(endS) {
   renderPermitFlow(endS);
   renderListings();
-  const paint = () => { renderMarketSection(); renderAnalysis(); renderStatSection(); renderTrack(); };
+  const paint = () => { renderPolicy(formatDate(todayKST())); renderMarketSection(); renderAnalysis(); renderStatSection(); renderTrack(); };
   paint();
   if (AUTO.on) { await loadReportData(false); paint(); }
 }

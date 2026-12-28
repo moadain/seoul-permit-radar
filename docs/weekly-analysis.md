@@ -13,12 +13,14 @@
    - 실거래: `data/market.json` areas["11000"].stats (now, baseRate, forecast, events), 참고지수(index) 최근 값과 고점
    - 구별: 강남3구·마용성·노원 등 stats.now
 4. 뉴스 확인 (웹 검색): 한국부동산원 주간 동향, KB 주간 시계열, 기준금리·주담대 금리, 대출 규제, 토지거래허가구역 연장/해제, 세제(종부세·양도세), 공급(입주·착공), 주요 기관 전망
-5. `data/analysis.json` 다시 쓰기 (구조는 아래). **history 배열은 지우지 말고** 이번 주 전망 2건(h=6, h=12)을 맨 뒤에 추가합니다. index/indexMonth는 market.json 서울 참고지수의 '마지막 완결 월'(months 끝에서 두 번째) 값.
-6. JSON 검사: `python3 -c "import json;json.load(open('data/analysis.json'))"`
-7. 커밋·푸시: `git add data/analysis.json data/market.json && git commit -m "주간 전망 갱신 YYYY-MM-DD" && git push` (거절되면 `git pull --rebase` 후 다시)
+5. 정책 문구(policy) 확인: 토지거래허가구역 연장·해제·범위 변경, 대출 규제, 기준금리, 세법 통과 여부를 검색해 policy를 최신 사실로 맞춥니다.
+6. `data/analysis.json` 다시 쓰기 (구조는 아래). **history 배열은 지우지 말고** 이번 주 전망 2건(h=6, h=12)을 맨 뒤에 추가합니다. index/indexMonth는 market.json 서울 참고지수의 '마지막 완결 월'(months 끝에서 두 번째) 값.
+7. JSON 검사: `python3 -c "import json;json.load(open('data/analysis.json'))"`
+8. 커밋·푸시: `git add data/analysis.json data/market.json && git commit -m "주간 전망 갱신 YYYY-MM-DD" && git push` (거절되면 `git pull --rebase` 후 다시)
 
 ## analysis.json 구조
 - asOf, nextUpdate, author, dataThrough{permits, market, index, indexMonth}
+- policy{asOf, validUntil, items:[{title, text, src:[{title, url}]}]}: 보고서 4장 상단 '공식 발표' 문구. **확정·시행된 사실만** 씁니다(토허제 지정 범위·기간, 허가 대상·의무, 대출 규제, 기준금리, 시행된 세제). 바뀐 것이 없으면 asOf만 이번 주 날짜로 바꾸고, 바뀌었으면 해당 항목을 고치고 공식 발표·기사 출처를 답니다. validUntil은 현재 토허제 지정 만료일. 전망·해석은 여기 말고 policyView에.
 - headline: 한 문장 결론
 - summary: 3~5개 핵심 문장 (숫자 포함)
 - signals: [{name, dir: up|flat|down, label, text}] 4개 (허가 흐름, 실거래량, 가격, 정책·금리)
