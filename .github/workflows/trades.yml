@@ -17,42 +17,52 @@ on:
 permissions:
   contents: write
 
+# 매시간 허가 수집(collect)과 따로 돌아감. 새 파일의 sha 는 다음 허가 수집 때 index.json 에 반영됨
 concurrency:
-  group: collect
+  group: trades
   cancel-in-progress: false
 
 jobs:
   trades:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
       - name: 국토부 실거래 (아파트·연립다세대)
+        timeout-minutes: 45
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           DATA_GO_KR_RH_KEY: ${{ secrets.DATA_GO_KR_RH_KEY }}
           FULL: ${{ inputs.full && '--full' || '' }}
         run: python3 collector/build_trades.py $FULL
 
+      - name: 실거래 저장(커밋)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trades
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -q -m "실거래 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          exit 1
+
       - name: 건축물대장으로 허가 필지 이름 보강
         if: always()
+        timeout-minutes: 50
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           BLD_BUDGET: ${{ inputs.budget || '4000' }}
+          BLD_MINUTES: "40"
         run: python3 collector/build_bld.py
 
-      - name: 허가 자료 수집(새 파일 정보를 index 에 반영)
-        if: always()
-        run: python3 collector/collect.py
-
-      - name: 바뀐 자료 저장(커밋)
+      - name: 건축물대장 저장(커밋)
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add data/bld.json
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
-          git commit -q -m "실거래·건축물대장 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          git commit -q -m "건축물대장 이름 보강 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
           exit 1
