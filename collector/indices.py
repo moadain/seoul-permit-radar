@@ -93,10 +93,27 @@ def rone_rows(path, params):
         p += 1
 
 
+def rone_latest(stat_id, cyc):
+    """표의 가장 최근 시점 (자료는 시점 오름차순이므로 마지막 쪽을 받음)"""
+    d = get_json(RONE + "SttsApiTblData.do?" + urllib.parse.urlencode({"KEY": KEY, "Type": "json", "pIndex": 1, "pSize": 1, "STATBL_ID": stat_id, "DTACYCLE_CD": cyc}))
+    blk = d.get("SttsApiTblData") or []
+    head = next((b["head"] for b in blk if "head" in b), None)
+    if head is None:
+        raise RuntimeError(hide(json.dumps(d, ensure_ascii=False)[:200]))
+    total = next((h["list_total_count"] for h in head if "list_total_count" in h), 0)
+    d = get_json(RONE + "SttsApiTblData.do?" + urllib.parse.urlencode({"KEY": KEY, "Type": "json", "pIndex": max(1, -(-total // 1000)), "pSize": 1000, "STATBL_ID": stat_id, "DTACYCLE_CD": cyc}))
+    rows = next((b["row"] for b in d.get("SttsApiTblData", []) if "row" in b), [])
+    return max(str(r["WRTTIME_IDTFR_ID"]) for r in rows)
+
+
 def rone_series(stat_id, cyc, latest_param, weekly=False):
     """서울·자치구 분류(CLS_ID)를 최신 시점 자료에서 찾고, 분류별 전체 기간을 받음"""
     snap = rone_rows("SttsApiTblData.do", {"STATBL_ID": stat_id, "DTACYCLE_CD": cyc, **latest_param})
     cls = {}
+    itms = {r.get("ITM_ID") for r in snap}
+    if len(itms) > 1:   # 항목이 여럿이면 '지수' 항목만
+        snap = [r for r in snap if "지수" in str(r.get("ITM_NM"))] or snap
+    itm = snap[0].get("ITM_ID") if snap else None
     for r in snap:
         full = str(r.get("CLS_FULLNM") or "")
         if full == "서울":
@@ -108,6 +125,7 @@ def rone_series(stat_id, cyc, latest_param, weekly=False):
     series, alld = {}, set()
     for cd, cid in cls.items():
         rows = rone_rows("SttsApiTblData.do", {"STATBL_ID": stat_id, "DTACYCLE_CD": cyc, "CLS_ID": cid})
+        rows = [r for r in rows if itm is None or r.get("ITM_ID") == itm]
         s = {str(r["WRTTIME_IDTFR_ID"]): rnd(r.get("DTA_VAL")) for r in rows if r.get("WRTTIME_IDTFR_ID")}
         series[cd] = s
         alld |= set(s)
@@ -129,6 +147,8 @@ def rone_find_tables():
             monthly = (r["STATBL_ID"], nm)
         if "WK" in cyc.split(",") and not weekly:
             weekly = (r["STATBL_ID"], nm)
+    # 부동산원 주간 조사는 아파트만 대상이라 표 이름에 '아파트'가 없음: "(주) 매매가격지수"
+    weekly = weekly or next(((r["STATBL_ID"], r["STATBL_NM"]) for r in rows if "WK" in str(r.get("DTACYCLE_CD")) and str(r.get("STATBL_NM")).strip() == "(주) 매매가격지수"), None)
     wk_names = [(r["STATBL_ID"], r["STATBL_NM"]) for r in rows if "WK" in str(r.get("DTACYCLE_CD")) and "매매" in str(r.get("STATBL_NM"))]
     print(f"  R-ONE 표: 월간 {monthly} · 주간 {weekly} · 주간 매매 관련 {wk_names[:8]}", flush=True)
     return monthly, weekly
@@ -153,27 +173,18 @@ def main():
     if KEY:
         try:
             monthly, weekly = rone_find_tables()
-            if monthly:
-                last = (now.replace(day=1) - timedelta(days=1)).strftime("%Y%m")
-                s = None
-                for ym in (now.strftime("%Y%m"), last, (now.replace(day=1) - timedelta(days=40)).strftime("%Y%m")):
-                    try:
-                        s = rone_series(monthly[0], "MM", {"WRTTIME_IDTFR_ID": ym}); break
-                    except RuntimeError as e:
-                        if "부족" not in str(e):
-                            raise
-                if s:
-                    s["table"] = monthly[1]
-                    res["reb"]["saleMonthly"] = s
-                    print(f"  부동산원 월간: {s['dates'][0]}~{s['dates'][-1]} ({len(s['dates'])}) · 지역 {len(s['areas'])} · 서울 최근 {s['areas']['11000'][-3:]}", flush=True)
-            if weekly:
-                cand = rone_rows("SttsApiTblData.do", {"STATBL_ID": weekly[0], "DTACYCLE_CD": "WK", "CLS_ID": 500001})   # 전국 → 최신 주 찾기
-                lastw = max((str(r["WRTTIME_IDTFR_ID"]) for r in cand), default="")
-                if lastw:
-                    s = rone_series(weekly[0], "WK", {"WRTTIME_IDTFR_ID": lastw}, weekly=True)
-                    s["table"] = weekly[1]
-                    res["reb"]["saleWeekly"] = s
-                    print(f"  부동산원 주간: {s['dates'][0]}~{s['dates'][-1]} ({len(s['dates'])}) · 서울 최근 {s['areas']['11000'][-3:]}", flush=True)
+            for key, tb, cyc, wk in (("saleMonthly", monthly, "MM", False), ("saleWeekly", weekly, "WK", True)):
+                if not tb:
+                    continue
+                try:
+                    last = rone_latest(tb[0], cyc)
+                    s = rone_series(tb[0], cyc, {"WRTTIME_IDTFR_ID": last}, weekly=wk)
+                    s["table"] = tb[1]
+                    res["reb"][key] = s
+                    print(f"  부동산원 {key}: {s['dates'][0]}~{s['dates'][-1]} ({len(s['dates'])}) · 지역 {len(s['areas'])} · 서울 최근 {s['areas']['11000'][-3:]}", flush=True)
+                except Exception as e:
+                    res["errors"].append(f"부동산원 {key}: {hide(str(e))}")
+                    print(f"  ! 부동산원 {key}: {hide(str(e))}", flush=True)
         except Exception as e:
             res["errors"].append(f"부동산원: {hide(str(e))}")
             print(f"  ! 부동산원: {hide(str(e))}", flush=True)
