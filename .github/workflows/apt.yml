@@ -9,6 +9,10 @@ on:
         description: "2016년부터 전부 다시 조회 (1시간 이상 걸림)"
         type: boolean
         default: false
+      range:
+        description: "이 기간만 더 조회해 합치기 (예: 2006 2015). 비우면 평소대로"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -25,7 +29,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: 아파트 실거래가에서 단지명 DB 만들기
-        run: python3 collector/build_apt.py ${{ inputs.full && '--full' || '' }}
+        env:
+          FULL: ${{ inputs.full && '--full' || '' }}
+          RANGE: ${{ inputs.range }}
+        run: |
+          if [ -n "$RANGE" ]; then python3 collector/build_apt.py --range $RANGE; else python3 collector/build_apt.py $FULL; fi
 
       - name: 허가 자료 수집(단지DB 정보 반영)
         run: python3 collector/collect.py

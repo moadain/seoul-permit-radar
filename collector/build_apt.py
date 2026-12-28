@@ -51,7 +51,7 @@ def dong_names(sgg):
 
 
 def trades(sgg, y0, today):
-    """y0년 1월 1일부터 오늘까지 한 번에 조회 (연도별로 나누면 서버 응답이 훨씬 느림)"""
+    """y0년 1월 1일부터 today(마지막 날)까지 한 번에 조회 (연도별로 나누면 서버 응답이 훨씬 느림)"""
     res = post("/rtms/getRtmsPriceList.do", {
         "sggCd": sgg, "rightGbnGrp": "RTMS", "bjdong10Cd": "", "selectGubun": "1", "rnCd": "",
         "startDate": f"{y0}0101", "endDate": today.strftime("%Y%m%d"), "bldgNm": "", "bldgGbn": "AP"}, timeout=600)
@@ -64,6 +64,16 @@ def trades(sgg, y0, today):
     return out
 
 
+def pick_name(cands):
+    """한 필지에 이름이 여럿이면: 재건축 전 옛 단지명(준공이 10년 이상 앞선 것)은 빼고, '(임대)' 등 변형은 본 이름이 있으면 뺌"""
+    years = [b for b in cands.values() if b]
+    latest = max(years) if years else ""
+    # 같은 필지를 나눠 쓰는 단지(준공 몇 년 차)는 모두 두고, 10년 이상 앞선 이름(재건축 전 단지)만 뺌
+    keep = sorted(n for n, b in cands.items() if not latest or not b or int(b) >= int(latest) - 9)
+    base = [n for n in keep if not re.search(r"\((임대|임대아파트|공공임대|국민임대)\)$", n)]
+    return " / ".join(base or keep)
+
+
 def jibun_of(pnu):
     bon, bu = int(pnu[11:15]), int(pnu[15:19])
     return ("산" if pnu[10] == "2" else "") + (f"{bon}-{bu}" if bu else f"{bon}")
@@ -74,11 +84,17 @@ def main():
     today = now.date()
     full = "--full" in sys.argv or not os.path.exists(OUT)
     y0 = FROM_YEAR if full else today.year - 1
-    print(f"[단지DB] {now:%Y-%m-%d %H:%M} KST · {y0}년~오늘 실거래 조회 · {'전체' if full else '갱신'}", flush=True)
+    end = today
+    if "--range" in sys.argv:       # 예: --range 2006 2015 → 그 기간만 더 조회해 기존 표에 합침
+        i = sys.argv.index("--range"); y0, y1 = int(sys.argv[i + 1]), int(sys.argv[i + 2])
+        end = min(today, today.replace(year=y1, month=12, day=31)); full = False
+    print(f"[단지DB] {now:%Y-%m-%d %H:%M} KST · {y0}-01-01~{end} 실거래 조회 · {'전체' if full else '기존 표에 추가'}", flush=True)
 
     names = {}   # pnu -> {name: built}
+    old_years = []
     if not full:
         old = json.load(open(OUT, encoding="utf-8"))
+        old_years = old.get("years") or []
         for pnu, name, built in old.get("raw", []):
             names.setdefault(pnu, {})[name] = built
     dongs, errors = {}, []
@@ -90,7 +106,7 @@ def main():
     def run(sgg):
         try:
             t0 = time.time()
-            r = trades(sgg, y0, today)
+            r = trades(sgg, y0, end)
             print(f"  {GU[sgg]}: 단지 {len({p for p, _, _ in r})}곳 ({time.time() - t0:.0f}초)", flush=True)
             return r
         except Exception as e:
@@ -112,12 +128,13 @@ def main():
         if not gu or not dong:
             unknown += 1
             continue
-        nm = " / ".join(sorted(names[pnu]))
+        nm = pick_name(names[pnu])
         rows.append([gu, dong, jibun_of(pnu), nm])
         for n, b in sorted(names[pnu].items()):
             raw.append([pnu, n, b])
+    first = y0 if full else min(y0, (old_years[0] if old_years else y0))
     data = {"v": 1, "source": "서울부동산정보광장 아파트 실거래가 (land.seoul.go.kr)", "updatedAt": now.isoformat(timespec="minutes"),
-            "years": [FROM_YEAR if full else y0, today.year], "count": len(rows), "rows": rows, "raw": raw}
+            "years": [first, today.year], "count": len(rows), "rows": rows, "raw": raw}
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write('{"v":1,"source":' + json.dumps(data["source"], ensure_ascii=False) + ',"updatedAt":"' + data["updatedAt"] + '","years":' + json.dumps(data["years"]) +

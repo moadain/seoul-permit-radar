@@ -10,7 +10,7 @@ data/ 폴더에 월별 JSON으로 쌓습니다. 표준 라이브러리만 사용
 같은 허가는 '자치구코드-접수연도-접수번호-대상순번'으로 식별합니다.
 처리구분(허가→취소 등)이 바뀌면 덮어쓰고, 사이트에서 사라진 건도 지우지 않습니다.
 """
-import hashlib, json, os, sys, time, urllib.parse, urllib.request
+import hashlib, json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 URL = "https://land.seoul.go.kr/land/wsklis/getContractList.do"
@@ -163,6 +163,21 @@ def main():
         raw = open(apt_path, "rb").read()
         head = json.loads(raw.decode("utf-8"))
         apt = {"updatedAt": head.get("updatedAt", ""), "count": head.get("count", 0), "sha": hashlib.sha1(raw).hexdigest()[:12]}
+    bld = None   # 건축물대장 이름 보강(build_bld.py → data/bld.json)
+    bld_path = os.path.join(ROOT, "bld.json")
+    if os.path.exists(bld_path):
+        raw = open(bld_path, "rb").read()
+        head = json.loads(raw.decode("utf-8"))
+        bld = {"updatedAt": head.get("updatedAt", ""), "count": head.get("count", 0), "sha": hashlib.sha1(raw).hexdigest()[:12]}
+    trades = None   # 국토부 실거래(build_trades.py → data/trades/{시군구}.json) — 구별 sha
+    tdir = os.path.join(ROOT, "trades")
+    if os.path.isdir(tdir):
+        files = {n[:5]: hashlib.sha1(open(os.path.join(tdir, n), "rb").read()).hexdigest()[:12] for n in sorted(os.listdir(tdir)) if re.fullmatch(r"\d{5}\.json", n)}
+        try:
+            tm = json.load(open(os.path.join(tdir, "meta.json"), encoding="utf-8"))
+        except Exception:
+            tm = {}
+        trades = {"updatedAt": tm.get("updatedAt", ""), "from": tm.get("from", ""), "to": tm.get("to", ""), "kinds": tm.get("kinds", {}), "files": files} if files else None
 
     index = {
         "v": 1,
@@ -176,6 +191,8 @@ def main():
         "months": months,
         "gu": gu_state,
         "apt": apt,
+        "bld": bld,
+        "trades": trades,
     }
     with open(idx_path, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
