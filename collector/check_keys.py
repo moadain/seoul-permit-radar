@@ -83,6 +83,34 @@ def kb():
     return ok
 
 
+def bld(key):
+    """건축물대장(건축HUB): 허가 필지가 어느 단지 소속인지 확인용"""
+    ok = False
+    tests = [("getBrTitleInfo", "11350", "10500", "0692", "0000", "상계동 692 표제부"),
+             ("getBrTitleInfo", "11380", "10600", "0088", "0000", "대조동 88 표제부"),
+             ("getBrAtchJibunInfo", "11350", "10500", "0691", "0000", "상계동 691(상계주공7) 부속지번"),
+             ("getBrAtchJibunInfo", "11650", "10700", "0001", "0001", "반포동 1-1(래미안원베일리) 부속지번"),
+             ("getBrRecapTitleInfo", "11350", "10500", "0692", "0000", "상계동 692 총괄표제부")]
+    for op, sg, bj, bun, ji, nm in tests:
+        url = (f"https://apis.data.go.kr/1613000/BldRgstHubService/{op}?serviceKey={urllib.parse.quote(key, safe='')}"
+               f"&sigunguCd={sg}&bjdongCd={bj}&platGbCd=0&bun={bun}&ji={ji}&numOfRows=100&pageNo=1&_type=json")
+        try:
+            st, body = get(url)
+            d = json.loads(body)
+            hdr = d.get("response", {}).get("header", {})
+            bd = d.get("response", {}).get("body", {})
+            items = (bd.get("items") or {}).get("item") or []
+            if isinstance(items, dict):
+                items = [items]
+            print(f"[건축물대장 {nm}] HTTP {st} · {hdr.get('resultCode')} {hdr.get('resultMsg')} · {bd.get('totalCount')}건")
+            for it in items[:12]:
+                print("   ", {k: it.get(k) for k in ("platPlc", "bldNm", "dongNm", "mainPurpsCdNm", "hhldCnt", "atchBun", "atchJi", "atchPlatGbCd", "regstrKindCdNm", "useAprDay") if it.get(k) not in (None, "", " ")})
+            ok = ok or hdr.get("resultCode") == "00"
+        except Exception as e:
+            print(f"[건축물대장 {nm}] 실패: {hide(str(e))[:200]}")
+    return ok
+
+
 res = {}
 dk = os.environ.get("DATA_GO_KR_KEY", "").strip()
 rk = os.environ.get("DATA_GO_KR_RH_KEY", "").strip() or dk
@@ -90,6 +118,7 @@ print("== 공공데이터포털 ==" if dk else "== 공공데이터포털: DATA_G
 if dk:
     res["아파트 매매 실거래 상세"] = molit("아파트 매매 실거래 상세", "RTMSDataSvcAptTradeDev", dk)
     res["연립다세대 매매 실거래"] = molit("연립다세대 매매 실거래", "RTMSDataSvcRHTrade", rk)
+    res["건축물대장"] = bld(dk)
 k = os.environ.get("REB_API_KEY", "").strip()
 print("== 한국부동산원 R-ONE ==" if k else "== R-ONE: REB_API_KEY 비어 있음 ==")
 if k:
