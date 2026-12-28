@@ -29,6 +29,7 @@ BUDGET = int(os.environ.get("BLD_BUDGET", "4000"))
 MINUTES = float(os.environ.get("BLD_MINUTES", "40"))     # 이 시간이 지나면 저장하고 멈춤 (남은 필지는 다음 실행)
 WORKERS = 4
 T0 = time.time()
+PHASE_END = [MINUTES * 0.8]   # 필지 조회는 80% 시점까지, 남은 시간은 부속지번 확인에
 LOCK = threading.Lock()
 RECHECK_DAYS = 30          # 이름을 못 찾은 필지는 30일 뒤 다시 조회 (신축 사용승인 등)
 NAME2SGG = {v: k for k, v in B.GU.items()}
@@ -42,7 +43,7 @@ class Budget(Exception):
 
 def api(op, sg, bj, gb, bun, ji):
     global calls
-    if calls >= BUDGET or time.time() - T0 > MINUTES * 60:
+    if calls >= BUDGET or time.time() - T0 > PHASE_END[0] * 60:
         raise Budget()
     key = os.environ["DATA_GO_KR_KEY"].strip()
     url = (f"{API}{op}?serviceKey={urllib.parse.quote(key, safe='')}&sigunguCd={sg}&bjdongCd={bj}&platGbCd={gb}"
@@ -200,8 +201,9 @@ def main():
                 if done % 500 == 0:
                     save(old, miss, now)
                     print(f"  … {done:,}/{len(todo):,} · 찾음 {found:,} · 호출 {calls:,} · {(time.time() - T0) / 60:.0f}분", flush=True)
+        PHASE_END[0] = MINUTES
         if stop.is_set():
-            raise Budget()
+            print(f"  (필지 조회 시간 끝: {done:,}곳 중 일부는 다음 실행 때)", flush=True)
         # 건물 없는 필지: 같은 동·같은 본번의 다른 필지(단지 대표필지 후보)의 부속지번 목록에 있는지 확인
         groups = defaultdict(list)
         for k in list(old) + list(apt):

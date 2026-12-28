@@ -49,11 +49,11 @@ jobs:
 
       - name: 건축물대장으로 허가 필지 이름 보강
         if: always()
-        timeout-minutes: 50
+        timeout-minutes: 75
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           BLD_BUDGET: ${{ inputs.budget || '4000' }}
-          BLD_MINUTES: "40"
+          BLD_MINUTES: "65"
         run: python3 collector/build_bld.py
 
       - name: 건축물대장 저장(커밋)
