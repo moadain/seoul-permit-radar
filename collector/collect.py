@@ -123,6 +123,14 @@ def collect_issues(now):
             out.append({"src": "실거래", "msg": f"시간 한도로 {len(tm['deferred'])}개 구는 다음 실행에", "at": tm.get("updatedAt", "")})
         if old(tm.get("updatedAt", ""), 50):
             out.append({"src": "실거래", "msg": "이틀 넘게 갱신 안 됨", "at": tm.get("updatedAt", "")})
+    rm = rd("rents", "meta.json")
+    if rm:
+        if rm.get("errors"):
+            out.append({"src": "전월세", "msg": f"일부 {len(rm['errors'])}건(구·월) 받지 못함 → 지난 값 유지, 다음 실행 때 다시 받음", "at": rm.get("updatedAt", "")})
+        if rm.get("deferred"):
+            out.append({"src": "전월세", "msg": f"시간 한도로 {len(rm['deferred'])}개 구는 다음 실행에", "at": rm.get("updatedAt", "")})
+        if old(rm.get("updatedAt", ""), 50):
+            out.append({"src": "전월세", "msg": "이틀 넘게 갱신 안 됨", "at": rm.get("updatedAt", "")})
     ix = rd("indices.json")
     if ix:
         for e in ix.get("errors", [])[:3]:
@@ -227,6 +235,18 @@ def main():
             tm = {}
         trades = {"updatedAt": tm.get("updatedAt", ""), "from": tm.get("from", ""), "to": tm.get("to", ""), "kinds": tm.get("kinds", {}), "files": files} if files else None
 
+    rents = None    # 국토부 전월세(build_rents.py → data/rents/{시군구}-{연도}.json, summary.json) — 파일별 sha
+    rdir = os.path.join(ROOT, "rents")
+    if os.path.isdir(rdir):
+        files = {n[:-5]: hashlib.sha1(open(os.path.join(rdir, n), "rb").read()).hexdigest()[:12] for n in sorted(os.listdir(rdir)) if re.fullmatch(r"\d{5}-\d{4}\.json", n)}
+        try:
+            rmeta = json.load(open(os.path.join(rdir, "meta.json"), encoding="utf-8"))
+        except Exception:
+            rmeta = {}
+        sp = os.path.join(rdir, "summary.json")
+        summ = hashlib.sha1(open(sp, "rb").read()).hexdigest()[:12] if os.path.exists(sp) else ""
+        rents = {"updatedAt": rmeta.get("updatedAt", ""), "from": rmeta.get("from", ""), "to": rmeta.get("to", ""), "kinds": rmeta.get("kinds", {}), "files": files, "summary": summ} if files else None
+
     index = {
         "v": 1,
         "source": "서울부동산정보광장 토지거래허가 내역 조회 (land.seoul.go.kr)",
@@ -241,6 +261,7 @@ def main():
         "apt": apt,
         "bld": bld,
         "trades": trades,
+        "rents": rents,
         "kinds": kinds,
         "issues": collect_issues(now),
     }
