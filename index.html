@@ -1799,7 +1799,7 @@ const autoStale = () => !!(AUTO.meta && Date.now() - Date.parse(AUTO.meta.lastRu
  * → 결과를 달 파일 sha + 앱 빌드 번호로 이름 붙여 브라우저에 보관하고 다음 방문 때 그대로 씀.
  * 단지명 찾기(단지DB·건축물대장·종류DB에 따라 달라짐)와 중복 정리는 매번 새로 함.
  * 앱이 새로 배포되면 빌드 번호가 바뀌어 예전 결과는 쓰지 않음. 개수가 안 맞거나 읽기 실패면 원본으로 다시 정리. */
-const APP_BUILD = "9fc1e939bd";
+const APP_BUILD = "5c010bb615";
 const normUrl = (m, sha) => `data/_norm/${m}.json?v=${sha}&b=${APP_BUILD}`;
 const builtAddress = (gu, dong, jibun) => `서울특별시 ${gu === UNCLASSIFIED ? "" : gu} ${dong} ${jibun}`.replace(/\s+/g, " ").trim();
 function setSeen(rec, s) {
@@ -3775,7 +3775,8 @@ function tradeChartHTML(rows, o) {
   }
   if (pms !== null) { const bx = X(pms), bw = Math.max(0, X(Math.min(wms, x1)) - bx);
   g += `<rect x="${f1(bx)}" y="${Tp}" width="${f1(bw)}" height="${H - Tp - B}" fill="#0f172a" opacity="0.05"/><line x1="${f1(bx)}" x2="${f1(bx)}" y1="${Tp - 4}" y2="${H - B}" stroke="#0f172a" stroke-dasharray="3 3"/>`
-    + `<text x="${f1(bx + 4)}" y="${Tp - 7}" font-size="10" font-weight="700" fill="#0f172a">허가 ${o.permit.slice(5)}</text>`; }
+    + (bx + 58 > W - R ? `<text x="${f1(bx - 4)}" y="${Tp - 7}" text-anchor="end" font-size="10" font-weight="700" fill="#0f172a">허가 ${o.permit.slice(5)}</text>`
+      : `<text x="${f1(bx + 4)}" y="${Tp - 7}" font-size="10" font-weight="700" fill="#0f172a">허가 ${o.permit.slice(5)}</text>`); }
   const order = rows.map((t, i) => i).sort((a, b) => (!!rows[b][7]) - (!!rows[a][7]));   // 해제 건을 아래에
   g += order.map((i) => { const t = rows[i], cx = f1(X(xs[i])), cy = f1(Y(amts[i]));
     return t[7] ? `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>` : `<circle cx="${cx}" cy="${cy}" r="4" fill="${o.color(t)}" stroke="#fff" stroke-width="1.5"${t[8] ? ' fill-opacity="0.35"' : ""}/>`; }).join("");
