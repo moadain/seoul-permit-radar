@@ -1,4 +1,4 @@
-{"v":1,"source":"국토교통부 건축HUB 건축물대장 (공공데이터포털)","updatedAt":"2026-12-29T13:54+09:00","fields":["gu", "dong", "jibun", "name", "kind", "households", "useYear", "via"],"count":1666,
+{"v":1,"source":"국토교통부 건축HUB 건축물대장 (공공데이터포털)","updatedAt":"2026-12-29T14:40+09:00","fields":["gu", "dong", "jibun", "name", "kind", "households", "useYear", "via"],"count":1666,
 "rows":[
 ["강남구", "개포동", "1281", "디에이치아너힐즈", "아파트", 1320, "2019", "title"],
 ["강남구", "개포동", "1284", "개포자이 프레지던스", "아파트", 3375, "2023", "title"],
