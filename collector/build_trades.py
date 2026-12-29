@@ -26,6 +26,8 @@ RECENT = 3
 FIELDS = ["ymd", "dong", "jibun", "name", "area", "floor", "amount", "cancel", "direct", "built", "kind", "bdong"]
 SVC = {"A": "RTMSDataSvcAptTradeDev", "R": "RTMSDataSvcRHTrade2"}   # 연립다세대는 포털 안내 주소(…RHTrade2)만 허용됨, 옛 주소는 403
 calls = 0
+fail_streak = 0      # 연속 실패 수: 8번 넘게 이어지면 서버 장애로 보고 이번 실행의 나머지 요청은 건너뜀(지난 값 유지)
+DOWN_AFTER = 8
 MINUTES = float(os.environ.get("TRADES_MINUTES", "36"))   # 이 시간이 지나면 새 구는 시작하지 않음 (단계 제한 45분)
 WORKERS = 4
 
@@ -42,7 +44,7 @@ def months_between(a, b):
 
 
 def fetch(kind, sgg, ym):
-    global calls
+    global calls, fail_streak
     key = os.environ["DATA_GO_KR_KEY"].strip()
     if kind == "R":
         key = os.environ.get("DATA_GO_KR_RH_KEY", "").strip() or key
@@ -51,10 +53,10 @@ def fetch(kind, sgg, ym):
         url = (f"https://apis.data.go.kr/1613000/{svc}/get{svc}?serviceKey={urllib.parse.quote(key, safe='')}"
                f"&LAWD_CD={sgg}&DEAL_YMD={ym}&pageNo={page}&numOfRows=1000")
         last = None
-        for i in range(5):
+        for i in range(4):
             calls += 1
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "seoul-permit-radar"}), timeout=90) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "seoul-permit-radar"}), timeout=45) as r:
                     root = ET.fromstring(r.read())
                 code = root.findtext(".//resultCode") or root.findtext(".//returnReasonCode")
                 if code not in ("00", "000"):
@@ -68,7 +70,9 @@ def fetch(kind, sgg, ym):
                 last = e
             time.sleep(2 * (i + 1))
         else:
+            fail_streak += 1
             raise RuntimeError(f"{svc} {sgg} {ym}: {last}")
+        fail_streak = 0
         items = root.findall(".//item")
         for it in items:
             g = lambda t: (it.findtext(t) or "").strip()  # noqa: E731
@@ -122,6 +126,13 @@ def main():
                 months[ym] = old["months"][ym]
                 rows += [r for r in old["rows"] if r[0][:6] == ym]
                 continue
+            # 시간 한도(+4분 여유)를 넘겼거나 서버가 계속 실패하면 이 달부터는 지난 값 유지 → 다음 실행에서 이어 받음
+            if time.time() - t0 > (MINUTES + 4) * 60 or fail_streak >= DOWN_AFTER:
+                if gu not in partial:
+                    partial.append(gu)
+                if ym in have:
+                    months[ym] = old["months"][ym]; rows += [r for r in old["rows"] if r[0][:6] == ym]
+                continue
             got = []
             for k in kinds:
                 if k in status and status[k] == "no-access":
@@ -149,11 +160,14 @@ def main():
         os.replace(path + ".tmp", path)
         print(f"  {gu}: {len(rows):,}건 (아파트 {sum(1 for r in rows if r[10] == 'A'):,} · 연립다세대 {sum(1 for r in rows if r[10] != 'A'):,})", flush=True)
 
-    skipped = []
+    skipped, partial = [], []
     with ThreadPoolExecutor(WORKERS) as ex:        # 구 4곳씩 동시에
         list(ex.map(lambda kv: do_gu(*kv), B.GU.items()))
     if skipped:
         print(f"  · 시간 한도({MINUTES}분)로 다음 실행에 넘긴 구: {', '.join(skipped)}", flush=True)
+    if partial:
+        print(f"  · 일부 달만 받고 다음 실행에 넘긴 구{' (서버 연속 실패)' if fail_streak >= DOWN_AFTER else ''}: {', '.join(partial)}", flush=True)
+    skipped = skipped + partial
     meta = {"v": 1, "updatedAt": now.isoformat(timespec="minutes"), "from": all_months[0], "to": all_months[-1],
             "kinds": {k: status.get(k, "skip") for k in kinds}, "calls": calls, "errors": errors[:20], "deferred": skipped}
     with open(os.path.join(DIR, "meta.json"), "w", encoding="utf-8") as f:
