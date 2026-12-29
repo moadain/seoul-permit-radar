@@ -3,7 +3,7 @@
 국토교통부 실거래 자료 → data/trades/{시군구코드}.json  (허가 → 실제 거래가격 연결용)
 
   - 아파트 매매 실거래가 상세 (RTMSDataSvcAptTradeDev)
-  - 연립다세대 매매 실거래가 (RTMSDataSvcRHTrade) — 활용신청이 승인돼 있으면 함께 받음
+  - 연립다세대 매매 실거래가 (RTMSDataSvcRHTrade2) — 활용신청이 승인돼 있으면 함께 받음
 
 허가 자료가 시작되는 달(2025-10)부터 이번 달까지 보관합니다. 매일 최근 3개월만 다시 받아
 새 신고·계약 해제를 반영하고, 그 이전 달은 지난 파일 값을 그대로 씁니다.
@@ -23,7 +23,7 @@ DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "tr
 START = (2025, 10)
 RECENT = 3
 FIELDS = ["ymd", "dong", "jibun", "name", "area", "floor", "amount", "cancel", "direct", "built", "kind", "bdong"]
-SVC = {"A": "RTMSDataSvcAptTradeDev", "R": "RTMSDataSvcRHTrade"}
+SVC = {"A": "RTMSDataSvcAptTradeDev", "R": "RTMSDataSvcRHTrade2"}   # 연립다세대는 포털 안내 주소(…RHTrade2)만 허용됨, 옛 주소는 403
 calls = 0
 
 

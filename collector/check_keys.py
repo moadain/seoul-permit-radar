@@ -117,9 +117,7 @@ rk = os.environ.get("DATA_GO_KR_RH_KEY", "").strip() or dk
 print("== 공공데이터포털 ==" if dk else "== 공공데이터포털: DATA_GO_KR_KEY 비어 있음 ==")
 if dk:
     res["아파트 매매 실거래 상세"] = molit("아파트 매매 실거래 상세", "RTMSDataSvcAptTradeDev", dk)
-    for svc, op in (("RTMSDataSvcRHTrade", None), ("RTMSDataSvcRHTrade2", "getRTMSDataSvcRHTrade2"), ("RTMSDataSvcRHTrade2", "getRTMSDataSvcRHTrade")):
-        r = molit(f"연립다세대 매매 실거래 {svc}/{op or 'get' + svc}", svc, rk, op)
-        res["연립다세대 매매 실거래"] = res.get("연립다세대 매매 실거래") or (r and f"{svc}/{op or 'get' + svc}")
+    res["연립다세대 매매 실거래"] = molit("연립다세대 매매 실거래", "RTMSDataSvcRHTrade2", rk)
     res["건축물대장"] = bld(dk)
 k = os.environ.get("REB_API_KEY", "").strip()
 print("== 한국부동산원 R-ONE ==" if k else "== R-ONE: REB_API_KEY 비어 있음 ==")
