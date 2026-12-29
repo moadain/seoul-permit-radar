@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 UA = {"User-Agent": "Mozilla/5.0 (seoul-permit-radar check)"}
 
 
-def get(url, timeout=60):
+def get(url, timeout=25):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.status, r.read().decode("utf-8", "replace")
@@ -113,6 +113,12 @@ def bld(key):
 
 res = {}
 dk = os.environ.get("DATA_GO_KR_KEY", "").strip()
+if "rent" in sys.argv:   # 전월세 주소만 빠르게 점검
+    for nm, svc, op in (("아파트 전월세", "RTMSDataSvcAptRent", None), ("아파트 전월세(2)", "RTMSDataSvcAptRent2", None),
+                        ("연립다세대 전월세", "RTMSDataSvcRHRent", None), ("연립다세대 전월세(2)", "RTMSDataSvcRHRent2", None),
+                        ("연립다세대 전월세(2·옛 이름)", "RTMSDataSvcRHRent2", "getRTMSDataSvcRHRent")):
+        molit(nm, svc, dk, op)
+    sys.exit(0)
 rk = os.environ.get("DATA_GO_KR_RH_KEY", "").strip() or dk
 print("== 공공데이터포털 ==" if dk else "== 공공데이터포털: DATA_GO_KR_KEY 비어 있음 ==")
 if dk:
