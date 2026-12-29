@@ -173,18 +173,27 @@ def main():
     if KEY:
         try:
             monthly, weekly = rone_find_tables()
-            for key, tb, cyc, wk in (("saleMonthly", monthly, "MM", False), ("saleWeekly", weekly, "WK", True)):
-                if not tb:
-                    continue
-                try:
-                    last = rone_latest(tb[0], cyc)
-                    s = rone_series(tb[0], cyc, {"WRTTIME_IDTFR_ID": last}, weekly=wk)
-                    s["table"] = tb[1]
-                    res["reb"][key] = s
-                    print(f"  부동산원 {key}: {s['dates'][0]}~{s['dates'][-1]} ({len(s['dates'])}) · 지역 {len(s['areas'])} · 서울 최근 {s['areas']['11000'][-3:]}", flush=True)
-                except Exception as e:
-                    res["errors"].append(f"부동산원 {key}: {hide(str(e))}")
-                    print(f"  ! 부동산원 {key}: {hide(str(e))}", flush=True)
+            todo = [(key, tb, cyc, wk) for key, tb, cyc, wk in (("saleMonthly", monthly, "MM", False), ("saleWeekly", weekly, "WK", True)) if tb]
+            for rnd_ in (1, 2):   # 부동산원 서버가 잠깐 연결을 끊는 일이 있어, 실패한 표는 1분 뒤 한 번 더
+                if rnd_ == 2:
+                    if not todo:
+                        break
+                    print(f"  … 부동산원 {[t[0] for t in todo]} 60초 뒤 다시 시도", flush=True)
+                    time.sleep(60)
+                failed = []
+                for key, tb, cyc, wk in todo:
+                    try:
+                        last = rone_latest(tb[0], cyc)
+                        s = rone_series(tb[0], cyc, {"WRTTIME_IDTFR_ID": last}, weekly=wk)
+                        s["table"] = tb[1]
+                        res["reb"][key] = s
+                        print(f"  부동산원 {key}: {s['dates'][0]}~{s['dates'][-1]} ({len(s['dates'])}) · 지역 {len(s['areas'])} · 서울 최근 {s['areas']['11000'][-3:]}", flush=True)
+                    except Exception as e:
+                        failed.append((key, tb, cyc, wk))
+                        print(f"  ! 부동산원 {key}: {hide(str(e))}", flush=True)
+                        if rnd_ == 2:
+                            res["errors"].append(f"부동산원 {key}: {hide(str(e))}")
+                todo = failed
         except Exception as e:
             res["errors"].append(f"부동산원: {hide(str(e))}")
             print(f"  ! 부동산원: {hide(str(e))}", flush=True)
