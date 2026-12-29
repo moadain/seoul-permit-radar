@@ -100,6 +100,44 @@ def write_month(month, rows):
     return hashlib.sha1(text.encode()).hexdigest()[:12], len(rows), old != text
 
 
+def collect_issues(now):
+    """다른 수집 작업(실거래·건축물대장·지수·시장 지표)의 마지막 실행에서 실패한 것 → 앱 상단에 '일부 자료 갱신 지연'으로 표시"""
+    out = []
+
+    def rd(*p):
+        try:
+            return json.load(open(os.path.join(ROOT, *p), encoding="utf-8"))
+        except Exception:
+            return None
+
+    def old(iso, hours):
+        try:
+            return (now - datetime.fromisoformat(iso)).total_seconds() > hours * 3600
+        except Exception:
+            return False
+    tm = rd("trades", "meta.json")
+    if tm:
+        if tm.get("errors"):
+            out.append({"src": "실거래", "msg": f"일부 {len(tm['errors'])}건(구·월) 받지 못함 → 지난 값 유지, 다음 실행 때 다시 받음", "at": tm.get("updatedAt", "")})
+        if tm.get("deferred"):
+            out.append({"src": "실거래", "msg": f"시간 한도로 {len(tm['deferred'])}개 구는 다음 실행에", "at": tm.get("updatedAt", "")})
+        if old(tm.get("updatedAt", ""), 50):
+            out.append({"src": "실거래", "msg": "이틀 넘게 갱신 안 됨", "at": tm.get("updatedAt", "")})
+    ix = rd("indices.json")
+    if ix:
+        for e in ix.get("errors", [])[:3]:
+            nm = "KB" if str(e).startswith("KB") else "부동산원" if "부동산원" in str(e) else "지수"
+            kind = "월간" if "Monthly" in str(e) else "주간" if "Weekly" in str(e) else ""
+            out.append({"src": f"{nm} {kind}".strip(), "msg": "이번 갱신 실패 → 지난 값 유지", "at": ix.get("updatedAt", "")})
+        if old(ix.get("updatedAt", ""), 50):
+            out.append({"src": "KB·부동산원 지수", "msg": "이틀 넘게 갱신 안 됨", "at": ix.get("updatedAt", "")})
+    mk = rd("market.json")
+    if mk:
+        for k in list((mk.get("errors") or {}))[:3]:
+            out.append({"src": "시장 지표", "msg": f"{k} 갱신 실패 → 지난 값 유지", "at": mk.get("updatedAt", "")})
+    return out
+
+
 def main():
     os.makedirs(ROOT, exist_ok=True)
     now = datetime.now(KST)
@@ -169,6 +207,16 @@ def main():
         raw = open(bld_path, "rb").read()
         head = json.loads(raw.decode("utf-8"))
         bld = {"updatedAt": head.get("updatedAt", ""), "count": head.get("count", 0), "sha": hashlib.sha1(raw).hexdigest()[:12]}
+    kinds = None    # 허가 필지 주택 종류(build_kinds.py → data/kinds.json) — 새 허가 필지가 생기면 바뀜
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import build_kinds
+        build_kinds.build(quiet=True)
+        raw = open(os.path.join(ROOT, "kinds.json"), "rb").read()
+        head = json.loads(raw.decode("utf-8"))
+        kinds = {"count": head.get("count", 0), "lots": head.get("lots", 0), "tally": head.get("tally", {}), "sha": hashlib.sha1(raw).hexdigest()[:12]}
+    except Exception as e:   # 종류 판별이 실패해도 허가 수집은 계속
+        log(f"  ! 주택 종류 판별 실패: {e}")
     trades = None   # 국토부 실거래(build_trades.py → data/trades/{시군구}.json) — 구별 sha
     tdir = os.path.join(ROOT, "trades")
     if os.path.isdir(tdir):
@@ -193,6 +241,8 @@ def main():
         "apt": apt,
         "bld": bld,
         "trades": trades,
+        "kinds": kinds,
+        "issues": collect_issues(now),
     }
     with open(idx_path, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, indent=1)

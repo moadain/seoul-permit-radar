@@ -156,6 +156,11 @@ def main():
             cnt[(p[0], p[1], jb)] += 1
     cutoff = (now - timedelta(days=RECHECK_DAYS)).strftime("%Y-%m-%d")
     todo = [k for k, _ in cnt.most_common() if k not in apt and k not in old and not (k in miss and miss[k] >= cutoff)]
+    try:   # 주택 종류를 아직 모르는 필지(실거래로도 판별 안 된 곳)를 먼저 조회
+        known = {tuple(r[:3]) for r in json.load(open(os.path.join(DATA, "kinds.json"), encoding="utf-8"))["rows"]}
+        todo.sort(key=lambda k: k in known)
+    except (OSError, ValueError, KeyError):
+        pass
     print(f"[건축물대장] {now:%Y-%m-%d %H:%M} KST · 허가 필지 {len(cnt):,}곳 · 실거래DB 일치 {sum(1 for k in cnt if k in apt):,} · "
           f"이미 조회 {len(old):,} · 이번 대상 {len(todo):,} (호출 한도 {BUDGET:,})", flush=True)
 
