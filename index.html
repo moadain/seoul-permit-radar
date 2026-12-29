@@ -1100,9 +1100,11 @@ Object.entries(SEOUL_APT_DB).forEach(([k, name]) => {
     (BUILTIN_IDX.get(key) || BUILTIN_IDX.set(key, []).get(key)).push({ gu, name });
   });
 });
+/* (구·동·지번·목적) → 단지명 찾기 결과. 기준DB·단지DB·건축물대장·종류DB가 바뀌면 비움 */
+const MATCH_MEMO = new Map();
 let REF_IDX = new Map();
 function rebuildRefIndex() {
-  REF_IDX = new Map(); REF_DONG_GU = new Map();
+  REF_IDX = new Map(); REF_DONG_GU = new Map(); MATCH_MEMO.clear();
   refDB.forEach(([gu, dong, jibun, name]) => {
     const key = `${normDong(dong)}|${normJibun(jibun)}`;
     (REF_IDX.get(key) || REF_IDX.set(key, []).get(key)).push({ gu, name });
@@ -1145,9 +1147,14 @@ function matchApartment({ gu, dong, jibun, purpose, rawText }) {
   }
   return { name: "", source: "" };
 }
+/* 달 원본을 보관 형식으로 정리하는 동안(normalizeMonth)만 true: 단지명 찾기를 건너뜀 */
+let SKIP_MATCH = false;
 function applyMatch(rec) {
+  if (SKIP_MATCH) return;
   if (rec.aptSource === "file" || rec.aptSource === "text") return;
-  const m = matchApartment({ gu: rec.sigungu, dong: rec.dong, jibun: rec.jibun, purpose: rec.purpose, rawText: "" });
+  const mk = `${rec.sigungu}|${rec.dong}|${rec.jibun}|${rec.purpose}`;
+  let m = MATCH_MEMO.get(mk);
+  if (!m) { m = matchApartment({ gu: rec.sigungu, dong: rec.dong, jibun: rec.jibun, purpose: rec.purpose, rawText: "" }); MATCH_MEMO.set(mk, m); }
   rec.apartmentName = m.name; rec.aptSource = m.source; rec.aptKind = m.kind || "";
 }
 function isConfirmedApt(r) { return !!r.apartmentName && CONFIRMED_SRC.has(r.aptSource); }
@@ -1327,6 +1334,7 @@ const sameContent = (a, b) => ["date", "sigungu", "dong", "jibun", "purpose", "s
  * ④ 짝이 없으면 추가. */
 function mergeRecords(records, append) {
   if (!append || !realDataMap) realDataMap = {};
+  if (!Object.keys(realDataMap).length && !records.some((r) => r.legacy)) return mergeIntoEmpty(records);
   const byPermit = new Map(), byBase = new Map(), legacyByAddr = new Map(), claimed = new Set();
   const push = (m, k, r) => { (m.get(k) || m.set(k, []).get(k)).push(r); };
   const legacyKey = (r) => `${r.date}|${addrKey(r)}`;
@@ -1364,6 +1372,25 @@ function mergeRecords(records, append) {
     if (ex) {
       removeRec(ex); addRec(r);
       if (ex.legacy && sameContent(ex, r) && !r.permitKey) skipped++; else updated++;
+      if (isApproved(r) && !isApproved(ex)) newly.push(r);
+      continue;
+    }
+    addRec(r); added++; newly.push(r);
+  }
+  invalidateIndexes();
+  return { added, skipped, updated, newly };
+}
+/* 빈 상태에 이전 버전(v1·v2) 레코드 없이 넣을 때(자동 수집 전체 재구성)의 빠른 길.
+ * 이때는 위 ②·③의 짝이 생길 수 없음(먼저 넣은 레코드는 모두 이미 짝 지어진 상태) → ①(같은 접수번호)만 판단. 결과는 위와 똑같음 */
+function mergeIntoEmpty(records) {
+  const byPermit = new Map(); let added = 0, skipped = 0, updated = 0; const newly = [];
+  const addRec = (r) => { (realDataMap[r.date] = realDataMap[r.date] || []).push(r); if (r.permitKey) byPermit.set(r.permitKey, r); };
+  for (const r of records) {
+    const ex = r.permitKey ? byPermit.get(r.permitKey) : null;
+    if (ex) {
+      if (sameContent(ex, r)) { skipped++; continue; }
+      const arr = realDataMap[ex.date]; arr.splice(arr.indexOf(ex), 1); if (!arr.length) delete realDataMap[ex.date];
+      addRec(r); updated++;
       if (isApproved(r) && !isApproved(ex)) newly.push(r);
       continue;
     }
@@ -1536,7 +1563,7 @@ const AUTO = { on: false, meta: null, rows: {}, busy: false, error: "", aptSha: 
 /* 서울시 아파트 실거래가에서 만든 단지DB (collector/build_apt.py → data/apt.json): "동|지번" → [{gu,name}] */
 let RTMS_IDX = new Map();
 function setRtmsDB(rows) {
-  RTMS_IDX = new Map();
+  RTMS_IDX = new Map(); MATCH_MEMO.clear();
   rows.forEach(([gu, dong, jibun, name]) => {
     const key = `${normDong(dong)}|${normJibun(jibun)}`;
     (RTMS_IDX.get(key) || RTMS_IDX.set(key, []).get(key)).push({ gu, name });
@@ -1545,7 +1572,7 @@ function setRtmsDB(rows) {
 /* 건축물대장 이름 보강(data/bld.json): [구, 동, 지번, 이름, 종류, 세대수, 사용승인연도, 경로] */
 let BLD_IDX = new Map();
 function setBldDB(rows) {
-  BLD_IDX = new Map();
+  BLD_IDX = new Map(); MATCH_MEMO.clear();
   rows.forEach(([gu, dong, jibun, name, kind, hh, year]) => {
     if (!name) return;
     const key = `${normDong(dong)}|${normJibun(jibun)}`;
@@ -1555,7 +1582,7 @@ function setBldDB(rows) {
 /* 허가 필지 주택 종류(data/kinds.json, collector/build_kinds.py): [구, 동, 지번, 종류, 설명, 근거, 연립·다세대 이름] */
 let KIND_IDX = new Map(), KIND_VER = 0;
 function setKindsDB(rows) {
-  KIND_IDX = new Map(); KIND_VER++;
+  KIND_IDX = new Map(); KIND_VER++; MATCH_MEMO.clear();
   rows.forEach(([gu, dong, jibun, kind, detail, src, vname]) => {
     const key = `${normDong(dong)}|${normJibun(jibun)}`;
     (KIND_IDX.get(key) || KIND_IDX.set(key, []).get(key)).push({ gu, kind, detail: detail || "", src: src || "", name: vname || "" });
@@ -1600,7 +1627,7 @@ async function fetchJson(url) {
 /* sha 로 버전이 붙은 파일(월별 허가·단지DB)은 내용이 바뀌지 않으므로 브라우저 Cache Storage 에 보관해 재방문 때 다시 받지 않음 */
 const DATA_CACHE = "seoul-permit-radar-data-v1";
 async function openDataCache() {
-  try { return window.caches && /^https:$/.test(location.protocol) ? await caches.open(DATA_CACHE) : null; } catch (e) { return null; }
+  try { return window.caches && (/^https:$/.test(location.protocol) || location.hostname === "localhost") ? await caches.open(DATA_CACHE) : null; } catch (e) { return null; }
 }
 async function fetchVersioned(url, cache) {
   if (cache) { try { const hit = await cache.match(url); if (hit) return await hit.json(); } catch (e) { /* 캐시 손상 → 새로 받음 */ } }
@@ -1627,14 +1654,92 @@ function agoText(iso) {
   return min < 1 ? "방금" : min < 60 ? `${min}분 전` : min < 1440 ? `${Math.floor(min / 60)}시간 전` : `${Math.floor(min / 1440)}일 전`;
 }
 const autoStale = () => !!(AUTO.meta && Date.now() - Date.parse(AUTO.meta.lastRunAt) > AUTO_STALE_MS);
+/* 달별 '정리된 허가' 캐시 (재방문 속도)
+ * 주소·날짜·목적 정리(normalizeRecord)는 원본 달 파일과 앱 코드가 같으면 결과가 늘 같음
+ * → 결과를 달 파일 sha + 앱 빌드 번호로 이름 붙여 브라우저에 보관하고 다음 방문 때 그대로 씀.
+ * 단지명 찾기(단지DB·건축물대장·종류DB에 따라 달라짐)와 중복 정리는 매번 새로 함.
+ * 앱이 새로 배포되면 빌드 번호가 바뀌어 예전 결과는 쓰지 않음. 개수가 안 맞거나 읽기 실패면 원본으로 다시 정리. */
+const APP_BUILD = "8eed581127";
+const normUrl = (m, sha) => `data/_norm/${m}.json?v=${sha}&b=${APP_BUILD}`;
+const builtAddress = (gu, dong, jibun) => `서울특별시 ${gu === UNCLASSIFIED ? "" : gu} ${dong} ${jibun}`.replace(/\s+/g, " ").trim();
+function setSeen(rec, s) {
+  if (s.length === 12) { rec.seenAt = `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)} ${s.slice(8, 10)}:${s.slice(10, 12)}`; rec.seenTs = Date.parse(`${rec.seenAt.replace(" ", "T")}:00+09:00`); }
+}
+/* 보관 형식: 달마다 소재지 표(lots: [구, 구추정, 동, 지번, 목적])를 한 번만 두고, 각 허가(rows)는 소재지 번호로 가리킴
+ * → 단지명 찾기·주소 만들기를 허가마다가 아니라 소재지마다 한 번만 함 */
+const LOT_LEN = 5, ROW_LEN = 12;
+function packMonth(recs, seens) {
+  const lots = [], built = [], lotIdx = new Map();
+  const rows = recs.map((rec, i) => {
+    const gi = rec.guInferred ? 1 : 0, key = `${rec.sigungu}\u0001${gi}\u0001${rec.dong}\u0001${rec.jibun}\u0001${rec.purpose}`;
+    let li = lotIdx.get(key);
+    if (li === undefined) { li = lots.length; lots.push([rec.sigungu, gi, rec.dong, rec.jibun, rec.purpose]); built.push(builtAddress(rec.sigungu, rec.dong, rec.jibun)); lotIdx.set(key, li); }
+    const keepName = rec.aptSource === "file" || rec.aptSource === "text";
+    return [li, rec.permitNo, rec.date, rec.fullAddress === built[li] ? 0 : rec.fullAddress,
+      rec.status, rec.period, rec.jimok, rec.purposeDetail, keepName ? rec.apartmentName : "", keepName ? rec.aptSource : "", rec.legacy ? 1 : 0, seens[i]];
+  });
+  return { lots, rows };
+}
+/* 보관 형식 → normalizeRecord가 만드는 것과 같은 모양·같은 순서의 레코드 (단지명은 지금 DB로 찾음) */
+function unpackMonth(N, out) {
+  const L = N.lots.map(([sigungu, gi, dong, jibun, purpose]) => {
+    const t = { sigungu, dong, jibun, purpose, apartmentName: "", aptSource: "" }; applyMatch(t);
+    return { sigungu, guInferred: gi === 1, dong, jibun, purpose, built: builtAddress(sigungu, dong, jibun), nd: normDong(dong), name: t.apartmentName, src: t.aptSource, kind: t.aptKind };
+  });
+  for (const [li, permitNo, date, fa, status, period, jimok, purposeDetail, apartmentName, aptSource, lg, seen] of N.rows) {
+    const l = L[li];
+    const rec = { permitNo, date, sido: "서울특별시", sigungu: l.sigungu, guInferred: l.guInferred, dong: l.dong, jibun: l.jibun, fullAddress: fa === 0 ? l.built : fa,
+      purpose: l.purpose, status, period, jimok, purposeDetail, apartmentName, aptSource, legacy: lg === 1 };
+    if (!aptSource) { rec.apartmentName = l.name; rec.aptSource = l.src; rec.aptKind = l.kind; }
+    rec.baseKey = [date, l.sigungu, l.nd, l.jibun, l.purpose, status].join("|");
+    rec.permitKey = permitNo ? `P|${l.sigungu}|${permitNo}` : "";
+    rec.id = "R" + (++recSeq);
+    setSeen(rec, seen);
+    out.push(rec);
+  }
+}
+async function readNorm(cache, m, sha) {
+  if (!cache) return null;
+  try {
+    const hit = await cache.match(normUrl(m, sha)); if (!hit) return null;
+    const j = await hit.json();
+    if (!j || j.v !== 2 || !Array.isArray(j.lots) || !Array.isArray(j.rows) || j.rows.length !== j.n) return null;
+    if (!j.lots.every((a) => Array.isArray(a) && a.length === LOT_LEN)) return null;
+    if (!j.rows.every((a) => Array.isArray(a) && a.length === ROW_LEN && Number.isInteger(a[0]) && a[0] >= 0 && a[0] < j.lots.length)) return null;
+    return { lots: j.lots, rows: j.rows };
+  } catch (e) { return null; }
+}
+function saveNorms(cache) {
+  if (!cache) return;
+  const todo = Object.entries(AUTO.rows).filter(([, M]) => M.unsaved);
+  if (!todo.length) return;
+  const run = async () => {
+    for (const [m, M] of todo) {
+      if (!M.unsaved || AUTO.rows[m] !== M) continue;
+      try { await cache.put(normUrl(m, M.sha), new Response(JSON.stringify({ v: 2, n: M.norm.rows.length, lots: M.norm.lots, rows: M.norm.rows }), { headers: { "Content-Type": "application/json" } })); M.unsaved = false; } catch (e) { return; }
+    }
+  };
+  (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => { run(); }, { timeout: 5000 });   // 첫 화면을 그린 뒤 한가할 때 저장
+}
+/* 달 원본 → 정리 결과(단지명 제외). 단지명은 unpackMonth에서 그때의 DB로 찾음 */
+function normalizeMonth(M) {
+  const recs = [], seens = [];
+  SKIP_MATCH = true;   // 여기서는 단지명을 찾지 않음(보관 형식에 넣지 않고 unpackMonth에서 최신 DB로 찾음)
+  try {
+    for (const row of M.rows) {
+      const o = {}; M.fields.forEach((f, i) => { o[f] = row[i]; });
+      const rec = normalizeRecord(o); if (!rec) continue;
+      recs.push(rec); seens.push(String(o.SEEN || ""));
+    }
+  } finally { SKIP_MATCH = false; }
+  M.norm = packMonth(recs, seens); M.unsaved = true; M.rows = M.fields = null;   // 원본 행은 더 쓰지 않음(메모리 절약)
+  return M;
+}
 function rebuildAutoRecords() {
   const recs = [];
-  for (const { fields, rows } of Object.values(AUTO.rows)) for (const row of rows) {
-    const o = {}; fields.forEach((f, i) => { o[f] = row[i]; });
-    const rec = normalizeRecord(o); if (!rec) continue;
-    const s = String(o.SEEN || "");
-    if (s.length === 12) { rec.seenAt = `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)} ${s.slice(8, 10)}:${s.slice(10, 12)}`; rec.seenTs = Date.parse(`${rec.seenAt.replace(" ", "T")}:00+09:00`); }
-    recs.push(rec);
+  for (const M of Object.values(AUTO.rows)) {
+    if (!M.norm) normalizeMonth(M);
+    unpackMonth(M.norm, recs);
   }
   realDataMap = {}; mergeRecords(recs, false);
   if (!recs.length) realDataMap = null;
@@ -1655,28 +1760,33 @@ async function loadAutoData(first) {
     if (!changed) return true;
     const cache = await openDataCache();
     const aptUrl = meta.apt && meta.apt.sha ? `data/apt.json?v=${meta.apt.sha}` : null;
-    if (aptChanged) {
-      try {
-        const apt = await fetchVersioned(aptUrl, cache);
-        setRtmsDB(apt.rows || []); AUTO.aptSha = meta.apt.sha;
-      } catch (e) { /* 단지DB를 못 읽어도 허가 자료는 계속 표시 */ }
-    }
     const bldUrl = meta.bld && meta.bld.sha ? `data/bld.json?v=${meta.bld.sha}` : null;
-    if (bldChanged) {
-      try { const bd = await fetchVersioned(bldUrl, cache); setBldDB(bd.rows || []); AUTO.bldSha = meta.bld.sha; } catch (e) { /* 이름 보강 없이 계속 */ }
-    }
     const kindUrl = meta.kinds && meta.kinds.sha ? `data/kinds.json?v=${meta.kinds.sha}` : null;
-    if (kindChanged) {
-      try { const kd = await fetchVersioned(kindUrl, cache); setKindsDB(kd.rows || []); AUTO.kindSha = meta.kinds.sha; } catch (e) { /* 종류 없이 계속 */ }
-    }
+    /* 단지DB·건축물대장·종류DB·달별 허가를 한꺼번에 받음(차례로 받으면 기다림이 쌓임).
+     * 허가 원본은 도착하는 대로 주소·날짜를 정리해 둠. 정리된 결과가 보관돼 있는 달은 원본을 읽지 않음.
+     * 단지명은 DB를 모두 받은 뒤 rebuildAutoRecords에서 찾으므로 받는 순서와 관계없이 결과가 같음 */
+    const dbGet = (on, url) => (on ? fetchVersioned(url, cache).catch(() => null) : Promise.resolve(null));
+    const dbJob = Promise.all([dbGet(aptChanged, aptUrl), dbGet(bldChanged, bldUrl), dbGet(kindChanged, kindUrl)]);
     const need = Object.entries(meta.months).filter(([m, info]) => !(AUTO.rows[m] && AUTO.rows[m].sha === info.sha));
-    const got = await Promise.all(need.map(([m, info]) => fetchVersioned(`data/permits-${m}.json?v=${info.sha}`, cache)));
-    need.forEach(([m, info], i) => { AUTO.rows[m] = { sha: info.sha, fields: got[i].fields, rows: got[i].rows }; });
-    pruneDataCache(cache, [...Object.entries(meta.months).map(([m, info]) => `data/permits-${m}.json?v=${info.sha}`), ...(aptUrl ? [aptUrl] : []), ...(bldUrl ? [bldUrl] : []), ...(kindUrl ? [kindUrl] : []),
+    const monthJob = Promise.all(need.map(async ([m, info]) => {
+      const norm = await readNorm(cache, m, info.sha);
+      if (norm) return { sha: info.sha, norm };
+      const j = await fetchVersioned(`data/permits-${m}.json?v=${info.sha}`, cache);
+      return normalizeMonth({ sha: info.sha, fields: j.fields, rows: j.rows });
+    }));
+    monthJob.catch(() => {});   // 실패는 아래 await 에서 처리
+    const [apt, bd, kd] = await dbJob;
+    if (apt) { try { setRtmsDB(apt.rows || []); AUTO.aptSha = meta.apt.sha; } catch (e) { /* 단지DB를 못 읽어도 허가 자료는 계속 표시 */ } }
+    if (bd) { try { setBldDB(bd.rows || []); AUTO.bldSha = meta.bld.sha; } catch (e) { /* 이름 보강 없이 계속 */ } }
+    if (kd) { try { setKindsDB(kd.rows || []); AUTO.kindSha = meta.kinds.sha; } catch (e) { /* 종류 없이 계속 */ } }
+    const got = await monthJob;
+    need.forEach(([m], i) => { AUTO.rows[m] = got[i]; });
+    pruneDataCache(cache, [...Object.entries(meta.months).flatMap(([m, info]) => [`data/permits-${m}.json?v=${info.sha}`, normUrl(m, info.sha)]), ...(aptUrl ? [aptUrl] : []), ...(bldUrl ? [bldUrl] : []), ...(kindUrl ? [kindUrl] : []),
       ...Object.entries((meta.trades && meta.trades.files) || {}).map(([sg, sha]) => `data/trades/${sg}.json?v=${sha}`)]);
     Object.keys(AUTO.rows).forEach((m) => { if (!meta.months[m]) delete AUTO.rows[m]; });
     const before = first ? null : new Map(allRealRecords().map((r) => [r.permitKey, r.status]));
     rebuildAutoRecords();
+    saveNorms(cache);
     if (!first) {
       const fresh = allRealRecords().filter((r) => isApproved(r) && before.get(r.permitKey) !== STATUS_APPROVED);
       refreshPurposeOptions(); renderCoverage();
