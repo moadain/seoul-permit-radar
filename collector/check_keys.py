@@ -39,7 +39,7 @@ def molit(name, svc, key, op=None):
         print(f"   필드: {[c.tag for c in items[0]]}")
         for it in items[:3]:
             d = {c.tag: (c.text or '').strip() for c in it}
-            print("   예시:", {k: d.get(k) for k in ("aptNm", "mhouseNm", "umdNm", "jibun", "dealAmount", "excluUseAr", "floor", "dealYear", "dealMonth", "dealDay", "cdealType", "dealingGbn")})
+            print("   예시:", {k: d.get(k) for k in ("aptNm", "mhouseNm", "umdNm", "jibun", "dealAmount", "deposit", "monthlyRent", "excluUseAr", "floor", "dealYear", "dealMonth", "dealDay", "cdealType", "dealingGbn", "contractType", "contractTerm", "useRRRight", "preDeposit", "preMonthlyRent")})
     return code in ("00", "000") and bool(items)
 
 
@@ -118,6 +118,11 @@ print("== 공공데이터포털 ==" if dk else "== 공공데이터포털: DATA_G
 if dk:
     res["아파트 매매 실거래 상세"] = molit("아파트 매매 실거래 상세", "RTMSDataSvcAptTradeDev", dk)
     res["연립다세대 매매 실거래"] = molit("연립다세대 매매 실거래", "RTMSDataSvcRHTrade2", rk)
+    # 전월세: 포털 안내 주소가 이름과 다를 수 있어 몇 가지를 시험 (매매 연립다세대는 …RHTrade2만 허용됐음)
+    for nm, svc, op in (("아파트 전월세", "RTMSDataSvcAptRent", None), ("아파트 전월세(2)", "RTMSDataSvcAptRent2", None),
+                        ("연립다세대 전월세", "RTMSDataSvcRHRent", None), ("연립다세대 전월세(2)", "RTMSDataSvcRHRent2", None),
+                        ("연립다세대 전월세(2·옛 이름)", "RTMSDataSvcRHRent2", "getRTMSDataSvcRHRent")):
+        res[nm] = molit(nm, svc, dk, op)
     res["건축물대장"] = bld(dk)
 k = os.environ.get("REB_API_KEY", "").strip()
 print("== 한국부동산원 R-ONE ==" if k else "== R-ONE: REB_API_KEY 비어 있음 ==")
