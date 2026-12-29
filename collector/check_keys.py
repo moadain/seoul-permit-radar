@@ -20,9 +20,9 @@ def hide(s):
     return s
 
 
-def molit(name, svc, key, op=None):
+def molit(name, svc, key, op=None, ym="202611"):
     url = (f"https://apis.data.go.kr/1613000/{svc}/{op or 'get' + svc}?serviceKey={urllib.parse.quote(key, safe='')}"
-           f"&LAWD_CD=11680&DEAL_YMD=202611&pageNo=1&numOfRows=3")
+           f"&LAWD_CD=11680&DEAL_YMD={ym}&pageNo=1&numOfRows=3")
     try:
         st, body = get(url)
     except Exception as e:
@@ -34,7 +34,7 @@ def molit(name, svc, key, op=None):
     code = root.findtext(".//resultCode") or root.findtext(".//returnReasonCode")
     msg = root.findtext(".//resultMsg") or root.findtext(".//returnAuthMsg")
     items = root.findall(".//item")
-    print(f"[{name}] HTTP {st} · 결과코드 {code} {msg} · 전체 {root.findtext('.//totalCount')}건 (강남구 2026-11)")
+    print(f"[{name}] HTTP {st} · 결과코드 {code} {msg} · 전체 {root.findtext('.//totalCount')}건 (강남구 {ym})")
     if items:
         print(f"   필드: {[c.tag for c in items[0]]}")
         for it in items[:3]:
@@ -113,6 +113,12 @@ def bld(key):
 
 res = {}
 dk = os.environ.get("DATA_GO_KR_KEY", "").strip()
+if "trade" in sys.argv:   # 매매 실거래 달별 응답 시간 점검: check_keys.py trade 202301 202611 ...
+    import time as _t
+    for ym in [a for a in sys.argv if a.isdigit()]:
+        for nm, svc in (("아파트 매매 상세", "RTMSDataSvcAptTradeDev"), ("연립다세대 매매", "RTMSDataSvcRHTrade2"), ("아파트 매매(상세 아님)", "RTMSDataSvcAptTrade")):
+            t0 = _t.time(); ok = molit(f"{nm} {ym}", svc, dk, None, ym); print(f"   → {_t.time() - t0:.1f}초 {'성공' if ok else '실패'}")
+    sys.exit(0)
 if "rent" in sys.argv:   # 전월세 주소만 빠르게 점검
     for nm, svc, op in (("아파트 전월세", "RTMSDataSvcAptRent", None), ("아파트 전월세(2)", "RTMSDataSvcAptRent2", None),
                         ("연립다세대 전월세", "RTMSDataSvcRHRent", None), ("연립다세대 전월세(2)", "RTMSDataSvcRHRent2", None),

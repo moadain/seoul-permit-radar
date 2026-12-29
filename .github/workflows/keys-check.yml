@@ -25,7 +25,9 @@ jobs:
           PROBE: ${{ github.event.inputs.probe }}
         run: |
           export PYTHONUNBUFFERED=1
-          if [ "$PROBE" = "rent" ]; then
+          if [ "${PROBE%% *}" = "trade" ]; then
+            python3 collector/check_keys.py $PROBE
+          elif [ "$PROBE" = "rent" ]; then
             python3 collector/check_keys.py rent
           elif [ "$PROBE" = "index" ]; then
             python3 collector/index_probe.py
