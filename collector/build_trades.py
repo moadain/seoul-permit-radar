@@ -12,6 +12,7 @@
   DATA_GO_KR_KEY=... python3 collector/build_trades.py --full   # 처음부터 전부
 """
 import json, os, sys, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 
@@ -25,6 +26,8 @@ RECENT = 3
 FIELDS = ["ymd", "dong", "jibun", "name", "area", "floor", "amount", "cancel", "direct", "built", "kind", "bdong"]
 SVC = {"A": "RTMSDataSvcAptTradeDev", "R": "RTMSDataSvcRHTrade2"}   # 연립다세대는 포털 안내 주소(…RHTrade2)만 허용됨, 옛 주소는 403
 calls = 0
+MINUTES = float(os.environ.get("TRADES_MINUTES", "36"))   # 이 시간이 지나면 새 구는 시작하지 않음 (단계 제한 45분)
+WORKERS = 4
 
 
 class NoAccess(Exception):
@@ -103,7 +106,11 @@ def main():
     kinds = ["A", "R"]
     status, errors = {}, []
     print(f"[실거래] {now:%Y-%m-%d %H:%M} KST · {all_months[0]}~{all_months[-1]} · 이번에 받는 달 {'전부' if full else ', '.join(recent)}", flush=True)
-    for sgg, gu in B.GU.items():
+    t0 = time.time()
+
+    def do_gu(sgg, gu):
+        if time.time() - t0 > MINUTES * 60:     # 시간이 모자라면 이 구는 지난 파일 그대로, 다음 실행 때 이어서
+            skipped.append(gu); return
         path = os.path.join(DIR, f"{sgg}.json")
         old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"rows": [], "months": {}}
         have = set(old.get("months", {}))
@@ -141,8 +148,14 @@ def main():
                     ',\n"rows":[\n' + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]}\n")
         os.replace(path + ".tmp", path)
         print(f"  {gu}: {len(rows):,}건 (아파트 {sum(1 for r in rows if r[10] == 'A'):,} · 연립다세대 {sum(1 for r in rows if r[10] != 'A'):,})", flush=True)
+
+    skipped = []
+    with ThreadPoolExecutor(WORKERS) as ex:        # 구 4곳씩 동시에
+        list(ex.map(lambda kv: do_gu(*kv), B.GU.items()))
+    if skipped:
+        print(f"  · 시간 한도({MINUTES}분)로 다음 실행에 넘긴 구: {', '.join(skipped)}", flush=True)
     meta = {"v": 1, "updatedAt": now.isoformat(timespec="minutes"), "from": all_months[0], "to": all_months[-1],
-            "kinds": {k: status.get(k, "skip") for k in kinds}, "calls": calls, "errors": errors[:20]}
+            "kinds": {k: status.get(k, "skip") for k in kinds}, "calls": calls, "errors": errors[:20], "deferred": skipped}
     with open(os.path.join(DIR, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1); f.write("\n")
     print(f"[완료] 호출 {calls:,}회 · 종류별 {meta['kinds']} · 오류 {len(errors)}", flush=True)

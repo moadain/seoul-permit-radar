@@ -2876,7 +2876,8 @@ async function renderFocus() {
     const lim = formatDate(addDays(parseDate(endS), -120)), linkBase = focusPermits(gu, dong, lim, formatDate(addDays(parseDate(endS), -30)));
     if (T) linkBase.forEach((r) => { tried++; const pl = tradesForPlace(T, r.dong, r.jibun, r.apartmentName); const f0 = r.date.replace(/-/g, ""); if (pl.rows.some((t) => t[0] >= f0 && !t[7])) linked++; });
     const recentT = [];
-    if (T) for (const t of (T.byDong.get(normDong(dong)) || [])) if (t[0] >= fx.s3m.replace(/-/g, "")) recentT.push(t);
+    let villa3m = 0;                       // 연립·다세대는 따로 셈 (아파트 통계와 섞지 않음)
+    if (T) for (const t of (T.byDong.get(normDong(dong)) || [])) if (t[0] >= fx.s3m.replace(/-/g, "")) { if (t[10] === "A") recentT.push(t); else if (!t[7]) villa3m++; }
     const cancels = recentT.filter((t) => t[7]).length;
     const FC = (F && F.complexes[dong]) || [];
     const newHigh = recentT.filter((t) => !t[7] && FC.some((c) => normAptName(c.name) === normAptName(t[3]) && c.maxPrev && Math.abs(t[4] - c.band) <= 2 && t[6] > c.maxPrev[1]));
@@ -2884,7 +2885,7 @@ async function renderFocus() {
       ${tile("최근 4주 허가", `${fx.dCur.length}건`, `직전 4주 ${fx.dPrev.length}건 · 구의 ${fx.guCur.length ? Math.round((fx.dCur.length / fx.guCur.length) * 100) : 0}%`)}
       ${tile("최근 3개월 허가", `${fx.d3m.length}건`, `주거용 ${fx.d3m.filter((r) => r.purpose === "주거용").length}건`)}
       ${tile("허가→실거래 연결", tried ? `${Math.round((linked / tried) * 100)}%` : "-", tried ? `허가 30~120일 전 ${tried}건 중 ${linked}건에 이후 계약 신고` : "실거래 자료 없음")}
-      ${tile("최근 3개월 실거래", `${recentT.filter((t) => !t[7]).length}건`, `해제 ${cancels}건 · 신고가 ${newHigh.length}건`)}</div>`;
+      ${tile("최근 3개월 아파트 실거래", `${recentT.filter((t) => !t[7]).length}건`, `해제 ${cancels}건 · 신고가 ${newHigh.length}건${villa3m ? ` · 연립·다세대 ${villa3m}건 별도` : ""}`)}</div>`;
     html += chartBox(`${esc(dong)} 주별 허가 (최근 16주)`, svgBars(wc, labels.map((l) => `${l} 주`), { h: 110, unit: "건", partial: (i) => i === 15, short: (l) => l.slice(0, 5), labelCount: 8, title: `${dong} 주별 허가` }), "");
     if (top.length) html += `<div class="rep-block p-3 rounded-xl border border-slate-200 bg-white overflow-x-auto"><p class="text-xs font-bold text-slate-800 mb-1">허가가 많은 단지 (최근 3개월)</p><table class="w-full text-xs whitespace-nowrap"><thead><tr class="text-slate-500"><th class="text-left font-semibold py-1">단지</th><th class="text-right font-semibold">허가</th><th class="text-right font-semibold">최근 허가</th><th class="text-right font-semibold">최근 실거래</th></tr></thead><tbody>
       ${top.map(([nm, rs]) => { const r0 = rs[0]; const pl = T ? tradesForPlace(T, r0.dong, r0.jibun, r0.apartmentName) : { rows: [] }; const lt = pl.rows.filter((t) => !t[7]).sort((a, b) => b[0].localeCompare(a[0]))[0];

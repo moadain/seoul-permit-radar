@@ -38,13 +38,14 @@ jobs:
         run: python3 collector/build_trades.py $FULL
 
       - name: 실거래 저장(커밋)
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/trades
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -q -m "실거래 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 7; done
           exit 1
 
       - name: 건축물대장으로 허가 필지 이름 보강
@@ -64,5 +65,5 @@ jobs:
           git add data/bld.json
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -q -m "건축물대장 이름 보강 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 7; done
           exit 1
