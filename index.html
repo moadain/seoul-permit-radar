@@ -1800,7 +1800,7 @@ const autoStale = () => !!(AUTO.meta && Date.now() - Date.parse(AUTO.meta.lastRu
  * → 결과를 달 파일 sha + 앱 빌드 번호로 이름 붙여 브라우저에 보관하고 다음 방문 때 그대로 씀.
  * 단지명 찾기(단지DB·건축물대장·종류DB에 따라 달라짐)와 중복 정리는 매번 새로 함.
  * 앱이 새로 배포되면 빌드 번호가 바뀌어 예전 결과는 쓰지 않음. 개수가 안 맞거나 읽기 실패면 원본으로 다시 정리. */
-const APP_BUILD = "7b7d873151";
+const APP_BUILD = "d9140fdaa8";
 const normUrl = (m, sha) => `data/_norm/${m}.json?v=${sha}&b=${APP_BUILD}`;
 const builtAddress = (gu, dong, jibun) => `서울특별시 ${gu === UNCLASSIFIED ? "" : gu} ${dong} ${jibun}`.replace(/\s+/g, " ").trim();
 function setSeen(rec, s) {
@@ -4148,8 +4148,8 @@ function ymdMinusDays(ymd, days) { return new Date(ymdMs(ymd) - days * 864e5).to
 /* ---- 단지 자료 모으기: 허가(같은 구·동에서 지번이 같거나 단지명이 같은 것) + 실거래 ---- */
 const PLACE_INFO = new Map();
 function placeDataSig(gu) { return `${AUTO.meta ? JSON.stringify(AUTO.meta.months || {}).length + "|" + (AUTO.meta.lastRunAt || "") : ""}|${(allRealRecords().length)}|${tradesAvailable() ? AUTO.meta.trades.files[CODE_BY_GU[gu]] || "" : ""}|${rentFiles(gu).map((x) => x[1]).join("")}`; }
-async function placeInfo(P) {
-  const sig = placeDataSig(P.gu) + "|" + P.k + "|" + (P.name || "");
+async function placeInfo(P, opt = {}) {
+  const sig = placeDataSig(P.gu) + "|" + P.k + "|" + (P.name || "") + (opt.noRents ? "|nr" : "");
   const hit = PLACE_INFO.get(P.k);
   if (hit && hit.sig === sig) return hit.info;
   const nd = normDong(P.dong), nj = normJibun(P.jibun);
@@ -4165,7 +4165,7 @@ async function placeInfo(P) {
     } catch (e) { /* 실거래 없이 계속 */ }
   }
   let rents = null;
-  if (rentsAvailable()) { try { rents = await placeRents(P.gu, P.dong, P.jibun, P.name); } catch (e) { rents = null; } }
+  if (rentsAvailable() && !opt.noRents) { try { rents = await placeRents(P.gu, P.dong, P.jibun, P.name); } catch (e) { rents = null; } }
   const G = areaGroups(rows), F = G.band ? areaGroups(rows, true) : G;   // F: 실제 평형(구간으로 묶지 않음)
   const kind = rows.some((t) => t[10] === "A") ? "아파트" : rows.length ? "연립·다세대" : (ok[0] ? houseKind(ok[0]).kind : "");
   const end = formatDate(getAnchorDate());
@@ -4256,6 +4256,12 @@ async function renderPlaceCards(force) {
   try {
     const box = $("places-cards");
     if (!box.children.length) box.innerHTML = list.map((p) => `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs text-slate-400">${esc(placeTitle(p))} 불러오는 중…</div>`).join("");
+    /* 전월세 파일은 커서(큰 구는 수 MB) 처음엔 매매만으로 카드를 먼저 그리고, 전월세가 오면 다시 그림 */
+    const firstPaint = !box.querySelector(".place-card") && rentsAvailable();
+    if (firstPaint) {
+      const fast = await Promise.all(list.map((p) => placeInfo(p, { noRents: true })));
+      box.innerHTML = fast.map((i) => placeCardHTML(i, placeNews(i.P, i))).join("");
+    }
     const infos = await Promise.all(list.map((p) => placeInfo(p)));
     const news = infos.map((i) => placeNews(i.P, i));
     box.innerHTML = infos.map((i, n) => placeCardHTML(i, news[n])).join("");
