@@ -1,0 +1,36 @@
+name: 버스 정류장 위치 갱신
+
+on:
+  schedule:
+    - cron: "41 19 3 * *"    # 매달 4일 04:41 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bus
+  cancel-in-progress: false
+
+jobs:
+  bus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 서울 버스 정류장 위치 (격자 반경 검색)
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python3 collector/build_bus.py
+
+      - name: 저장(커밋)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bus.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -q -m "버스 정류장 위치 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          exit 1

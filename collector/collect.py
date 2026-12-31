@@ -247,6 +247,21 @@ def main():
         summ = hashlib.sha1(open(sp, "rb").read()).hexdigest()[:12] if os.path.exists(sp) else ""
         rents = {"updatedAt": rmeta.get("updatedAt", ""), "from": rmeta.get("from", ""), "to": rmeta.get("to", ""), "kinds": rmeta.get("kinds", {}), "files": files, "summary": summ} if files else None
 
+    bus = None      # 버스 정류장 위치(build_bus.py → data/bus.json)
+    bp = os.path.join(ROOT, "bus.json")
+    if os.path.exists(bp):
+        braw = open(bp, "rb").read()
+        try:
+            bh = json.loads(braw)
+            bus = {"updatedAt": bh.get("updatedAt", ""), "count": bh.get("count", 0), "sha": hashlib.sha1(braw).hexdigest()[:12]}
+        except Exception as e:
+            log(f"  ! 버스 정류장 파일 읽기 실패: {e}")
+    # 카카오 지도 JavaScript 키: 등록한 사이트 주소에서만 작동하는 공개용 키라 사이트 설정(index.json)에 넣음
+    kjs = os.environ.get("KAKAO_JS_KEY", "").strip()
+    kakao = {"jsKey": kjs} if re.fullmatch(r"[0-9a-fA-F]{32}", kjs) else prev.get("kakao")
+    if kjs and not kakao:
+        log("  ! KAKAO_JS_KEY 형식이 이상함(32자리 영문·숫자가 아님) — 지도 꺼둠")
+
     index = {
         "v": 1,
         "source": "서울부동산정보광장 토지거래허가 내역 조회 (land.seoul.go.kr)",
@@ -262,6 +277,8 @@ def main():
         "bld": bld,
         "trades": trades,
         "rents": rents,
+        "bus": bus,
+        "kakao": kakao,
         "kinds": kinds,
         "issues": collect_issues(now),
     }

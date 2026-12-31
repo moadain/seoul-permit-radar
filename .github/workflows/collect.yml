@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: 서울부동산정보광장에서 수집
+        env:
+          KAKAO_JS_KEY: ${{ secrets.KAKAO_JS_KEY }}
         run: python3 collector/collect.py ${{ inputs.backfill && '--backfill' || '' }}
 
       - name: 바뀐 자료 저장(커밋)
