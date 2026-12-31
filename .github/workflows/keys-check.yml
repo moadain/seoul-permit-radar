@@ -29,6 +29,8 @@ jobs:
             python3 collector/check_keys.py $PROBE
           elif [ "$PROBE" = "rent" ]; then
             python3 collector/check_keys.py rent
+          elif [ "$PROBE" = "bus" ]; then
+            python3 collector/check_keys.py bus
           elif [ "$PROBE" = "index" ]; then
             python3 collector/index_probe.py
           elif [ -n "$PROBE" ]; then

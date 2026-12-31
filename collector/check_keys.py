@@ -125,6 +125,35 @@ if "rent" in sys.argv:   # 전월세 주소만 빠르게 점검
                         ("연립다세대 전월세(2·옛 이름)", "RTMSDataSvcRHRent2", "getRTMSDataSvcRHRent")):
         molit(nm, svc, dk, op)
     sys.exit(0)
+if "bus" in sys.argv:   # 서울특별시_정류소정보조회 서비스 점검: 좌표 반경 검색·이름 검색, http/https, 반경별 개수
+    import time as _t
+    q = urllib.parse.quote(dk, safe="")
+    tests = [("좌표 500m 장안동", "getStationByPos", "tmX=127.0670&tmY=37.5700&radius=500"),
+             ("좌표 1500m 장안동", "getStationByPos", "tmX=127.0670&tmY=37.5700&radius=1500"),
+             ("좌표 3000m 잠실", "getStationByPos", "tmX=127.1000&tmY=37.5133&radius=3000"),
+             ("이름 '장안'", "getStationByName", "stSrch=" + urllib.parse.quote("장안"))]
+    for scheme in ("http", "https"):
+        for nm, op, qs in tests:
+            url = f"{scheme}://ws.bus.go.kr/api/rest/stationinfo/{op}?serviceKey={q}&{qs}&resultType=json"
+            t0 = _t.time()
+            try:
+                st, body = get(url, 30)
+            except Exception as e:
+                print(f"[{scheme} {nm}] 요청 실패: {hide(str(e))[:200]}"); continue
+            try:
+                d = json.loads(body)
+            except Exception:
+                print(f"[{scheme} {nm}] HTTP {st} · JSON 아님: {hide(body[:300])}"); continue
+            h = d.get("msgHeader", {}); items = (d.get("msgBody") or {}).get("itemList") or []
+            if isinstance(items, dict): items = [items]
+            print(f"[{scheme} {nm}] HTTP {st} · {_t.time() - t0:.1f}초 · 결과코드 {h.get('headerCd')} {h.get('headerMsg')} · {len(items)}곳")
+            if items:
+                print("   항목:", sorted(items[0].keys()))
+                for it in items[:3]:
+                    print("   예:", {k: it.get(k) for k in ("stationId", "arsId", "stationNm", "stNm", "gpsX", "gpsY", "tmX", "tmY", "posX", "posY", "dist", "stationTp")})
+                xs = [float(it.get("gpsX") or it.get("tmX") or 0) for it in items]; ys = [float(it.get("gpsY") or it.get("tmY") or 0) for it in items]
+                print(f"   좌표 범위 x {min(xs):.4f}~{max(xs):.4f} · y {min(ys):.4f}~{max(ys):.4f}")
+    sys.exit(0)
 rk = os.environ.get("DATA_GO_KR_RH_KEY", "").strip() or dk
 print("== 공공데이터포털 ==" if dk else "== 공공데이터포털: DATA_GO_KR_KEY 비어 있음 ==")
 if dk:
