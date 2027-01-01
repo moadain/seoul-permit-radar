@@ -13,6 +13,7 @@
   FOCUS_SKIP=11200,11710                         # 건너뛸 구
   FOCUS_BUDGET_MIN=300                           # 받기 시간 한도(분)
   python3 collector/focus.py --summary-only      # 다시 받지 않고 요약만
+  python3 collector/focus.py --meta-only         # meta.json(진행 상황)만 다시
 
 표준 라이브러리만 씁니다.
 """
@@ -385,6 +386,9 @@ def main():
         if cd and cd not in targets and cd not in skip and GU.get(cd) not in skip:
             targets.append(cd)
     print(f"[집중] 모드 {mode} · 대상 {len(targets)}개 구 · 시간 한도 {budget:.0f}분", flush=True)
+    if "--meta-only" in sys.argv:            # 저장소에 있는 요약 파일로 진행 상황만 다시 씀 (커밋 직전, 다른 실행과 겹칠 때)
+        write_meta(now)
+        return
     for sgg in targets:
         if "--summary-only" in sys.argv:     # 다시 받지 않고 요약만
             qs = load_raw(sgg)

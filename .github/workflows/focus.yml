@@ -46,8 +46,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/focus
-          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
-          git commit -q -m "집중 지역 실거래 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          git add -A data/focus ':!data/focus/meta.json'
+          if ! git diff --cached --quiet; then git commit -q -m "집중 지역 실거래 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"; fi
+          # meta.json(진행 상황)은 다른 실행·커밋과 겹치지 않게 최신을 받은 뒤 다시 만들어 따로 커밋
+          for i in 1 2 3 4 5; do
+            git checkout -- data/focus/meta.json 2>/dev/null || true
+            git pull -q --rebase || { git rebase --abort 2>/dev/null; sleep 7; continue; }
+            python3 collector/focus.py --meta-only
+            git add data/focus/meta.json
+            git diff --cached --quiet || git commit -q -m "집중 지역 진행 상황 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+            git push -q && exit 0
+            sleep 7
+          done
           exit 1
