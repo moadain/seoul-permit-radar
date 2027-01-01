@@ -1,17 +1,19 @@
 {
  "v": 1,
- "updatedAt": "2027-01-01T05:43+09:00",
+ "updatedAt": "2027-01-02T05:42+09:00",
  "from": "202301",
  "to": "202701",
  "kinds": {
   "A": "ok",
   "R": "ok"
  },
- "calls": 210,
+ "calls": 211,
  "errors": [
-  "RTMSDataSvcRHTrade2 11230 202611: Remote end closed connection without response",
-  "RTMSDataSvcRHTrade2 11230 202701: Remote end closed connection without response",
-  "RTMSDataSvcAptTradeDev 11545 202612: Remote end closed connection without response"
+  "RTMSDataSvcRHTrade2 11260 202611: Remote end closed connection without response",
+  "RTMSDataSvcAptTradeDev 11470 202611: Remote end closed connection without response",
+  "RTMSDataSvcRHTrade2 11500 202611: Remote end closed connection without response",
+  "RTMSDataSvcRHTrade2 11590 202612: Remote end closed connection without response",
+  "RTMSDataSvcAptTradeDev 11650 202701: Remote end closed connection without response"
  ],
  "deferred": []
 }
