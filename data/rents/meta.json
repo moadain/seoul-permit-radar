@@ -1,17 +1,52 @@
 {
  "v": 1,
- "updatedAt": "2027-01-01T07:10+09:00",
+ "updatedAt": "2027-01-02T07:07+09:00",
  "from": "202301",
  "to": "202701",
  "kinds": {
-  "A": "ok",
-  "R": "ok"
+  "A": "skip",
+  "R": "skip"
  },
- "calls": 229,
+ "calls": 48,
  "errors": [
-  "RTMSDataSvcAptRent 11350 202611: Remote end closed connection without response",
-  "RTMSDataSvcAptRent 11380 202611: Remote end closed connection without response",
-  "RTMSDataSvcRHRent 11410 202612: Remote end closed connection without response"
+  "RTMSDataSvcAptRent 11200 202611: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11215 202611: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11110 202611: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11170 202611: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11230 202611: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11140 202611: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11140 202612: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11170 202612: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11215 202612: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11110 202612: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11200 202612: <urlopen error timed out>",
+  "RTMSDataSvcAptRent 11230 202612: <urlopen error timed out>"
  ],
- "deferred": []
+ "deferred": [
+  "용산구",
+  "광진구",
+  "중구",
+  "종로구",
+  "동대문구",
+  "성동구",
+  "도봉구",
+  "강북구",
+  "중랑구",
+  "성북구",
+  "노원구",
+  "은평구",
+  "양천구",
+  "마포구",
+  "서대문구",
+  "강서구",
+  "금천구",
+  "구로구",
+  "동작구",
+  "영등포구",
+  "관악구",
+  "서초구",
+  "강남구",
+  "강동구",
+  "송파구"
+ ]
 }
