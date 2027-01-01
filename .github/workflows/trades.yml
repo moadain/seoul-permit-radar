@@ -42,7 +42,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/trades
+          git pull -q --rebase --autostash || true
+          python3 collector/signals.py || echo "허가 신호 분석 실패 (지난 파일 유지)"
+          git add data/trades data/signals.json
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -q -m "실거래 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 7; done
