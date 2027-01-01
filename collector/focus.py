@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""집중 분석 지역의 장기 아파트 실거래 (서울부동산정보광장, 2006년~)
+"""집중 분석 지역의 장기 아파트 실거래 (서울부동산정보광장, 2006년~) — 서울 25개 구 전부
 
-자치구 하나의 아파트 매매 실거래를 분기별로 받아
-  data/focus/{시군구}-raw.json : 거래 원자료 (다음 실행 때 최근 2분기만 다시 받음)
-  data/focus/{시군구}.json     : 앱이 읽는 요약 (동별 월 거래 수·평당 중위가·단지 고정 가격지수, 단지별 표)
-를 만듭니다.
+자치구마다 아파트 매매 실거래를 분기별로 받아
+  data/focus/raw/{시군구}/{연도}.json.gz : 거래 원자료 (연도별로 나눠 압축, 바뀐 연도만 다시 씀)
+  data/focus/{시군구}.json              : 앱이 읽는 요약 (동별 월 거래 수·평당 중위가·단지 고정 가격지수, 단지별 표)
+  data/focus/meta.json                  : 요약이 있는 구와 수집 진행 상황
+를 만듭니다. 아직 안 받은 분기는 최근 분기부터 거꾸로 받습니다(도중에 멈춰도 최근 흐름은 먼저 보이도록).
 
-  python3 collector/focus.py 11230            # 동대문구 (이미 받은 분기는 건너뜀)
-  python3 collector/focus.py 11230 --full     # 처음부터 다시
-  python3 collector/focus.py                  # data/focus 에 이미 있는 구 모두 갱신 (없으면 동대문구)
+  python3 collector/focus.py                     # 모드 backfill: 25개 구의 빠진 분기만 (시간 한도 안에서, 다음 실행 때 이어서)
+  FOCUS_MODE=weekly python3 collector/focus.py   # 빠진 분기 + 모든 구의 이번·지난 분기 다시 받기 (신고 지연 반영)
+  python3 collector/focus.py 성동구 송파구        # 이 구들만
+  FOCUS_SKIP=11200,11710                         # 건너뛸 구
+  FOCUS_BUDGET_MIN=300                           # 받기 시간 한도(분)
+  python3 collector/focus.py --summary-only      # 다시 받지 않고 요약만
 
 표준 라이브러리만 씁니다.
 """
-import glob, html, json, math, os, re, sys, time, urllib.parse, urllib.request
+import glob, gzip, html, io, json, math, os, re, sys, time, urllib.parse, urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
@@ -20,7 +24,7 @@ BASE = "https://land.seoul.go.kr/land"
 KST = timezone(timedelta(hours=9))
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "focus")
 FROM_YEAR = 2006
-DEFAULT = ["11230"]
+PRIORITY = ["11230", "11200", "11710"]      # 기본 집중 지역(동대문구·성동구·송파구)부터
 GU = {
     "11110": "종로구", "11140": "중구", "11170": "용산구", "11200": "성동구", "11215": "광진구", "11230": "동대문구",
     "11260": "중랑구", "11290": "성북구", "11305": "강북구", "11320": "도봉구", "11350": "노원구", "11380": "은평구",
@@ -244,68 +248,161 @@ def summarize(sgg, rows, now):
             "dongs": dongs, "complexes": complexes}
 
 
-def run(sgg, full, now):
-    raw_path = os.path.join(DIR, f"{sgg}-raw.json")
-    old = {} if full or not os.path.exists(raw_path) else json.load(open(raw_path, encoding="utf-8"))
-    qs = old.get("quarters", {})
-    dongs = {x["bjdongCd"]: x["bjdongNm"].strip() for x in post("/common/getBjdongList.do", {"sggCd": sgg})["result"] if x.get("bjdongCd")}
+def raw_dir(sgg):
+    return os.path.join(DIR, "raw", sgg)
+
+
+def load_raw(sgg):
+    """연도별 파일 → {분기키: 행 목록}. 예전 한 파일({시군구}-raw.json)이 있으면 그것도 읽음"""
+    qs = {}
+    old = os.path.join(DIR, f"{sgg}-raw.json")
+    if os.path.exists(old):
+        qs.update(json.load(open(old, encoding="utf-8")).get("quarters", {}))
+    for p in sorted(glob.glob(os.path.join(raw_dir(sgg), "*.json.gz"))):
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            qs.update(json.load(f).get("quarters", {}))
+    return qs
+
+
+def save_raw(sgg, qs):
+    """연도마다 한 파일. 내용이 같으면 다시 쓰지 않음(저장소에 쌓이는 변경을 작게)"""
+    os.makedirs(raw_dir(sgg), exist_ok=True)
+    years = defaultdict(dict)
+    for k, v in qs.items():
+        years[k[:4]][k] = v
+    changed = 0
+    for y, q in sorted(years.items()):
+        body = '{"v":1,"sgg":"%s","year":"%s","fields":%s,"quarters":{\n' % (sgg, y, json.dumps(FIELDS))
+        body += ",\n".join(f'"{k}":' + json.dumps(q[k], ensure_ascii=False, separators=(",", ":")) for k in sorted(q))
+        body += "\n}}\n"
+        buf = io.BytesIO()
+        with gzip.GzipFile(fileobj=buf, mode="wb", compresslevel=9, mtime=0) as g:   # mtime 0: 같은 내용이면 같은 파일
+            g.write(body.encode("utf-8"))
+        data = buf.getvalue()
+        p = os.path.join(raw_dir(sgg), f"{y}.json.gz")
+        if not os.path.exists(p) or open(p, "rb").read() != data:
+            with open(p, "wb") as f:
+                f.write(data)
+            changed += 1
+    old = os.path.join(DIR, f"{sgg}-raw.json")
+    if os.path.exists(old):
+        os.remove(old)
+    return changed
+
+
+FIELDS = ["ymd", "dong", "pnu9", "name", "built", "area", "price"]
+
+
+def all_quarters(now):
+    cy, cq = now.year, (now.month - 1) // 3 + 1
+    return [(y, q, f"{y}Q{q}") for y in range(FROM_YEAR, cy + 1) for q in range(1, 5) if (y, q) <= (cy, cq)]
+
+
+def write_summary(sgg, qs, now):
+    rows = [r for v in qs.values() for r in v]
+    summ = summarize(sgg, rows, now)
+    done = sorted(qs)
+    summ["coverage"] = {"from": done[0] if done else "", "quarters": len(done), "total": len(all_quarters(now))}
+    with open(os.path.join(DIR, f"{sgg}.json"), "w", encoding="utf-8") as f:
+        json.dump(summ, f, ensure_ascii=False, separators=(",", ":"))
+    return rows, summ
+
+
+def run(sgg, mode, now, deadline):
+    qs = load_raw(sgg)
+    allq = all_quarters(now)
     cy, cq = now.year, (now.month - 1) // 3 + 1
     todo = []
-    for y in range(FROM_YEAR, cy + 1):
-        for q in range(1, 5):
-            if (y, q) > (cy, cq):
-                continue
-            key = f"{y}Q{q}"
-            recent = (cy * 4 + cq) - (y * 4 + q) <= 1      # 이번·지난 분기는 늘 다시 받음 (신고 지연)
-            if key not in qs or recent:
-                todo.append((y, q, key))
-    print(f"[집중] {GU.get(sgg, sgg)} · 받을 분기 {len(todo)}개", flush=True)
-    t0 = time.time()
+    for y, q, key in reversed(allq):                    # 최근 분기부터
+        recent = (cy * 4 + cq) - (y * 4 + q) <= 1      # 이번·지난 분기 (신고 지연)
+        if key not in qs or (recent and (mode == "weekly" or mode == "full")):
+            todo.append((y, q, key))
+    if mode == "full":
+        todo = list(reversed(allq))
+    if not todo:
+        return False, 0
+    if time.time() > deadline:
+        return None, 0
+    dongs = {x["bjdongCd"]: x["bjdongNm"].strip() for x in post("/common/getBjdongList.do", {"sggCd": sgg})["result"] if x.get("bjdongCd")}
+    print(f"[집중] {GU.get(sgg, sgg)} · 받을 분기 {len(todo)}개 (이미 {len(qs)}개)", flush=True)
+    t0, got, stopped = time.time(), 0, False
     for y, q, key in todo:
+        if time.time() > deadline:
+            print("  (시간 한도 — 남은 분기는 다음 실행 때)", flush=True)
+            stopped = True
+            break
         try:
             rows, bad = quarter_rows(sgg, y, q, dongs)
             qs[key] = rows
+            got += 1
             print(f"  {key}: {len(rows):,}건{f' (해석 못 한 칸 {bad})' if bad else ''} · {time.time() - t0:.0f}초", flush=True)
         except Exception as e:
             print(f"  ! {key}: {e}", flush=True)
-        if time.time() - t0 > 45 * 60:
-            print("  (시간 한도 — 남은 분기는 다음 실행 때)", flush=True)
-            break
-    raw = {"v": 1, "sgg": sgg, "updatedAt": now.isoformat(timespec="minutes"),
-           "fields": ["ymd", "dong", "pnu9", "name", "built", "area", "price"], "quarters": dict(sorted(qs.items()))}
-    with open(raw_path, "w", encoding="utf-8") as f:
-        f.write('{"v":1,"sgg":"%s","updatedAt":"%s","fields":%s,"quarters":{\n' % (sgg, raw["updatedAt"], json.dumps(raw["fields"])))
-        f.write(",\n".join(f'"{k}":' + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in raw["quarters"].items()))
-        f.write("\n}}\n")
-    rows = [r for v in raw["quarters"].values() for r in v]
-    summ = summarize(sgg, rows, now)
-    with open(os.path.join(DIR, f"{sgg}.json"), "w", encoding="utf-8") as f:
-        json.dump(summ, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"[완료] {GU.get(sgg, sgg)} 거래 {len(rows):,}건 · 동 {len(summ['dongs']) - 1}곳 · 요약 {os.path.getsize(os.path.join(DIR, f'{sgg}.json')) / 1024:.0f}KB", flush=True)
+    if got:
+        ch = save_raw(sgg, qs)
+        rows, summ = write_summary(sgg, qs, now)
+        cov = summ["coverage"]
+        print(f"[완료] {GU.get(sgg, sgg)} 거래 {len(rows):,}건 · 분기 {cov['quarters']}/{cov['total']} ({cov['from']}~) · 동 {len(summ['dongs']) - 1}곳 · "
+              f"요약 {os.path.getsize(os.path.join(DIR, f'{sgg}.json')) / 1024:.0f}KB · 바뀐 연도 파일 {ch}개", flush=True)
+    return (None if stopped else True), got
+
+
+def write_meta(now):
+    gus, prog = {}, {}
+    total = len(all_quarters(now))
+    for p in sorted(glob.glob(os.path.join(DIR, "?????.json"))):
+        sg = os.path.basename(p)[:5]
+        if sg not in GU:
+            continue
+        gus[sg] = GU[sg]
+        try:
+            cov = json.load(open(p, encoding="utf-8")).get("coverage") or {}
+        except (OSError, ValueError):
+            cov = {}
+        prog[sg] = {"from": cov.get("from", ""), "quarters": cov.get("quarters", 0), "total": cov.get("total", total),
+                    "complete": cov.get("quarters", 0) >= cov.get("total", total)}
+    with open(os.path.join(DIR, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump({"v": 2, "updatedAt": now.isoformat(timespec="minutes"), "gus": gus, "progress": prog,
+                   "complete": sum(1 for v in prog.values() if v["complete"]), "of": len(GU)}, f, ensure_ascii=False)
+    return prog
 
 
 def main():
     os.makedirs(DIR, exist_ok=True)
     now = datetime.now(KST)
+    t_start = time.time()
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     env = [x.strip() for x in os.environ.get("FOCUS_GU", "").replace(",", " ").split() if x.strip()]
-    have = [os.path.basename(p)[:5] for p in glob.glob(os.path.join(DIR, "*-raw.json"))]
+    skip = {x.strip() for x in os.environ.get("FOCUS_SKIP", "").replace(",", " ").split() if x.strip()}
+    mode = "full" if "--full" in sys.argv else (os.environ.get("FOCUS_MODE") or "backfill").strip()
+    budget = float(os.environ.get("FOCUS_BUDGET_MIN") or (300 if mode == "backfill" else 100))
+    deadline = t_start + budget * 60
+    code = lambda x: x if x in GU else next((k for k, v in GU.items() if v == x), None)
+    only = [c for c in (code(x) for x in args) if c]
+    order = only or [c for c in (code(x) for x in env) if c] + PRIORITY + list(GU)
     targets = []
-    for x in args + env + have + ([] if (args or env or have) else DEFAULT):
-        cd = x if x in GU else next((k for k, v in GU.items() if v == x), None)
-        if cd and cd not in targets:
+    for cd in order:
+        if cd and cd not in targets and cd not in skip and GU.get(cd) not in skip:
             targets.append(cd)
+    print(f"[집중] 모드 {mode} · 대상 {len(targets)}개 구 · 시간 한도 {budget:.0f}분", flush=True)
     for sgg in targets:
-        if "--summary-only" in sys.argv:     # 다시 받지 않고 요약만 (개발용)
-            raw = json.load(open(os.path.join(DIR, f"{sgg}-raw.json"), encoding="utf-8"))
-            summ = summarize(sgg, [r for v in raw["quarters"].values() for r in v], now)
-            with open(os.path.join(DIR, f"{sgg}.json"), "w", encoding="utf-8") as f:
-                json.dump(summ, f, ensure_ascii=False, separators=(",", ":"))
+        if "--summary-only" in sys.argv:     # 다시 받지 않고 요약만
+            qs = load_raw(sgg)
+            if qs:
+                save_raw(sgg, qs)
+                write_summary(sgg, qs, now)
             continue
-        run(sgg, "--full" in sys.argv, now)
-    meta = {os.path.basename(p)[:5]: GU.get(os.path.basename(p)[:5]) for p in sorted(glob.glob(os.path.join(DIR, "?????.json")))}
-    with open(os.path.join(DIR, "meta.json"), "w", encoding="utf-8") as f:
-        json.dump({"updatedAt": now.isoformat(timespec="minutes"), "gus": meta}, f, ensure_ascii=False)
+        try:
+            res, _ = run(sgg, mode, now, deadline)
+        except Exception as e:                 # 한 구가 실패해도 다음 구로
+            print(f"  ! {GU.get(sgg, sgg)}: {e}", flush=True)
+            continue
+        write_meta(now)                        # 구 하나 끝날 때마다 (도중에 멈춰도 진행 상황 남김)
+        if res is None and time.time() > deadline:
+            break
+    prog = write_meta(now)
+    done = sum(1 for v in prog.values() if v["complete"])
+    print(f"[진행] 장기 자료 완료 {done}/{len(GU)}개 구 · 일부만 {sum(1 for v in prog.values() if not v['complete'])}개 · 없음 {len(GU) - len(prog)}개 · {(time.time() - t_start) / 60:.0f}분", flush=True)
 
 
 if __name__ == "__main__":

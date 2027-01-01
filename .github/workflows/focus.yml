@@ -2,11 +2,20 @@ name: 집중 지역 장기 실거래
 
 on:
   schedule:
-    - cron: "23 19 * * 0"    # 매주 월요일 04:23 KST (주간 전망 작성 전)
+    - cron: "23 19 * * 0"    # 매주 월요일 04:23 KST: 25개 구의 이번·지난 분기 다시 받기 (주간 전망 작성 전)
+    - cron: "7 15 * * *"     # 매일 00:07 KST: 아직 안 받은 분기 이어 받기 (다 받으면 바로 끝남)
   workflow_dispatch:
     inputs:
+      mode:
+        description: "backfill = 빠진 분기만 · weekly = 빠진 분기 + 최근 2분기 다시"
+        required: false
+        default: "backfill"
       gu:
-        description: "추가할 자치구 (예: 노원구, 쉼표로 여러 개). 비우면 이미 받은 구만 갱신"
+        description: "먼저 받을 자치구 (예: 노원구, 쉼표로 여러 개). 비우면 기본 순서"
+        required: false
+        default: ""
+      skip:
+        description: "건너뛸 자치구 (시군구 코드나 이름, 쉼표)"
         required: false
         default: ""
 
@@ -20,13 +29,16 @@ concurrency:
 jobs:
   focus:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
 
-      - name: 서울부동산정보광장 아파트 실거래 (2006년~, 받은 분기는 건너뜀)
+      - name: 서울부동산정보광장 아파트 실거래 (2006년~, 25개 구)
         env:
+          FOCUS_MODE: ${{ inputs.mode || (github.event.schedule == '23 19 * * 0' && 'weekly') || 'backfill' }}
           FOCUS_GU: ${{ inputs.gu }}
+          FOCUS_SKIP: ${{ inputs.skip }}
+          FOCUS_BUDGET_MIN: ${{ (inputs.mode == 'weekly' || github.event.schedule == '23 19 * * 0') && '150' || '290' }}
         run: python3 collector/focus.py
 
       - name: 저장(커밋)
@@ -34,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/focus
+          git add -A data/focus
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -q -m "집중 지역 실거래 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
